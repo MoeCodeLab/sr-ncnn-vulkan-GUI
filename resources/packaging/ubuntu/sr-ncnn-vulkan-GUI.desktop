@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=sr-ncnn-vulkan-GUI
+GenericName=Super-Resolution GUI
+Comment=Batch image and video super-resolution powered by sr-vulkan
+Exec=/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI
+Icon=/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.png
+Terminal=false
+Categories=Graphics;AudioVideo;

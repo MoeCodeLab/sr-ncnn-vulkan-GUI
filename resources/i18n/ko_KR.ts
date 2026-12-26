@@ -1,0 +1,1475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE TS>
+<TS version="2.1" language="ko_KR">
+    <context>
+        <name>AboutPage</name>
+        <message>
+            <source>发现新正式版: {0}</source>
+            <translation>새 정식 버전: {0}</translation>
+        </message>
+        <message>
+            <source>复制</source>
+            <translation>복사</translation>
+        </message>
+        <message>
+            <source>复制诊断信息</source>
+            <translation>진단 정보 복사</translation>
+        </message>
+        <message>
+            <source>尚未检查更新</source>
+            <translation>아직 확인하지 않음</translation>
+        </message>
+        <message>
+            <source>应用信息</source>
+            <translation>앱 정보</translation>
+        </message>
+        <message>
+            <source>当前已是最新版本</source>
+            <translation>최신 버전입니다</translation>
+        </message>
+        <message>
+            <source>打开</source>
+            <translation>열기</translation>
+        </message>
+        <message>
+            <source>打开下载页面</source>
+            <translation>다운로드 페이지 열기</translation>
+        </message>
+        <message>
+            <source>数据目录</source>
+            <translation>데이터 폴더</translation>
+        </message>
+        <message>
+            <source>日志目录</source>
+            <translation>로그 폴더</translation>
+        </message>
+        <message>
+            <source>更新检查</source>
+            <translation>업데이트 확인</translation>
+        </message>
+        <message>
+            <source>更新检查服务未配置</source>
+            <translation>업데이트 확인 서비스 미설정</translation>
+        </message>
+        <message>
+            <source>检查更新</source>
+            <translation>업데이트 확인</translation>
+        </message>
+        <message>
+            <source>检查更新失败: {0}</source>
+            <translation>업데이트 확인 실패: {0}</translation>
+        </message>
+        <message>
+            <source>正在检查更新...</source>
+            <translation>업데이트 확인 중...</translation>
+        </message>
+        <message>
+            <source>配置目录</source>
+            <translation>설정 폴더</translation>
+        </message>
+    </context>
+    <context>
+        <name>ComparePage</name>
+        <message>
+            <source>上一帧</source>
+            <translation>이전 프레임</translation>
+        </message>
+        <message>
+            <source>下一帧</source>
+            <translation>다음 프레임</translation>
+        </message>
+        <message>
+            <source>保存失败</source>
+            <translation>저장 실패</translation>
+        </message>
+        <message>
+            <source>倍率</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>切换原图/结果 (T)</source>
+            <translation>전후 전환 (T)</translation>
+        </message>
+        <message>
+            <source>双侧帧数不等，已钳制到较短序列</source>
+            <translation>프레임 수가 달라 짧은 쪽에 맞췄습니다</translation>
+        </message>
+        <message>
+            <source>另存为</source>
+            <translation>다른 이름으로 저장</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>엔진 사용 중</translation>
+        </message>
+        <message>
+            <source>快速试跑</source>
+            <translation>빠른 미리보기</translation>
+        </message>
+        <message>
+            <source>手动对图</source>
+            <translation>수동 비교</translation>
+        </message>
+        <message>
+            <source>拖拽图片或选择对图进行对比</source>
+            <translation>이미지를 놓거나 비교할 쌍을 선택하세요</translation>
+        </message>
+        <message>
+            <source>提示</source>
+            <translation>알림</translation>
+        </message>
+        <message>
+            <source>播放</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>支持快速试跑样图，或手动打开原图与结果图</source>
+            <translation>빠른 미리보기 또는 원본/결과를 직접 여세요</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>일시정지</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>모델</translation>
+        </message>
+        <message>
+            <source>解码失败</source>
+            <translation>디코딩 실패</translation>
+        </message>
+        <message>
+            <source>试跑失败</source>
+            <translation>미리보기 실패</translation>
+        </message>
+        <message>
+            <source>请先暂停当前任务</source>
+            <translation>먼저 현재 작업을 일시정지하세요</translation>
+        </message>
+        <message>
+            <source>请先选择模型</source>
+            <translation>먼저 모델을 선택하세요</translation>
+        </message>
+        <message>
+            <source>选择原图</source>
+            <translation>원본 이미지 선택</translation>
+        </message>
+        <message>
+            <source>选择对比图</source>
+            <translation>결과 이미지 선택</translation>
+        </message>
+        <message>
+            <source>选择试跑样图</source>
+            <translation>테스트 이미지 선택</translation>
+        </message>
+        <message>
+            <source>重置缩放</source>
+            <translation>배율 초기화</translation>
+        </message>
+    </context>
+    <context>
+        <name>CustomModelDialog</name>
+        <message>
+            <source>noise (-1 默认)</source>
+            <translation>noise (-1 기본)</translation>
+        </message>
+        <message>
+            <source>prepadding (-1 默认)</source>
+            <translation>prepadding (-1 기본)</translation>
+        </message>
+        <message>
+            <source>原生倍率</source>
+            <translation>기본 배율</translation>
+        </message>
+        <message>
+            <source>同目录下未找到配对的 {0}.bin</source>
+            <translation>같은 폴더에 {0}.bin이 없습니다</translation>
+        </message>
+        <message>
+            <source>名称无效</source>
+            <translation>잘못된 이름</translation>
+        </message>
+        <message>
+            <source>引擎</source>
+            <translation>엔진</translation>
+        </message>
+        <message>
+            <source>文件无效</source>
+            <translation>잘못된 파일</translation>
+        </message>
+        <message>
+            <source>显示名称</source>
+            <translation>표시 이름</translation>
+        </message>
+        <message>
+            <source>模型文件 (.param)</source>
+            <translation>모델 파일 (.param)</translation>
+        </message>
+        <message>
+            <source>注册自定义模型</source>
+            <translation>사용자 모델 등록</translation>
+        </message>
+        <message>
+            <source>编辑自定义模型</source>
+            <translation>사용자 모델 편집</translation>
+        </message>
+        <message>
+            <source>缺少 .bin</source>
+            <translation>.bin 없음</translation>
+        </message>
+        <message>
+            <source>请填写模型显示名称</source>
+            <translation>표시 이름을 입력하세요</translation>
+        </message>
+        <message>
+            <source>请选择存在的 .param 文件</source>
+            <translation>존재하는 .param 파일을 선택하세요</translation>
+        </message>
+        <message>
+            <source>选择 .param...</source>
+            <translation>.param 선택...</translation>
+        </message>
+        <message>
+            <source>选择 ncnn .param 文件</source>
+            <translation>ncnn .param 파일 선택</translation>
+        </message>
+    </context>
+    <context>
+        <name>HealthBannerWidget</name>
+        <message>
+            <source>打开设置</source>
+            <translation>설정 열기</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>모델</translation>
+        </message>
+        <message>
+            <source>模型管理</source>
+            <translation>모델 관리</translation>
+        </message>
+        <message>
+            <source>设备</source>
+            <translation>장치</translation>
+        </message>
+    </context>
+    <context>
+        <name>HealthStatusText</name>
+        <message>
+            <source>CPU 模式 ({0} 线程)</source>
+            <translation>CPU 모드 ({0} 스레드)</translation>
+        </message>
+        <message>
+            <source>FFmpeg {0} ({1})</source>
+            <translation>FFmpeg {0} ({1})</translation>
+        </message>
+        <message>
+            <source>GPU 加速不可用，已回退至 llvmpipe 软件渲染</source>
+            <translation>GPU를 사용할 수 없어 llvmpipe로 폴백됨</translation>
+        </message>
+        <message>
+            <source>内置 {0}/{1} · 自定义 {2} 就绪</source>
+            <translation>내장 {0}/{1} · 사용자 {2} 준비됨</translation>
+        </message>
+        <message>
+            <source>引擎初始化中</source>
+            <translation>엔진 초기화 중</translation>
+        </message>
+        <message>
+            <source>当前使用 CPU 后端进行推理</source>
+            <translation>CPU 백엔드로 추론 중</translation>
+        </message>
+        <message>
+            <source>未发现可用模型</source>
+            <translation>유효한 모델 없음</translation>
+        </message>
+        <message>
+            <source>未检测到 FFmpeg</source>
+            <translation>FFmpeg를 찾을 수 없음</translation>
+        </message>
+        <message>
+            <source>检测到嵌套模型目录</source>
+            <translation>중첩된 모델 폴더 감지됨</translation>
+        </message>
+        <message>
+            <source>缺少 ffprobe</source>
+            <translation>ffprobe 누락</translation>
+        </message>
+        <message>
+            <source>计算引擎初始化失败</source>
+            <translation>연산 엔진 초기화 실패</translation>
+        </message>
+        <message>
+            <source>请下载官方模型包或在设置中指定模型目录</source>
+            <translation>공식 모델을 다운로드하거나 설정에서 지정하세요</translation>
+        </message>
+        <message>
+            <source>请在 FFmpeg 同目录提供 ffprobe 以启用分段视频超分</source>
+            <translation>분할 동영상 처리를 위해 ffmpeg 옆에 ffprobe가 필요합니다</translation>
+        </message>
+        <message>
+            <source>请在设置中配置 FFmpeg 目录以启用视频超分</source>
+            <translation>동영상 업스케일을 위해 설정에서 FFmpeg 폴더를 지정하세요</translation>
+        </message>
+        <message>
+            <source>请将模型目录指向 {0}</source>
+            <translation>모델 폴더를 {0}(으)로 지정하세요</translation>
+        </message>
+        <message>
+            <source>请重启应用或在设置中切换为 CPU 模式</source>
+            <translation>앱을 재시작하거나 설정에서 CPU 모드로 전환하세요</translation>
+        </message>
+        <message>
+            <source>软件 Vulkan ({0})</source>
+            <translation>소프트웨어 Vulkan ({0})</translation>
+        </message>
+    </context>
+    <context>
+        <name>ImageSrPage</name>
+        <message>
+            <source>仅重试失败项</source>
+            <translation>실패 항목만 재시도</translation>
+        </message>
+        <message>
+            <source>任务队列</source>
+            <translation>작업 대기열</translation>
+        </message>
+        <message>
+            <source>删除任务</source>
+            <translation>작업 삭제</translation>
+        </message>
+        <message>
+            <source>加入队列</source>
+            <translation>대기열에 추가</translation>
+        </message>
+        <message>
+            <source>取消</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>在左侧选择或拖入图片文件夹后加入队列</source>
+            <translation>왼쪽에서 이미지나 폴더를 선택해 추가하세요</translation>
+        </message>
+        <message>
+            <source>对比选中项</source>
+            <translation>선택 항목 비교</translation>
+        </message>
+        <message>
+            <source>已选择 {0} 项输入</source>
+            <translation>{0}개 선택됨</translation>
+        </message>
+        <message>
+            <source>开始</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>提示</source>
+            <translation>알림</translation>
+        </message>
+        <message>
+            <source>文件明细</source>
+            <translation>파일 세부 정보</translation>
+        </message>
+        <message>
+            <source>无法继续任务</source>
+            <translation>재개할 수 없음</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>일시정지</translation>
+        </message>
+        <message>
+            <source>暂无图片任务</source>
+            <translation>이미지 작업 없음</translation>
+        </message>
+        <message>
+            <source>更多</source>
+            <translation>더보기</translation>
+        </message>
+        <message>
+            <source>未选中任务</source>
+            <translation>선택된 작업 없음</translation>
+        </message>
+        <message>
+            <source>未选择输入路径</source>
+            <translation>입력 미선택</translation>
+        </message>
+        <message>
+            <source>点击上方任务查看处理明细</source>
+            <translation>위 작업을 클릭해 세부 항목을 확인하세요</translation>
+        </message>
+        <message>
+            <source>继续</source>
+            <translation>계속</translation>
+        </message>
+        <message>
+            <source>请先选择输入文件或文件夹</source>
+            <translation>먼저 입력 파일이나 폴더를 선택하세요</translation>
+        </message>
+        <message>
+            <source>请选择已完成的图片明细项</source>
+            <translation>완료된 이미지 항목을 선택하세요</translation>
+        </message>
+        <message>
+            <source>请选择有效的超分模型</source>
+            <translation>유효한 모델을 선택하세요</translation>
+        </message>
+    </context>
+    <context>
+        <name>MainWindow</name>
+        <message>
+            <source>后端</source>
+            <translation>백엔드</translation>
+        </message>
+        <message>
+            <source>后端: 初始化中</source>
+            <translation>백엔드: 초기화 중</translation>
+        </message>
+        <message>
+            <source>环境就绪</source>
+            <translation>준비됨</translation>
+        </message>
+        <message>
+            <source>计算设备已更改，重启应用后生效</source>
+            <translation>연산 장치가 변경되었습니다. 앱을 다시 시작하면 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>队列: 空闲</source>
+            <translation>대기열: 유휴</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelSelectDialog</name>
+        <message>
+            <source>A (很快)</source>
+            <translation>A (빠름)</translation>
+        </message>
+        <message>
+            <source>B (较快)</source>
+            <translation>B (보통 빠름)</translation>
+        </message>
+        <message>
+            <source>C (中等)</source>
+            <translation>C (보통)</translation>
+        </message>
+        <message>
+            <source>D (较慢)</source>
+            <translation>D (느림)</translation>
+        </message>
+        <message>
+            <source>Lv.0 无</source>
+            <translation>Lv.0 없음</translation>
+        </message>
+        <message>
+            <source>Lv.1 保守</source>
+            <translation>Lv.1 보수적</translation>
+        </message>
+        <message>
+            <source>Lv.1 极轻</source>
+            <translation>Lv.1 매우 약함</translation>
+        </message>
+        <message>
+            <source>Lv.2 轻度</source>
+            <translation>Lv.2 약함</translation>
+        </message>
+        <message>
+            <source>Lv.3 中度</source>
+            <translation>Lv.3 보통</translation>
+        </message>
+        <message>
+            <source>Lv.4 强力</source>
+            <translation>Lv.4 강함</translation>
+        </message>
+        <message>
+            <source>Lv.5 极强</source>
+            <translation>Lv.5 매우 강함</translation>
+        </message>
+        <message>
+            <source>OpenModelDB / 其他</source>
+            <translation>OpenModelDB / 기타</translation>
+        </message>
+        <message>
+            <source>S (极快)</source>
+            <translation>S (최고속)</translation>
+        </message>
+        <message>
+            <source>[自动路由]</source>
+            <translation>[자동 라우팅]</translation>
+        </message>
+        <message>
+            <source>仅本地就绪</source>
+            <translation>로컬 준비된 모델만</translation>
+        </message>
+        <message>
+            <source>倍率</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>全部倍率</source>
+            <translation>모든 배율</translation>
+        </message>
+        <message>
+            <source>全部场景</source>
+            <translation>모든 용도</translation>
+        </message>
+        <message>
+            <source>全部系列</source>
+            <translation>모든 시리즈</translation>
+        </message>
+        <message>
+            <source>动画视频推荐 AnimeJaNai HD V3 / ModernSpanimation / Ani4K v2（已隐藏自动路由模型）</source>
+            <translation>애니메이션 영상 추천: AnimeJaNai HD V3 / ModernSpanimation / Ani4K v2 (자동 라우팅 모델 제외)</translation>
+        </message>
+        <message>
+            <source>取消</source>
+            <translation>취소</translation>
+        </message>
+        <message>
+            <source>就绪</source>
+            <translation>준비됨</translation>
+        </message>
+        <message>
+            <source>引擎</source>
+            <translation>엔진</translation>
+        </message>
+        <message>
+            <source>推荐</source>
+            <translation>추천</translation>
+        </message>
+        <message>
+            <source>推荐模型 · 本地权重已就绪</source>
+            <translation>추천 모델 · 로컬 가중치 준비됨</translation>
+        </message>
+        <message>
+            <source>推荐精选</source>
+            <translation>추천 모델</translation>
+        </message>
+        <message>
+            <source>搜索模型名、系列、标签或适用说明...</source>
+            <translation>모델명, 시리즈, 태그 또는 설명 검색...</translation>
+        </message>
+        <message>
+            <source>未找到本地模型权重文件，可在「模型管理」下载</source>
+            <translation>로컬 모델 파일이 없습니다. 「모델 관리」에서 다운로드하세요</translation>
+        </message>
+        <message>
+            <source>未检测到本地模型文件（请前往「模型管理」下载或配置目录）· 显示 {0}/{1}</source>
+            <translation>로컬 모델 파일 없음(「모델 관리」에서 다운로드 또는 경로 설정) · {0}/{1} 표시</translation>
+        </message>
+        <message>
+            <source>本地就绪 {0}/{1} · 显示 {2} 项 · 双击行可直接确认</source>
+            <translation>준비됨 {0}/{1} · {2}개 표시 · 행을 더블클릭하여 선택</translation>
+        </message>
+        <message>
+            <source>本地权重已就绪</source>
+            <translation>로컬 가중치 준비됨</translation>
+        </message>
+        <message>
+            <source>标签</source>
+            <translation>태그</translation>
+        </message>
+        <message>
+            <source>标识</source>
+            <translation>식별자</translation>
+        </message>
+        <message>
+            <source>模型名称</source>
+            <translation>모델명</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>确定</source>
+            <translation>선택</translation>
+        </message>
+        <message>
+            <source>管理 / 下载模型</source>
+            <translation>모델 관리 / 다운로드</translation>
+        </message>
+        <message>
+            <source>系列</source>
+            <translation>시리즈</translation>
+        </message>
+        <message>
+            <source>缺文件</source>
+            <translation>파일 없음</translation>
+        </message>
+        <message>
+            <source>自定义</source>
+            <translation>사용자 지정</translation>
+        </message>
+        <message>
+            <source>路径</source>
+            <translation>경로</translation>
+        </message>
+        <message>
+            <source>适用说明</source>
+            <translation>설명</translation>
+        </message>
+        <message>
+            <source>选择超分模型</source>
+            <translation>초해상도 모델 선택</translation>
+        </message>
+        <message>
+            <source>速度</source>
+            <translation>속도</translation>
+        </message>
+        <message>
+            <source>降噪</source>
+            <translation>노이즈 제거</translation>
+        </message>
+        <message>
+            <source>黑白/彩页混合漫画推荐 JaNai Auto；彩漫插画推荐 IllustrationJaNai V3；写实照片推荐 Nomos / ClearReality</source>
+            <translation>흑백/컬러 혼합 만화: JaNai Auto · 일러스트: IllustrationJaNai V3 · 사진: Nomos / ClearReality 추천</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelSelectorButton</name>
+        <message>
+            <source>无可用模型 — 前往模型管理</source>
+            <translation>사용 가능한 모델 없음 — 모델 관리로 이동</translation>
+        </message>
+        <message>
+            <source>未检测到本地权重文件</source>
+            <translation>로컬 가중치 파일을 찾을 수 없음</translation>
+        </message>
+        <message>
+            <source>本地权重已就绪</source>
+            <translation>로컬 가중치 준비됨</translation>
+        </message>
+        <message>
+            <source>标签</source>
+            <translation>태그</translation>
+        </message>
+        <message>
+            <source>点击前往模型管理下载或配置模型目录</source>
+            <translation>클릭하여 모델 관리 페이지에서 다운로드하거나 디렉터리를 설정하세요</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>상태</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelTags</name>
+        <message>
+            <source>写实</source>
+            <translation>실사</translation>
+        </message>
+        <message>
+            <source>动画</source>
+            <translation>애니</translation>
+        </message>
+        <message>
+            <source>插画</source>
+            <translation>일러스트</translation>
+        </message>
+        <message>
+            <source>漫画</source>
+            <translation>만화</translation>
+        </message>
+        <message>
+            <source>自动路由</source>
+            <translation>자동 라우팅</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>동영상</translation>
+        </message>
+        <message>
+            <source>轻量</source>
+            <translation>경량</translation>
+        </message>
+        <message>
+            <source>降噪</source>
+            <translation>노이즈 제거</translation>
+        </message>
+        <message>
+            <source>黑白</source>
+            <translation>흑백</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelsPage</name>
+        <message>
+            <source>下载官方模型包</source>
+            <translation>공식 모델 다운로드</translation>
+        </message>
+        <message>
+            <source>下载官方模型包或在设置中指定模型目录</source>
+            <translation>공식 모델을 다운로드하거나 설정에서 지정하세요</translation>
+        </message>
+        <message>
+            <source>下载并注册</source>
+            <translation>다운로드 및 등록</translation>
+        </message>
+        <message>
+            <source>下载模型时发生未知错误</source>
+            <translation>모델을 다운로드하는 중 알 수 없는 오류가 발생했습니다</translation>
+        </message>
+        <message>
+            <source>下载选中模型</source>
+            <translation>선택 모델 다운로드</translation>
+        </message>
+        <message>
+            <source>全部引擎</source>
+            <translation>모든 엔진</translation>
+        </message>
+        <message>
+            <source>全部标签</source>
+            <translation>모든 태그</translation>
+        </message>
+        <message>
+            <source>内置就绪</source>
+            <translation>내장 준비됨</translation>
+        </message>
+        <message>
+            <source>冒烟测试未通过</source>
+            <translation>스모크 테스트 실패</translation>
+        </message>
+        <message>
+            <source>准备下载 {0}...</source>
+            <translation>{0} 다운로드 준비 중...</translation>
+        </message>
+        <message>
+            <source>删除选中</source>
+            <translation>선택 삭제</translation>
+        </message>
+        <message>
+            <source>刷新目录</source>
+            <translation>새로 고침</translation>
+        </message>
+        <message>
+            <source>取消下载</source>
+            <translation>다운로드 취소</translation>
+        </message>
+        <message>
+            <source>同步清单</source>
+            <translation>목록 동기화</translation>
+        </message>
+        <message>
+            <source>同步清单失败</source>
+            <translation>목록 동기화 실패</translation>
+        </message>
+        <message>
+            <source>已取消下载</source>
+            <translation>다운로드가 취소되었습니다</translation>
+        </message>
+        <message>
+            <source>提示</source>
+            <translation>알림</translation>
+        </message>
+        <message>
+            <source>搜索模型名称或标签...</source>
+            <translation>모델 이름 또는 태그 검색...</translation>
+        </message>
+        <message>
+            <source>无法删除</source>
+            <translation>삭제할 수 없음</translation>
+        </message>
+        <message>
+            <source>无法获取官方模型清单</source>
+            <translation>공식 모델 목록을 가져올 수 없습니다</translation>
+        </message>
+        <message>
+            <source>更新失败</source>
+            <translation>업데이트 실패</translation>
+        </message>
+        <message>
+            <source>更新选中模型</source>
+            <translation>선택 모델 업데이트</translation>
+        </message>
+        <message>
+            <source>未发现模型</source>
+            <translation>모델을 찾을 수 없음</translation>
+        </message>
+        <message>
+            <source>未设置模型目录</source>
+            <translation>모델 디렉터리 미설정</translation>
+        </message>
+        <message>
+            <source>模型下载失败</source>
+            <translation>모델 다운로드 실패</translation>
+        </message>
+        <message>
+            <source>正在取消下载...</source>
+            <translation>다운로드 취소 중...</translation>
+        </message>
+        <message>
+            <source>正在同步远端清单...</source>
+            <translation>원격 목록 동기화 중...</translation>
+        </message>
+        <message>
+            <source>注册失败</source>
+            <translation>등록 실패</translation>
+        </message>
+        <message>
+            <source>注册自定义模型</source>
+            <translation>사용자 모델 등록</translation>
+        </message>
+        <message>
+            <source>清单</source>
+            <translation>목록</translation>
+        </message>
+        <message>
+            <source>清单同步失败</source>
+            <translation>목록 동기화 실패</translation>
+        </message>
+        <message>
+            <source>编辑选中</source>
+            <translation>선택 편집</translation>
+        </message>
+        <message>
+            <source>自定义就绪</source>
+            <translation>사용자 정의 준비됨</translation>
+        </message>
+        <message>
+            <source>请先在设置中配置有效的模型目录，然后再下载模型。是否立即前往设置？</source>
+            <translation>모델을 다운로드하기 전에 설정에서 유효한 모델 디렉터리를 먼저 지정하세요. 지금 설정으로 이동하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>请选择一个自定义模型</source>
+            <translation>사용자 모델을 선택하세요</translation>
+        </message>
+    </context>
+    <context>
+        <name>NavRail</name>
+        <message>
+            <source>关于</source>
+            <translation>정보</translation>
+        </message>
+        <message>
+            <source>图片超分</source>
+            <translation>이미지 업스케일</translation>
+        </message>
+        <message>
+            <source>对比查看</source>
+            <translation>비교 보기</translation>
+        </message>
+        <message>
+            <source>模型管理</source>
+            <translation>모델 관리</translation>
+        </message>
+        <message>
+            <source>视频超分</source>
+            <translation>동영상 업스케일</translation>
+        </message>
+        <message>
+            <source>设置</source>
+            <translation>설정</translation>
+        </message>
+    </context>
+    <context>
+        <name>PathDropWidget</name>
+        <message>
+            <source>拖拽图片或文件夹以创建批量超分任务</source>
+            <translation>이미지 또는 폴더를 드롭하세요</translation>
+        </message>
+        <message>
+            <source>拖拽文件或文件夹到此处</source>
+            <translation>파일 또는 폴더를 여기에 드롭</translation>
+        </message>
+        <message>
+            <source>拖拽视频文件以创建分段超分任务</source>
+            <translation>동영상 파일을 드롭하세요</translation>
+        </message>
+        <message>
+            <source>清除</source>
+            <translation>지우기</translation>
+        </message>
+        <message>
+            <source>选择文件</source>
+            <translation>파일 선택</translation>
+        </message>
+        <message>
+            <source>选择目录</source>
+            <translation>폴더 선택</translation>
+        </message>
+    </context>
+    <context>
+        <name>SettingsPage</name>
+        <message>
+            <source>CPU (-1)</source>
+            <translation>CPU (-1)</translation>
+        </message>
+        <message>
+            <source>CPU 线程数</source>
+            <translation>CPU 스레드 수</translation>
+        </message>
+        <message>
+            <source>FFmpeg 目录</source>
+            <translation>FFmpeg 폴더</translation>
+        </message>
+        <message>
+            <source>GPU {0}（未检测到）</source>
+            <translation>GPU {0}(감지되지 않음)</translation>
+        </message>
+        <message>
+            <source>GPU {0}（检测中）</source>
+            <translation>GPU {0}(감지 중)</translation>
+        </message>
+        <message>
+            <source>GPU 设备</source>
+            <translation>GPU 장치</translation>
+        </message>
+        <message>
+            <source>主题</source>
+            <translation>테마</translation>
+        </message>
+        <message>
+            <source>代理地址</source>
+            <translation>프록시 주소</translation>
+        </message>
+        <message>
+            <source>代理模式</source>
+            <translation>프록시 모드</translation>
+        </message>
+        <message>
+            <source>单任务图片并发</source>
+            <translation>작업당 이미지 동시 처리</translation>
+        </message>
+        <message>
+            <source>启动时自动检查正式版更新</source>
+            <translation>시작 시 정식 버전 업데이트 확인</translation>
+        </message>
+        <message>
+            <source>外观与语言</source>
+            <translation>외관 및 언어</translation>
+        </message>
+        <message>
+            <source>外部路径与临时目录</source>
+            <translation>경로 및 임시 폴더</translation>
+        </message>
+        <message>
+            <source>已保存</source>
+            <translation>저장됨</translation>
+        </message>
+        <message>
+            <source>已清理 {0} 个孤儿视频临时目录</source>
+            <translation>{0}개의 잔여 폴더를 정리했습니다.</translation>
+        </message>
+        <message>
+            <source>并发与引擎参数</source>
+            <translation>동시성 및 엔진</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>엔진 사용 중</translation>
+        </message>
+        <message>
+            <source>方向修正</source>
+            <translation>방향 보정</translation>
+        </message>
+        <message>
+            <source>更新检查</source>
+            <translation>업데이트 확인</translation>
+        </message>
+        <message>
+            <source>模型目录 (models_dir)</source>
+            <translation>모델 폴더 (models_dir)</translation>
+        </message>
+        <message>
+            <source>浅色</source>
+            <translation>라이트</translation>
+        </message>
+        <message>
+            <source>浏览...</source>
+            <translation>찾아보기...</translation>
+        </message>
+        <message>
+            <source>深色</source>
+            <translation>다크</translation>
+        </message>
+        <message>
+            <source>清理完成</source>
+            <translation>정리 완료</translation>
+        </message>
+        <message>
+            <source>清理残留视频临时目录</source>
+            <translation>남은 동영상 임시 폴더 정리</translation>
+        </message>
+        <message>
+            <source>禁用代理</source>
+            <translation>프록시 사용 안 함</translation>
+        </message>
+        <message>
+            <source>网络代理与更新</source>
+            <translation>프록시 및 업데이트</translation>
+        </message>
+        <message>
+            <source>自动</source>
+            <translation>자동</translation>
+        </message>
+        <message>
+            <source>视频临时目录</source>
+            <translation>동영상 임시 폴더</translation>
+        </message>
+        <message>
+            <source>解码时按 EXIF 自动旋转</source>
+            <translation>디코딩 시 EXIF 자동 회전</translation>
+        </message>
+        <message>
+            <source>计算设备（修改后重启生效）</source>
+            <translation>연산 장치(재시작 후 적용)</translation>
+        </message>
+        <message>
+            <source>语言</source>
+            <translation>언어</translation>
+        </message>
+        <message>
+            <source>请先暂停当前任务</source>
+            <translation>먼저 현재 작업을 일시정지하세요</translation>
+        </message>
+        <message>
+            <source>跟随系统</source>
+            <translation>시스템 설정 따름</translation>
+        </message>
+        <message>
+            <source>选择目录</source>
+            <translation>폴더 선택</translation>
+        </message>
+        <message>
+            <source>需重启生效</source>
+            <translation>재시작 후 적용</translation>
+        </message>
+        <message>
+            <source>默认 AVIF 编码速度</source>
+            <translation>기본 AVIF 인코딩 속도</translation>
+        </message>
+        <message>
+            <source>默认 AVIF 质量</source>
+            <translation>기본 AVIF 품질</translation>
+        </message>
+        <message>
+            <source>默认 WebP 质量</source>
+            <translation>기본 WebP 품질</translation>
+        </message>
+    </context>
+    <context>
+        <name>SrParamsWidget</name>
+        <message>
+            <source>APNG</source>
+            <translation>APNG</translation>
+        </message>
+        <message>
+            <source>AVIF</source>
+            <translation>AVIF</translation>
+        </message>
+        <message>
+            <source>AVIF 编码速度</source>
+            <translation>AVIF 인코딩 속도</translation>
+        </message>
+        <message>
+            <source>AVIF 质量</source>
+            <translation>AVIF 품질</translation>
+        </message>
+        <message>
+            <source>BMP</source>
+            <translation>BMP</translation>
+        </message>
+        <message>
+            <source>HDR 模式</source>
+            <translation>HDR 모드</translation>
+        </message>
+        <message>
+            <source>JPG</source>
+            <translation>JPG</translation>
+        </message>
+        <message>
+            <source>JXL</source>
+            <translation>JXL</translation>
+        </message>
+        <message>
+            <source>PNG</source>
+            <translation>PNG</translation>
+        </message>
+        <message>
+            <source>Real-CUGAN syncgap</source>
+            <translation>Real-CUGAN syncgap</translation>
+        </message>
+        <message>
+            <source>WebP</source>
+            <translation>WebP</translation>
+        </message>
+        <message>
+            <source>WebP 质量</source>
+            <translation>WebP 품질</translation>
+        </message>
+        <message>
+            <source>nv12</source>
+            <translation>nv12</translation>
+        </message>
+        <message>
+            <source>p010le</source>
+            <translation>p010le</translation>
+        </message>
+        <message>
+            <source>yuv420p</source>
+            <translation>yuv420p</translation>
+        </message>
+        <message>
+            <source>yuv420p10le</source>
+            <translation>yuv420p10le</translation>
+        </message>
+        <message>
+            <source>严格校验</source>
+            <translation>엄격 검사</translation>
+        </message>
+        <message>
+            <source>位深</source>
+            <translation>비트 깊이</translation>
+        </message>
+        <message>
+            <source>保留 HDR</source>
+            <translation>HDR 유지</translation>
+        </message>
+        <message>
+            <source>保留字幕</source>
+            <translation>자막 유지</translation>
+        </message>
+        <message>
+            <source>保留音轨</source>
+            <translation>오디오 유지</translation>
+        </message>
+        <message>
+            <source>倍率</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>像素格式</source>
+            <translation>픽셀 형식</translation>
+        </message>
+        <message>
+            <source>冲突策略</source>
+            <translation>충돌 정책</translation>
+        </message>
+        <message>
+            <source>分块大小 (tile_size)</source>
+            <translation>타일 크기</translation>
+        </message>
+        <message>
+            <source>分段时长 (秒)</source>
+            <translation>세그먼트 길이 (초)</translation>
+        </message>
+        <message>
+            <source>启用 TTA（8 路增强，更慢）</source>
+            <translation>TTA 사용 (8배 증강, 느림)</translation>
+        </message>
+        <message>
+            <source>均衡</source>
+            <translation>균형</translation>
+        </message>
+        <message>
+            <source>基础参数</source>
+            <translation>기본 매개변수</translation>
+        </message>
+        <message>
+            <source>增强</source>
+            <translation>증강</translation>
+        </message>
+        <message>
+            <source>字幕</source>
+            <translation>자막</translation>
+        </message>
+        <message>
+            <source>字幕策略</source>
+            <translation>자막 정책</translation>
+        </message>
+        <message>
+            <source>宽</source>
+            <translation>너비</translation>
+        </message>
+        <message>
+            <source>小体积</source>
+            <translation>소용량</translation>
+        </message>
+        <message>
+            <source>展开详细参数</source>
+            <translation>고급 옵션 펼치기</translation>
+        </message>
+        <message>
+            <source>已启用自定义详细参数</source>
+            <translation>사용자 정의 고급 옵션 활성</translation>
+        </message>
+        <message>
+            <source>强制偶数分辨率</source>
+            <translation>짝수 해상도 강제</translation>
+        </message>
+        <message>
+            <source>当前 FFmpeg 缺少 zscale 滤镜，无法转换为 SDR</source>
+            <translation>zscale 필터가 없어 SDR 변환 불가</translation>
+        </message>
+        <message>
+            <source>按 EXIF 自动旋转</source>
+            <translation>EXIF 자동 회전</translation>
+        </message>
+        <message>
+            <source>按档位默认</source>
+            <translation>프리셋 기본</translation>
+        </message>
+        <message>
+            <source>收起详细参数</source>
+            <translation>고급 옵션 접기</translation>
+        </message>
+        <message>
+            <source>方向修正</source>
+            <translation>방향 보정</translation>
+        </message>
+        <message>
+            <source>浏览...</source>
+            <translation>찾아보기...</translation>
+        </message>
+        <message>
+            <source>画质档位</source>
+            <translation>화질 프리셋</translation>
+        </message>
+        <message>
+            <source>留空使用默认 preset</source>
+            <translation>비워 두면 기본값</translation>
+        </message>
+        <message>
+            <source>留空则使用默认输出目录</source>
+            <translation>비워 두면 기본 폴더 사용</translation>
+        </message>
+        <message>
+            <source>目录扫描</source>
+            <translation>폴더 검색</translation>
+        </message>
+        <message>
+            <source>编码预设 (preset)</source>
+            <translation>인코더 프리셋</translation>
+        </message>
+        <message>
+            <source>自动</source>
+            <translation>자동</translation>
+        </message>
+        <message>
+            <source>自动 (按容器默认)</source>
+            <translation>自动 (按容器默认)</translation>
+        </message>
+        <message>
+            <source>自动（GIF 转 WebP）</source>
+            <translation>자동 (GIF → WebP)</translation>
+        </message>
+        <message>
+            <source>若含多帧动图将仅保留首帧</source>
+            <translation>애니메이션은 첫 프레임만 유지</translation>
+        </message>
+        <message>
+            <source>覆盖</source>
+            <translation>덮어쓰기</translation>
+        </message>
+        <message>
+            <source>视频编码器</source>
+            <translation>비디오 인코더</translation>
+        </message>
+        <message>
+            <source>详细参数</source>
+            <translation>고급 매개변수</translation>
+        </message>
+        <message>
+            <source>质量参数 (CRF/CQ/QP)</source>
+            <translation>품질 값 (CRF/CQ/QP)</translation>
+        </message>
+        <message>
+            <source>超分模型</source>
+            <translation>업스케일 모델</translation>
+        </message>
+        <message>
+            <source>跳过</source>
+            <translation>건너뛰기</translation>
+        </message>
+        <message>
+            <source>跳过不兼容字幕</source>
+            <translation>호환 불가 자막 건너뛰기</translation>
+        </message>
+        <message>
+            <source>转 SDR (zscale)</source>
+            <translation>SDR 변환 (zscale)</translation>
+        </message>
+        <message>
+            <source>输出容器</source>
+            <translation>컨테이너</translation>
+        </message>
+        <message>
+            <source>输出尺寸</source>
+            <translation>출력 크기</translation>
+        </message>
+        <message>
+            <source>输出格式</source>
+            <translation>출력 형식</translation>
+        </message>
+        <message>
+            <source>输出目录</source>
+            <translation>출력 폴더</translation>
+        </message>
+        <message>
+            <source>选择输出目录</source>
+            <translation>출력 폴더 선택</translation>
+        </message>
+        <message>
+            <source>递归扫描子目录</source>
+            <translation>하위 폴더 재귀 검색</translation>
+        </message>
+        <message>
+            <source>重命名</source>
+            <translation>이름 바꾸기</translation>
+        </message>
+        <message>
+            <source>重置详细参数</source>
+            <translation>고급 옵션 초기화</translation>
+        </message>
+        <message>
+            <source>音频</source>
+            <translation>오디오</translation>
+        </message>
+        <message>
+            <source>音频编码</source>
+            <translation>오디오 코덱</translation>
+        </message>
+        <message>
+            <source>高</source>
+            <translation>높이</translation>
+        </message>
+        <message>
+            <source>高画质</source>
+            <translation>고화질</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoSrPage</name>
+        <message>
+            <source>允许 VFR 转 CFR</source>
+            <translation>VFR→CFR 변환 허용</translation>
+        </message>
+        <message>
+            <source>删除任务</source>
+            <translation>작업 삭제</translation>
+        </message>
+        <message>
+            <source>加入视频队列</source>
+            <translation>동영상 작업 추가</translation>
+        </message>
+        <message>
+            <source>参数不兼容</source>
+            <translation>호환되지 않는 설정</translation>
+        </message>
+        <message>
+            <source>在左侧拖入视频文件后加入队列</source>
+            <translation>왼쪽에 동영상을 놓아 대기열에 추가하세요</translation>
+        </message>
+        <message>
+            <source>已选择 {0} 个视频</source>
+            <translation>{0}개 동영상 선택됨</translation>
+        </message>
+        <message>
+            <source>开始</source>
+            <translation>시작</translation>
+        </message>
+        <message>
+            <source>当前分段完成后暂停</source>
+            <translation>현재 세그먼트 완료 후 일시 중지</translation>
+        </message>
+        <message>
+            <source>所选目录中未找到支持的视频文件</source>
+            <translation>所选目录中未找到支持的视频文件</translation>
+        </message>
+        <message>
+            <source>打开输出目录</source>
+            <translation>打开输出目录</translation>
+        </message>
+        <message>
+            <source>提示</source>
+            <translation>알림</translation>
+        </message>
+        <message>
+            <source>无法继续任务</source>
+            <translation>재개할 수 없음</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>일시정지</translation>
+        </message>
+        <message>
+            <source>暂无视频任务</source>
+            <translation>동영상 작업 없음</translation>
+        </message>
+        <message>
+            <source>更多</source>
+            <translation>더보기</translation>
+        </message>
+        <message>
+            <source>未选择视频文件</source>
+            <translation>동영상 미선택</translation>
+        </message>
+        <message>
+            <source>清理临时分段</source>
+            <translation>임시 세그먼트 정리</translation>
+        </message>
+        <message>
+            <source>确定删除选中的视频任务吗？</source>
+            <translation>선택한 동영상 작업을 삭제할까요?</translation>
+        </message>
+        <message>
+            <source>确定放弃进度并清理该任务的临时分段吗？</source>
+            <translation>진행을 포기하고 임시 세그먼트를 정리할까요?</translation>
+        </message>
+        <message>
+            <source>确认删除</source>
+            <translation>삭제 확인</translation>
+        </message>
+        <message>
+            <source>确认清理</source>
+            <translation>정리 확인</translation>
+        </message>
+        <message>
+            <source>空闲</source>
+            <translation>유휴</translation>
+        </message>
+        <message>
+            <source>继续</source>
+            <translation>계속</translation>
+        </message>
+        <message>
+            <source>视频任务</source>
+            <translation>동영상 작업</translation>
+        </message>
+        <message>
+            <source>请先选择视频文件</source>
+            <translation>먼저 동영상 파일을 선택하세요</translation>
+        </message>
+        <message>
+            <source>请选择有效的超分模型</source>
+            <translation>유효한 모델을 선택하세요</translation>
+        </message>
+        <message>
+            <source>跳过不兼容字幕</source>
+            <translation>호환 불가 자막 건너뛰기</translation>
+        </message>
+        <message>
+            <source>输出目录不存在：{0}</source>
+            <translation>输出目录不存在：{0}</translation>
+        </message>
+        <message>
+            <source>配置 FFmpeg</source>
+            <translation>FFmpeg 설정</translation>
+        </message>
+        <message>
+            <source>需要配置 FFmpeg</source>
+            <translation>FFmpeg 설정 필요</translation>
+        </message>
+    </context>
+    <context>
+        <name>VideoTaskTableModel</name>
+        <message>
+            <source>未完成</source>
+            <translation>미완료</translation>
+        </message>
+        <message>
+            <source>未知</source>
+            <translation>알 수 없음</translation>
+        </message>
+    </context>
+</TS>

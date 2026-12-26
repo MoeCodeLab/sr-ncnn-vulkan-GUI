@@ -1,0 +1,243 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+  workflow_dispatch:
+    inputs:
+      build_macos:
+        description: '打包 macOS Universal2 (.dmg)'
+        type: boolean
+        default: false
+      build_windows:
+        description: '打包 Windows x64 (.7z)'
+        type: boolean
+        default: true
+      build_ubuntu_appimage:
+        description: '打包 Linux x64 glibc2.39+ AppImage'
+        type: boolean
+        default: false
+      build_ubuntu_deb:
+        description: '打包 Ubuntu amd64 (.deb)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      PACKAGE_PREFIX: ${{ steps.get-package-prefix.outputs.PACKAGE_PREFIX }}
+      TAG_NAME: ${{ steps.get-package-prefix.outputs.TAG_NAME }}
+      HEAD_SHA_SHORT: ${{ steps.get-package-prefix.outputs.HEAD_SHA_SHORT }}
+      DEB_VERSION: ${{ steps.get-package-prefix.outputs.DEB_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: '0'
+      - name: 生成构建版本
+        id: get-package-prefix
+        run: python3 scripts/release_metadata.py
+
+  macos:
+    if: github.event_name == 'push' || inputs.build_macos
+    needs: [ setup ]
+    runs-on: macos-latest
+    env:
+      PACKAGENAME: ${{ needs.setup.outputs.PACKAGE_PREFIX }}_macos_universal2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller delocate wheel_filename==1.4.2
+          python scripts/build_universal2.py Pillow --out-dir build/u2_wheels
+          pip install build/u2_wheels/*.whl
+          pip install .
+          brew install create-dmg
+      - name: Build macOS Universal2 DMG
+        run: |
+          python scripts/build_package.py \
+            --target-architecture universal2 \
+            --strip \
+            --icon resources/packaging/app_icon.icns
+          xattr -cr dist/sr-ncnn-vulkan-GUI.app
+          xattr -dr com.apple.quarantine dist/sr-ncnn-vulkan-GUI.app || true
+          create-dmg \
+            --volname "sr-ncnn-vulkan-GUI" \
+            --volicon "resources/packaging/app_icon.icns" \
+            --icon "sr-ncnn-vulkan-GUI.app" 200 190 \
+            --window-pos 200 120 \
+            --window-size 800 400 \
+            --icon-size 100 \
+            --hide-extension "sr-ncnn-vulkan-GUI.app" \
+            --app-drop-link 600 185 \
+            "${{ env.PACKAGENAME }}.dmg" \
+            dist/sr-ncnn-vulkan-GUI.app
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGENAME }}
+          path: ${{ env.PACKAGENAME }}.dmg
+          if-no-files-found: error
+
+  windows:
+    if: github.event_name == 'push' || inputs.build_windows
+    needs: [ setup ]
+    runs-on: windows-latest
+    env:
+      PACKAGENAME: ${{ needs.setup.outputs.PACKAGE_PREFIX }}_windows_x64
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller
+          pip install .
+      - name: Build Windows x64 7z package
+        run: |
+          $pysideDir = python -c "import os, PySide6; print(os.path.dirname(PySide6.__file__))"
+          $shibokenDir = python -c "import os, shiboken6; print(os.path.dirname(shiboken6.__file__))"
+          $vsBinArgs = @()
+          foreach ($dllName in @("msvcp140.dll", "vcomp140.dll")) {
+            $found = $null
+            foreach ($dir in @($pysideDir, $shibokenDir, "$env:SystemRoot\System32")) {
+              $candidate = Join-Path $dir $dllName
+              if (Test-Path $candidate) { $found = $candidate; break }
+            }
+            if (-not $found) { throw "Required VS runtime DLL not found: $dllName" }
+            $vsBinArgs += @("--add-binary", "$found;.")
+          }
+          python scripts/build_package.py --icon resources/packaging/app_icon.ico @vsBinArgs
+          Copy-Item LICENSE dist\sr-ncnn-vulkan-GUI\
+          Copy-Item README.md dist\sr-ncnn-vulkan-GUI\
+          Push-Location dist
+          7z a -t7z -mx9 "..\$($env:PACKAGENAME).7z" sr-ncnn-vulkan-GUI
+          Pop-Location
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGENAME }}
+          path: ${{ env.PACKAGENAME }}.7z
+          if-no-files-found: error
+
+  ubuntu-appimage:
+    if: github.event_name == 'push' || inputs.build_ubuntu_appimage
+    needs: [ setup ]
+    runs-on: ubuntu-latest
+    container:
+      image: tonquer/ubuntu-python:24.04
+      options: --privileged
+    env:
+      PACKAGENAME: ${{ needs.setup.outputs.PACKAGE_PREFIX }}_linux_glibc2.39
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install pyinstaller
+          pip install .
+      - name: Build Linux x64 AppImage (glibc 2.39+)
+        run: |
+          python3 scripts/build_package.py --strip
+          rm -rf build/AppDir
+          mkdir -p build/AppDir/usr/bin
+          cp resources/packaging/appimage/AppRun build/AppDir/AppRun
+          cp resources/packaging/appimage/sr-ncnn-vulkan-GUI.desktop build/AppDir/sr-ncnn-vulkan-GUI.desktop
+          cp resources/packaging/app_icon.png build/AppDir/sr-ncnn-vulkan-GUI.png
+          sed -i 's/\r$//' build/AppDir/AppRun build/AppDir/sr-ncnn-vulkan-GUI.desktop
+          cp -r dist/sr-ncnn-vulkan-GUI/* build/AppDir/usr/bin/
+          find build/AppDir/usr/bin -name "libxkbcommon*" -delete
+          chmod +x build/AppDir/AppRun build/AppDir/usr/bin/sr-ncnn-vulkan-GUI
+          ARCH=x86_64 appimagetool-x86_64.AppImage build/AppDir "${{ env.PACKAGENAME }}.AppImage"
+      - name: Upload AppImage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGENAME }}
+          path: ${{ env.PACKAGENAME }}.AppImage
+          if-no-files-found: error
+
+  ubuntu-deb:
+    if: github.event_name == 'push' || inputs.build_ubuntu_deb
+    needs: [ setup ]
+    runs-on: ubuntu-latest
+    container:
+      image: tonquer/ubuntu-python:22.04
+      options: --privileged
+    env:
+      PACKAGENAME: ${{ needs.setup.outputs.PACKAGE_PREFIX }}_ubuntu_amd64
+      DEB_VERSION: ${{ needs.setup.outputs.DEB_VERSION }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install pyinstaller
+          pip install .
+      - name: Build Ubuntu amd64 deb
+        run: |
+          python3 scripts/build_package.py --strip
+          rm -rf build/deb
+          mkdir -p build/deb/DEBIAN build/deb/opt/sr-ncnn-vulkan-gui
+          cp -r dist/sr-ncnn-vulkan-GUI/* build/deb/opt/sr-ncnn-vulkan-gui/
+          find build/deb/opt/sr-ncnn-vulkan-gui -name "libxkbcommon*" -delete
+          cp resources/packaging/ubuntu/sr-ncnn-vulkan-GUI.desktop build/deb/opt/sr-ncnn-vulkan-gui/
+          cp resources/packaging/app_icon.png build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.png
+          cp LICENSE build/deb/opt/sr-ncnn-vulkan-gui/
+          sed "s/@VERSION@/${DEB_VERSION}/g" resources/packaging/ubuntu/DEBIAN/control.in > build/deb/DEBIAN/control
+          cp resources/packaging/ubuntu/DEBIAN/postinst build/deb/DEBIAN/postinst
+          cp resources/packaging/ubuntu/DEBIAN/postrm build/deb/DEBIAN/postrm
+          sed -i 's/\r$//' build/deb/DEBIAN/control build/deb/DEBIAN/postinst build/deb/DEBIAN/postrm build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.desktop
+          INSTALLED_KB=$(du -sk build/deb/opt | awk '{print $1}')
+          echo "Installed-Size: ${INSTALLED_KB}" >> build/deb/DEBIAN/control
+          chmod 755 build/deb/DEBIAN build/deb/DEBIAN/postinst build/deb/DEBIAN/postrm build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI
+          chmod 644 build/deb/DEBIAN/control build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.desktop
+          dpkg-deb --root-owner-group -b build/deb "${{ env.PACKAGENAME }}.deb"
+      - name: Upload deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.PACKAGENAME }}
+          path: ${{ env.PACKAGENAME }}.deb
+          if-no-files-found: error
+
+  release:
+    name: 发布标签构建产物
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    needs: [ setup, macos, windows, ubuntu-appimage, ubuntu-deb ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 下载构建产物
+        uses: actions/download-artifact@v4
+        with:
+          path: release-artifacts
+          merge-multiple: true
+      - name: 创建或更新草稿预发布
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          TAG_NAME: ${{ needs.setup.outputs.TAG_NAME }}
+        shell: bash
+        run: |
+          mapfile -d '' assets < <(find release-artifacts -type f \( -name '*.dmg' -o -name '*.7z' -o -name '*.AppImage' -o -name '*.deb' \) -print0)
+          if [ "${#assets[@]}" -eq 0 ]; then
+            echo "没有可发布的构建产物" >&2
+            exit 1
+          fi
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" "${assets[@]}" --clobber
+          else
+            gh release create "$TAG_NAME" "${assets[@]}" --title "$TAG_NAME" --draft --prerelease --verify-tag
+          fi

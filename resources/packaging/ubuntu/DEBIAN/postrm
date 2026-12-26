@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+rm -f /usr/share/applications/sr-ncnn-vulkan-GUI.desktop
+rm -f /usr/bin/sr-ncnn-vulkan-gui

@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+chmod 644 /opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.desktop
+cp /opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.desktop /usr/share/applications/sr-ncnn-vulkan-GUI.desktop
+ln -sf /opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI /usr/bin/sr-ncnn-vulkan-gui
