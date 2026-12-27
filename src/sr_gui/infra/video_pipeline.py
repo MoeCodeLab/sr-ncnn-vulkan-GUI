@@ -3578,7 +3578,7 @@ def _atomic_publish_no_overwrite(tmp_path: Path, dst_path: Path) -> None:
         raise
     except OSError:
         # Fallback for filesystems that do not support hard links (e.g., FAT32 / exFAT).
-        if os.name == "nt":
+        if sys.platform == "win32" and os.name == "nt":
             kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
             kernel32.MoveFileExW.argtypes = [ctypes.c_wchar_p, ctypes.c_wchar_p, ctypes.c_uint32]
             kernel32.MoveFileExW.restype = ctypes.c_int
