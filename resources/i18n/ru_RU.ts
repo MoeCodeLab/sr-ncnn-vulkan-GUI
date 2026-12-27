@@ -4,6 +4,10 @@
     <context>
         <name>AboutPage</name>
         <message>
+            <source>关于 Qt</source>
+            <translation>О Qt</translation>
+        </message>
+        <message>
             <source>发现新正式版: {0}</source>
             <translation>Доступна новая версия: {0}</translation>
         </message>
@@ -22,6 +26,10 @@
         <message>
             <source>应用信息</source>
             <translation>О приложении</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>Лицензии открытого ПО</translation>
         </message>
         <message>
             <source>当前已是最新版本</source>
@@ -52,6 +60,14 @@
             <translation>Проверка обновлений не настроена</translation>
         </message>
         <message>
+            <source>本软件基于 BSD 3-Clause 协议开源。界面基于遵循 GNU LGPL v3 协议动态链接的 Qt / PySide6，HEIF 解码基于遵循 GNU LGPL v3 协议动态加载的 libheif。</source>
+            <translation>Лицензия BSD 3-Clause. Интерфейс динамически связан с Qt / PySide6 (GNU LGPL v3), а декодирование HEIF динамически загружает libheif (GNU LGPL v3).</translation>
+        </message>
+        <message>
+            <source>查看开源许可</source>
+            <translation>Просмотреть лицензии</translation>
+        </message>
+        <message>
             <source>检查更新</source>
             <translation>Проверить обновления</translation>
         </message>
@@ -71,28 +87,12 @@
     <context>
         <name>ComparePage</name>
         <message>
-            <source>4K120 硬件直出 (libmpv)</source>
-            <translation>4K120 Аппаратный вывод (libmpv)</translation>
-        </message>
-        <message>
-            <source>FFmpeg 预览模式</source>
-            <translation>Режим предпросмотра FFmpeg</translation>
-        </message>
-        <message>
-            <source>libmpv 回退至 FFmpeg 预览...</source>
-            <translation>Переход с libmpv на предпросмотр FFmpeg...</translation>
-        </message>
-        <message>
             <source>上一帧</source>
             <translation>Пред. кадр</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>След. кадр</translation>
-        </message>
-        <message>
-            <source>不支持混合对比</source>
-            <translation>Смешанное сравнение не поддерживается</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -111,22 +111,6 @@
             <translation>Разное число кадров; ограничено меньшим</translation>
         </message>
         <message>
-            <source>双侧帧率不等，已按统一帧率对齐</source>
-            <translation>Частота кадров различается; выровнено по общему FPS</translation>
-        </message>
-        <message>
-            <source>双侧时长不等，已按较短视频截齐</source>
-            <translation>Длительность различается; ограничено коротким видео</translation>
-        </message>
-        <message>
-            <source>双视频对比</source>
-            <translation>Сравнить два видео</translation>
-        </message>
-        <message>
-            <source>取消静音</source>
-            <translation>Вкл. звук</translation>
-        </message>
-        <message>
             <source>另存为</source>
             <translation>Сохранить как</translation>
         </message>
@@ -143,16 +127,8 @@
             <translation>Своя пара</translation>
         </message>
         <message>
-            <source>打开视频</source>
-            <translation>Открыть видео</translation>
-        </message>
-        <message>
-            <source>打开视频失败</source>
-            <translation>Не удалось открыть видео</translation>
-        </message>
-        <message>
-            <source>拖拽图片或视频进行对比与播放</source>
-            <translation>Перетащите изображения или видео для сравнения и воспроизведения</translation>
+            <source>拖拽图片进行对比</source>
+            <translation>Перетащите изображения для сравнения</translation>
         </message>
         <message>
             <source>提示</source>
@@ -163,32 +139,16 @@
             <translation>Воспр.</translation>
         </message>
         <message>
-            <source>播放中断</source>
-            <translation>Воспроизведение прервано</translation>
-        </message>
-        <message>
-            <source>播放单视频</source>
-            <translation>Воспроизвести видео</translation>
-        </message>
-        <message>
-            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
-            <translation>Поддерживает быстрый тест фото, синхронное сравнение фото/видео и воспроизведение видео</translation>
+            <source>支持单图快速试跑、双图与动图同步分屏对比</source>
+            <translation>Поддерживает быстрый прогон одного фото и синхронное сравнение изображений/анимаций</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>Пауза</translation>
         </message>
         <message>
-            <source>未知错误</source>
-            <translation>Неизвестная ошибка</translation>
-        </message>
-        <message>
             <source>模型</source>
             <translation>Модели</translation>
-        </message>
-        <message>
-            <source>正在加载视频...</source>
-            <translation>Загрузка видео...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -207,10 +167,6 @@
             <translation>Сначала выберите модель</translation>
         </message>
         <message>
-            <source>请勿同时拖入图片和视频文件</source>
-            <translation>Не перетаскивайте изображения и видео одновременно</translation>
-        </message>
-        <message>
             <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
             <translation>Перетащите 2 изображения для сравнения или нажмите «Быстрый тест»</translation>
         </message>
@@ -219,20 +175,8 @@
             <translation>Выбрать исходное</translation>
         </message>
         <message>
-            <source>选择原视频</source>
-            <translation>Выберите исходное видео</translation>
-        </message>
-        <message>
             <source>选择对比图</source>
             <translation>Выбрать результат</translation>
-        </message>
-        <message>
-            <source>选择对比视频</source>
-            <translation>Выберите видео для сравнения</translation>
-        </message>
-        <message>
-            <source>选择视频文件</source>
-            <translation>Выберите видеофайл</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -241,10 +185,6 @@
         <message>
             <source>重置缩放</source>
             <translation>Сбросить масштаб</translation>
-        </message>
-        <message>
-            <source>静音</source>
-            <translation>Без звука</translation>
         </message>
     </context>
     <context>
@@ -396,7 +336,7 @@
             <translation>Сбой движка вычислений</translation>
         </message>
         <message>
-            <source>请下载官方模型包或在设置中指定模型目录</source>
+            <source>请下载模型包或在设置中指定模型目录</source>
             <translation>Скачайте модели или укажите папку в настройках</translation>
         </message>
         <message>
@@ -425,10 +365,65 @@
         </message>
     </context>
     <context>
+        <name>ImageItemTableModel</name>
+        <message>
+            <source>源文件</source>
+            <translation>Исходный файл</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Статус</translation>
+        </message>
+        <message>
+            <source>耗时 (ms)</source>
+            <translation>Время (мс)</translation>
+        </message>
+        <message>
+            <source>输入尺寸</source>
+            <translation>Входной размер</translation>
+        </message>
+        <message>
+            <source>输出尺寸</source>
+            <translation>Размер вывода</translation>
+        </message>
+        <message>
+            <source>错误</source>
+            <translation>Ошибка</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageSrPage</name>
         <message>
             <source>仅重试失败项</source>
             <translation>Повторить ошибки</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>Задача «{0}» добавлена в очередь (всего ожидает: {1}). Нажмите «Старт» для запуска.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列，正在开始处理…</source>
+            <translation>Задача «{0}» добавлена в очередь, запуск обработки…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>Задача «{0}» добавлена в очередь. Сейчас выполняется задача ({1}) «{2}»; запуск начнётся автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>Задача «{0}» уже в очереди и запустится автоматически после завершения «{1}».</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>Задача «{0}» в очереди, запуск обработки…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>Задача «{0}» снова в очереди и запустится автоматически после завершения «{1}».</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>Задача «{0}» уже выполняется.</translation>
         </message>
         <message>
             <source>任务队列</source>
@@ -443,8 +438,36 @@
             <translation>В очередь</translation>
         </message>
         <message>
+            <source>单个图片任务内同时超分的图片数（1–8）；显存不足会自动降并发，自动路由模型固定为 1</source>
+            <translation>Число одновременно обрабатываемых изображений в одной задаче (1–8); снижается при OOM, для авто-маршрутизации всегда 1.</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}（单个任务内将同时处理最多 {0} 张图片）</source>
+            <translation>Число параллельных изображений установлено на {0} (до {0} изображений одновременно в задаче).</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}，将在下一个图片任务开始时生效</source>
+            <translation>Число параллельных изображений установлено на {0} и применится к следующей задаче.</translation>
+        </message>
+        <message>
+            <source>单任务并发</source>
+            <translation>Потоки</translation>
+        </message>
+        <message>
+            <source>单任务执行中</source>
+            <translation>Выполняется задача</translation>
+        </message>
+        <message>
             <source>取消</source>
             <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>Продолжить можно только приостановленные задачи.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>изображений</translation>
         </message>
         <message>
             <source>在左侧选择或拖入图片文件夹后加入队列</source>
@@ -455,12 +478,112 @@
             <translation>Сравнить выбранное</translation>
         </message>
         <message>
+            <source>已加入</source>
+            <translation>Добавлено</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>В очереди</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>Очередь запущена</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个图片任务将按顺序串行执行…</source>
+            <translation>Очередь запущена: {0} задач(и) изображений будут выполнены последовательно…</translation>
+        </message>
+        <message>
+            <source>已将 {0} 个失败项重新加入队列</source>
+            <translation>Повторно поставлено в очередь элементов с ошибкой: {0}.</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>Запущено</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>Задача «{0}» возобновлена, запуск обработки…</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>В очереди</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>Возобновлено</translation>
+        </message>
+        <message>
+            <source>已请求取消当前任务…</source>
+            <translation>Запрошена отмена текущей задачи…</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前步骤完成后生效…</source>
+            <translation>Запрошена пауза. Задача приостановится после завершения текущего элемента…</translation>
+        </message>
+        <message>
             <source>已选择 {0} 项输入</source>
             <translation>Выбрано элементов: {0}</translation>
         </message>
         <message>
+            <source>已选择输入路径，请先点击左侧「加入队列」后再开始</source>
+            <translation>Путь выбран. Сначала нажмите «Добавить в очередь» слева, затем запустите.</translation>
+        </message>
+        <message>
+            <source>已重试</source>
+            <translation>Повтор</translation>
+        </message>
+        <message>
+            <source>并发已更新</source>
+            <translation>Потоки обновлены</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>Старт</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>Движок занят</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно может выполняться только 1 задача.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно выполняется 1 задача; выберите приостановленную задачу и нажмите «Продолжить».</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно может выполняться только 1 задача; {2} задач(и) на этой странице запустятся автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入队列」排队等待</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно выполняется 1 задача; нажмите «Добавить в очередь» слева, чтобы поставить в очередь.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>Сейчас выполняется «{0}» (по 1 задаче); новые задачи запустятся автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>Нет задач в очереди. Приостановлено задач: {0}; выберите задачу и нажмите «Продолжить».</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>Сейчас нет выполняющихся задач.</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>Выполняется</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>Последовательно выполнять задачи из очереди (по 1 задаче за раз)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>В очереди</translation>
         </message>
         <message>
             <source>提示</source>
@@ -469,6 +592,14 @@
         <message>
             <source>文件明细</source>
             <translation>Детали файлов</translation>
+        </message>
+        <message>
+            <source>文件明细（当前并行处理 {0} 张）</source>
+            <translation>Файлы задачи (параллельно обрабатывается: {0})</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>Нет задач в очереди</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -487,6 +618,10 @@
             <translation>Ещё</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>Не в очереди</translation>
+        </message>
+        <message>
             <source>未选中任务</source>
             <translation>Задача не выбрана</translation>
         </message>
@@ -495,12 +630,36 @@
             <translation>Вход не выбран</translation>
         </message>
         <message>
+            <source>本页没有排队任务，已启动队列处理视频页面的 {0} 个排队任务</source>
+            <translation>На этой странице нет задач в очереди; запущена очередь для {0} видеозадач(и).</translation>
+        </message>
+        <message>
+            <source>正在取消</source>
+            <translation>Отмена</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>Приостановка</translation>
+        </message>
+        <message>
             <source>点击上方任务查看处理明细</source>
             <translation>Выберите задачу выше для просмотра файлов</translation>
         </message>
         <message>
             <source>继续</source>
             <translation>Продолжить</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Видео</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>Сначала выберите задачу в списке, чтобы продолжить её.</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要重试的任务</source>
+            <translation>Сначала выберите задачу в списке для повтора.</translation>
         </message>
         <message>
             <source>请先选择输入文件或文件夹</source>
@@ -514,9 +673,68 @@
             <source>请选择有效的超分模型</source>
             <translation>Выберите модель</translation>
         </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>Движок занят предпросмотром или проверкой модели. Повторите попытку после завершения.</translation>
+        </message>
+        <message>
+            <source>选中的任务没有失败项需要重试</source>
+            <translation>У выбранной задачи нет элементов с ошибками для повтора.</translation>
+        </message>
+        <message>
+            <source>队列中没有待处理任务，请先在左侧选择文件并点击「加入队列」</source>
+            <translation>В очереди нет ожидающих задач. Выберите файлы слева и нажмите «Добавить в очередь».</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>Очередь пуста</translation>
+        </message>
+    </context>
+    <context>
+        <name>ImageTaskTableModel</name>
+        <message>
+            <source>任务名称</source>
+            <translation>Имя задачи</translation>
+        </message>
+        <message>
+            <source>失败</source>
+            <translation>Ошибки</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>Модели</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Статус</translation>
+        </message>
+        <message>
+            <source>输出目录</source>
+            <translation>Папка вывода</translation>
+        </message>
+        <message>
+            <source>进度</source>
+            <translation>Прогресс</translation>
+        </message>
     </context>
     <context>
         <name>MainWindow</name>
+        <message>
+            <source>不再弹出选择（可在设置中修改）</source>
+            <translation>Больше не спрашивать (можно изменить в настройках)</translation>
+        </message>
+        <message>
+            <source>关闭主窗口</source>
+            <translation>Закрыть окно</translation>
+        </message>
+        <message>
+            <source>关闭窗口时希望如何操作？</source>
+            <translation>Что сделать при закрытии окна?</translation>
+        </message>
+        <message>
+            <source>取消</source>
+            <translation>Отмена</translation>
+        </message>
         <message>
             <source>后端</source>
             <translation>Бэкенд</translation>
@@ -526,16 +744,103 @@
             <translation>Бэкенд: инициализация</translation>
         </message>
         <message>
+            <source>图片</source>
+            <translation>изображений</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」。每次仅同时执行 1 个任务，排队任务将按顺序自动开始。</source>
+            <translation>Сейчас выполняется «{0}». Одновременно выполняется 1 задача; задачи в очереди запустятся автоматически по порядку.</translation>
+        </message>
+        <message>
+            <source>显示主窗口</source>
+            <translation>Показать окно</translation>
+        </message>
+        <message>
+            <source>最小化到托盘</source>
+            <translation>Свернуть в трей</translation>
+        </message>
+        <message>
+            <source>点击「开始」按顺序串行执行队列中的任务（每次同时执行 1 个任务）。</source>
+            <translation>Нажмите «Старт» для последовательного выполнения задач очереди (по 1 задаче).</translation>
+        </message>
+        <message>
             <source>环境就绪</source>
             <translation>Готово</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Видео</translation>
         </message>
         <message>
             <source>计算设备已更改，重启应用后生效</source>
             <translation>Вычислительное устройство изменено. Перезапустите приложение.</translation>
         </message>
         <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放。</source>
+            <translation>Движок занят предпросмотром или проверкой модели и освободится автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>退出</source>
+            <translation>Выход</translation>
+        </message>
+        <message>
+            <source>退出程序</source>
+            <translation>Выйти</translation>
+        </message>
+        <message>
+            <source>队列: {0} 个任务待开始</source>
+            <translation>Очередь: ожидает {0}</translation>
+        </message>
+        <message>
+            <source>队列: 引擎忙（预览试跑中）</source>
+            <translation>Очередь: движок занят (предпросмотр)</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}）</source>
+            <translation>Очередь: выполняется ({0}: {1})</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}） · {2} 个排队（单任务串行）</source>
+            <translation>Очередь: выполняется ({0}: {1}) · в очереди {2} (посл.)</translation>
+        </message>
+        <message>
             <source>队列: 空闲</source>
             <translation>Очередь: простой</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelCatalogTableModel</name>
+        <message>
+            <source>倍率</source>
+            <translation>Масштаб</translation>
+        </message>
+        <message>
+            <source>大小</source>
+            <translation>Размер</translation>
+        </message>
+        <message>
+            <source>引擎</source>
+            <translation>Движок</translation>
+        </message>
+        <message>
+            <source>显示名称</source>
+            <translation>Название</translation>
+        </message>
+        <message>
+            <source>标签</source>
+            <translation>Теги</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Статус</translation>
+        </message>
+        <message>
+            <source>目录</source>
+            <translation>Каталог</translation>
+        </message>
+        <message>
+            <source>类型</source>
+            <translation>Тип</translation>
         </message>
     </context>
     <context>
@@ -794,16 +1099,16 @@
     <context>
         <name>ModelsPage</name>
         <message>
-            <source>下载官方模型包</source>
+            <source>下载并注册</source>
+            <translation>Скачать и зарегистрировать</translation>
+        </message>
+        <message>
+            <source>下载模型包</source>
             <translation>Скачать модели</translation>
         </message>
         <message>
-            <source>下载官方模型包或在设置中指定模型目录</source>
+            <source>下载模型包或在设置中指定模型目录</source>
             <translation>Скачайте модели или укажите папку в настройках</translation>
-        </message>
-        <message>
-            <source>下载并注册</source>
-            <translation>Скачать и зарегистрировать</translation>
         </message>
         <message>
             <source>下载模型时发生未知错误</source>
@@ -941,16 +1246,20 @@
             <translation>О программе</translation>
         </message>
         <message>
+            <source>图片对比</source>
+            <translation>Сравнение фото</translation>
+        </message>
+        <message>
             <source>图片超分</source>
             <translation>Апскейл фото</translation>
         </message>
         <message>
-            <source>对比查看</source>
-            <translation>Сравнение</translation>
-        </message>
-        <message>
             <source>模型管理</source>
             <translation>Модели</translation>
+        </message>
+        <message>
+            <source>视频播放</source>
+            <translation>Видеоплеер</translation>
         </message>
         <message>
             <source>视频超分</source>
@@ -959,6 +1268,21 @@
         <message>
             <source>设置</source>
             <translation>Настройки</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenSourceLicensesDialog</name>
+        <message>
+            <source>关闭</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>Лицензии открытого ПО</translation>
+        </message>
+        <message>
+            <source>第三方声明</source>
+            <translation>Сторонние компоненты</translation>
         </message>
     </context>
     <context>
@@ -976,6 +1300,14 @@
             <translation>Перетащите видеофайлы</translation>
         </message>
         <message>
+            <source>未选择视频文件</source>
+            <translation>Видео не выбрано</translation>
+        </message>
+        <message>
+            <source>未选择输入路径</source>
+            <translation>Вход не выбран</translation>
+        </message>
+        <message>
             <source>清除</source>
             <translation>Очистить</translation>
         </message>
@@ -986,6 +1318,61 @@
         <message>
             <source>选择目录</source>
             <translation>Выбрать папку</translation>
+        </message>
+    </context>
+    <context>
+        <name>QueueStatusBanner</name>
+        <message>
+            <source>图片</source>
+            <translation>изображений</translation>
+        </message>
+        <message>
+            <source>已有 {0} 个任务待处理，点击「开始」启动队列（单任务串行执行）</source>
+            <translation>В очереди {0} задач(и). Нажмите «Старт» для последовательного запуска (по 1 задаче).</translation>
+        </message>
+        <message>
+            <source>引擎占用</source>
+            <translation>Движок занят</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>Движок занят</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅同时执行 1 个任务，新任务将自动排队</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно выполняется только 1 задача, новые задачи будут поставлены в очередь.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅执行 1 个任务，本页 {2} 个排队任务将在其完成后自动开始</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно выполняется 1 задача; {2} задач(и) на этой странице запустятся после завершения.</translation>
+        </message>
+        <message>
+            <source>待开始</source>
+            <translation>Ожидает запуска</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>Выполняется</translation>
+        </message>
+        <message>
+            <source>查看当前任务</source>
+            <translation>Показать текущую задачу</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」（每次仅执行 1 个任务，新任务将自动排队）</source>
+            <translation>Выполняется «{0}» (одновременно выполняется 1 задача, новые задачи ставятся в очередь).</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」，另有 {1} 个排队任务将在完成后自动开始（单任务串行）</source>
+            <translation>Выполняется «{0}». Ещё {1} задач(и) в очереди запустятся автоматически после завершения (последовательный режим).</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Видео</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放</source>
+            <translation>Движок занят предпросмотром или проверкой модели и освободится автоматически после завершения.</translation>
         </message>
     </context>
     <context>
@@ -1031,6 +1418,14 @@
             <translation>Режим прокси</translation>
         </message>
         <message>
+            <source>关闭主窗口时</source>
+            <translation>При закрытии окна</translation>
+        </message>
+        <message>
+            <source>前往下载</source>
+            <translation>Скачать</translation>
+        </message>
+        <message>
             <source>单任务图片并发</source>
             <translation>Потоков на задачу фото</translation>
         </message>
@@ -1055,6 +1450,10 @@
             <translation>Сохранено</translation>
         </message>
         <message>
+            <source>已就绪</source>
+            <translation>Готово</translation>
+        </message>
+        <message>
             <source>已清理 {0} 个孤儿视频临时目录</source>
             <translation>Удалено временных папок: {0}.</translation>
         </message>
@@ -1075,8 +1474,16 @@
             <translation>Обновления</translation>
         </message>
         <message>
+            <source>最小化到托盘</source>
+            <translation>Свернуть в трей</translation>
+        </message>
+        <message>
             <source>模型目录 (models_dir)</source>
             <translation>Папка моделей (models_dir)</translation>
+        </message>
+        <message>
+            <source>每次询问</source>
+            <translation>Спрашивать каждый раз</translation>
         </message>
         <message>
             <source>浅色</source>
@@ -1097,6 +1504,10 @@
         <message>
             <source>清理残留视频临时目录</source>
             <translation>Очистить временные папки видео</translation>
+        </message>
+        <message>
+            <source>直接退出</source>
+            <translation>Выйти сразу</translation>
         </message>
         <message>
             <source>禁用代理</source>
@@ -1155,6 +1566,18 @@
             <translation>Качество AVIF по умолчанию</translation>
         </message>
         <message>
+            <source>默认 GIF 质量</source>
+            <translation>Качество GIF по умолчанию</translation>
+        </message>
+        <message>
+            <source>默认 JPEG 质量</source>
+            <translation>Качество JPEG по умолчанию</translation>
+        </message>
+        <message>
+            <source>默认 JXL 质量</source>
+            <translation>Качество JXL по умолчанию</translation>
+        </message>
+        <message>
             <source>默认 WebP 质量</source>
             <translation>Качество WebP по умолчанию</translation>
         </message>
@@ -1170,20 +1593,28 @@
             <translation>AVIF</translation>
         </message>
         <message>
-            <source>AVIF 编码速度</source>
-            <translation>Скорость AVIF</translation>
-        </message>
-        <message>
-            <source>AVIF 质量</source>
-            <translation>Качество AVIF</translation>
-        </message>
-        <message>
             <source>BMP</source>
             <translation>BMP</translation>
         </message>
         <message>
+            <source>GIF</source>
+            <translation>GIF</translation>
+        </message>
+        <message>
             <source>HDR 模式</source>
             <translation>Режим HDR</translation>
+        </message>
+        <message>
+            <source>ICO</source>
+            <translation>ICO</translation>
+        </message>
+        <message>
+            <source>J2K</source>
+            <translation>J2K</translation>
+        </message>
+        <message>
+            <source>JP2</source>
+            <translation>JP2</translation>
         </message>
         <message>
             <source>JPG</source>
@@ -1198,16 +1629,16 @@
             <translation>PNG</translation>
         </message>
         <message>
-            <source>Real-CUGAN syncgap</source>
-            <translation>Real-CUGAN syncgap</translation>
+            <source>TGA</source>
+            <translation>TGA</translation>
+        </message>
+        <message>
+            <source>TIFF</source>
+            <translation>TIFF</translation>
         </message>
         <message>
             <source>WebP</source>
             <translation>WebP</translation>
-        </message>
-        <message>
-            <source>WebP 质量</source>
-            <translation>Качество WebP</translation>
         </message>
         <message>
             <source>nv12</source>
@@ -1362,8 +1793,8 @@
             <translation>自动 (按容器默认)</translation>
         </message>
         <message>
-            <source>自动（GIF 转 WebP）</source>
-            <translation>Авто (GIF → WebP)</translation>
+            <source>自动则使用设置中的各格式默认质量；1–100 覆盖当前任务输出质量（WebP/AVIF/JXL 设为 100 为无损）</source>
+            <translation>Авто использует настройки по умолчанию для каждого формата; 1–100 переопределяет качество задачи (100 = без потерь для WebP/AVIF/JXL)</translation>
         </message>
         <message>
             <source>若含多帧动图将仅保留首帧</source>
@@ -1418,6 +1849,10 @@
             <translation>Папка вывода</translation>
         </message>
         <message>
+            <source>输出质量</source>
+            <translation>Качество вывода</translation>
+        </message>
+        <message>
             <source>选择输出目录</source>
             <translation>Выбрать папку вывода</translation>
         </message>
@@ -1451,7 +1886,134 @@
         </message>
     </context>
     <context>
+        <name>VideoPlayerPage</name>
+        <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 Аппаратный вывод (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>Режим предпросмотра FFmpeg</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>Переход с libmpv на предпросмотр FFmpeg...</translation>
+        </message>
+        <message>
+            <source>上一帧</source>
+            <translation>Пред. кадр</translation>
+        </message>
+        <message>
+            <source>下一帧</source>
+            <translation>След. кадр</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>Смешанное сравнение не поддерживается</translation>
+        </message>
+        <message>
+            <source>切换原图/结果 (T)</source>
+            <translation>До/После (T)</translation>
+        </message>
+        <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>Частота кадров различается; выровнено по общему FPS</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>Длительность различается; ограничено коротким видео</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>Сравнить два видео</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>Вкл. звук</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>Не удалось открыть видео</translation>
+        </message>
+        <message>
+            <source>拖入 1 个视频直接播放，拖入 2 个视频同步分屏对比</source>
+            <translation>Перетащите 1 видео для воспроизведения или 2 видео для синхронного сравнения</translation>
+        </message>
+        <message>
+            <source>拖拽视频进行播放或对比</source>
+            <translation>Перетащите видео для воспроизведения или сравнения</translation>
+        </message>
+        <message>
+            <source>播放</source>
+            <translation>Воспр.</translation>
+        </message>
+        <message>
+            <source>播放中断</source>
+            <translation>Воспроизведение прервано</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>Воспроизвести видео</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>Пауза</translation>
+        </message>
+        <message>
+            <source>未知错误</source>
+            <translation>Неизвестная ошибка</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>Загрузка видео...</translation>
+        </message>
+        <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>Не перетаскивайте изображения и видео одновременно</translation>
+        </message>
+        <message>
+            <source>选择原视频</source>
+            <translation>Выберите исходное видео</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>Выберите видео для сравнения</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>Выберите видеофайл</translation>
+        </message>
+        <message>
+            <source>重置缩放</source>
+            <translation>Сбросить масштаб</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>Без звука</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoSrPage</name>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>Задача «{0}» уже в очереди и запустится автоматически после завершения «{1}».</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>Задача «{0}» в очереди, запуск обработки…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>Задача «{0}» снова в очереди и запустится автоматически после завершения «{1}».</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>Задача «{0}» уже выполняется.</translation>
+        </message>
+        <message>
+            <source>任务说明</source>
+            <translation>Сведения о задаче</translation>
+        </message>
         <message>
             <source>允许 VFR 转 CFR</source>
             <translation>Разрешить VFR в CFR</translation>
@@ -1465,28 +2027,132 @@
             <translation>Добавить видео</translation>
         </message>
         <message>
+            <source>单任务执行中</source>
+            <translation>Выполняется задача</translation>
+        </message>
+        <message>
             <source>参数不兼容</source>
             <translation>Несовместимые параметры</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>Продолжить можно только приостановленные задачи.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>изображений</translation>
         </message>
         <message>
             <source>在左侧拖入视频文件后加入队列</source>
             <translation>Перетащите видео слева и добавьте в очередь</translation>
         </message>
         <message>
+            <source>复制报错信息</source>
+            <translation>Копировать ошибку</translation>
+        </message>
+        <message>
             <source>对比原/结果视频</source>
             <translation>Сравнить исходное и итоговое видео</translation>
+        </message>
+        <message>
+            <source>已加入</source>
+            <translation>Добавлено</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>Добавлено видеозадач: {0} (всего ожидает: {1}). Нажмите «Старт» для запуска.</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务，正在开始处理…</source>
+            <translation>Добавлено видеозадач: {0}, запуск обработки…</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>Добавлено видеозадач: {0}. Сейчас выполняется задача ({1}) «{2}»; запуск начнётся автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>В очереди</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>Очередь запущена</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个视频任务将按顺序串行执行…</source>
+            <translation>Очередь запущена: {0} видеозадач(и) будут выполнены последовательно…</translation>
+        </message>
+        <message>
+            <source>已复制</source>
+            <translation>Скопировано</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>Запущено</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>Задача «{0}» возобновлена, запуск обработки…</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>В очереди</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>Возобновлено</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前分段完成后生效…</source>
+            <translation>Запрошена пауза. Задача приостановится после завершения текущего сегмента…</translation>
         </message>
         <message>
             <source>已选择 {0} 个视频</source>
             <translation>Выбрано видео: {0}</translation>
         </message>
         <message>
+            <source>已选择视频文件，请先点击左侧「加入视频队列」后再开始</source>
+            <translation>Видео выбраны. Сначала нажмите «Добавить в очередь видео» слева, затем запустите.</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>Старт</translation>
         </message>
         <message>
+            <source>引擎忙</source>
+            <translation>Движок занят</translation>
+        </message>
+        <message>
             <source>当前分段完成后暂停</source>
             <translation>Пауза после текущего сегмента</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно может выполняться только 1 задача.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно выполняется 1 задача; выберите приостановленную задачу и нажмите «Продолжить».</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно может выполняться только 1 задача; {2} задач(и) на этой странице запустятся автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入视频队列」排队等待</source>
+            <translation>Сейчас выполняется задача ({0}) «{1}». Одновременно выполняется 1 задача; нажмите «Добавить в очередь видео» слева.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>Сейчас выполняется «{0}» (по 1 задаче); новые задачи запустятся автоматически после завершения.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>Нет задач в очереди. Приостановлено задач: {0}; выберите задачу и нажмите «Продолжить».</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>Сейчас нет выполняющихся задач.</translation>
         </message>
         <message>
             <source>所选目录中未找到支持的视频文件</source>
@@ -1497,12 +2163,32 @@
             <translation>打开输出目录</translation>
         </message>
         <message>
+            <source>执行中</source>
+            <translation>Выполняется</translation>
+        </message>
+        <message>
+            <source>报错信息</source>
+            <translation>Подробности ошибки</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>Последовательно выполнять задачи из очереди (по 1 задаче за раз)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>В очереди</translation>
+        </message>
+        <message>
             <source>提示</source>
             <translation>Информация</translation>
         </message>
         <message>
             <source>播放结果视频</source>
             <translation>Воспроизвести результат</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>Нет задач в очереди</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1521,8 +2207,20 @@
             <translation>Ещё</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>Не в очереди</translation>
+        </message>
+        <message>
             <source>未选择视频文件</source>
             <translation>Видео не выбрано</translation>
+        </message>
+        <message>
+            <source>本页没有排队任务，已启动队列处理图片页面的 {0} 个排队任务</source>
+            <translation>На этой странице нет задач в очереди; запущена очередь для {0} задач(и) изображений.</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>Приостановка</translation>
         </message>
         <message>
             <source>清理临时分段</source>
@@ -1553,8 +2251,16 @@
             <translation>Продолжить</translation>
         </message>
         <message>
+            <source>视频</source>
+            <translation>Видео</translation>
+        </message>
+        <message>
             <source>视频任务</source>
             <translation>Видеозадачи</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>Сначала выберите задачу в списке, чтобы продолжить её.</translation>
         </message>
         <message>
             <source>请先选择视频文件</source>
@@ -1563,6 +2269,10 @@
         <message>
             <source>请选择有效的超分模型</source>
             <translation>Выберите модель</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>Движок занят предпросмотром или проверкой модели. Повторите попытку после завершения.</translation>
         </message>
         <message>
             <source>跳过不兼容字幕</source>
@@ -1577,6 +2287,14 @@
             <translation>Настроить FFmpeg</translation>
         </message>
         <message>
+            <source>队列中没有待处理任务，请先在左侧选择视频并点击「加入视频队列」</source>
+            <translation>В очереди нет ожидающих задач. Выберите видео слева и нажмите «Добавить в очередь видео».</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>Очередь пуста</translation>
+        </message>
+        <message>
             <source>需要配置 FFmpeg</source>
             <translation>Требуется FFmpeg</translation>
         </message>
@@ -1588,12 +2306,40 @@
     <context>
         <name>VideoTaskTableModel</name>
         <message>
+            <source>VFR</source>
+            <translation>VFR</translation>
+        </message>
+        <message>
+            <source>任务名称</source>
+            <translation>Имя задачи</translation>
+        </message>
+        <message>
+            <source>分段</source>
+            <translation>Сегменты</translation>
+        </message>
+        <message>
+            <source>帧进度</source>
+            <translation>Кадры</translation>
+        </message>
+        <message>
             <source>未完成</source>
             <translation>Не завершено</translation>
         </message>
         <message>
             <source>未知</source>
             <translation>Неизвестно</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>Модели</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Статус</translation>
+        </message>
+        <message>
+            <source>说明</source>
+            <translation>Примечание</translation>
         </message>
     </context>
 </TS>

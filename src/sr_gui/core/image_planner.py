@@ -10,9 +10,84 @@ from pathlib import Path
 from sr_gui.domain.errors import DomainError
 from sr_gui.domain.jobs import ConflictPolicy, ImageItemStatus
 
-SUPPORTED_IMAGE_EXTENSIONS: frozenset[str] = frozenset(
-    {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".gif", ".apng", ".jxl", ".avif"}
+SUPPORTED_IMAGE_INPUT_EXTENSIONS: tuple[str, ...] = (
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".avif",
+    ".bmp",
+    ".gif",
+    ".apng",
+    ".jxl",
+    ".tif",
+    ".tiff",
+    ".jp2",
+    ".j2k",
+    ".ico",
+    ".tga",
+    ".heic",
+    ".heif",
+    ".cur",
+    ".pnm",
+    ".pbm",
+    ".pgm",
+    ".ppm",
+    ".psd",
 )
+
+READ_ONLY_IMAGE_EXTENSIONS: frozenset[str] = frozenset(
+    {
+        ".heic",
+        ".heif",
+        ".cur",
+        ".pnm",
+        ".pbm",
+        ".pgm",
+        ".ppm",
+        ".psd",
+    }
+)
+
+SUPPORTED_IMAGE_EXTENSIONS: frozenset[str] = frozenset(SUPPORTED_IMAGE_INPUT_EXTENSIONS)
+
+SUPPORTED_IMAGE_OUTPUT_FORMATS: tuple[str, ...] = (
+    "png",
+    "jpg",
+    "webp",
+    "gif",
+    "avif",
+    "bmp",
+    "jxl",
+    "apng",
+    "tiff",
+    "jp2",
+    "j2k",
+    "ico",
+    "tga",
+)
+
+STATIC_IMAGE_OUTPUT_FORMATS: frozenset[str] = frozenset(
+    {
+        "jpg",
+        "jpeg",
+        "png",
+        "bmp",
+        "tiff",
+        "tif",
+        "jp2",
+        "j2k",
+        "ico",
+        "tga",
+    }
+)
+
+
+def build_image_file_filter(*, include_all_files: bool = False) -> str:
+    """Build a Qt file-dialog filter covering all supported image input extensions."""
+    patterns = " ".join(f"*{ext}" for ext in SUPPORTED_IMAGE_INPUT_EXTENSIONS)
+    base = f"Images ({patterns})"
+    return f"{base};;All Files (*.*)" if include_all_files else base
 
 
 @dataclass(frozen=True)
@@ -58,9 +133,10 @@ def _resolve_target_extension(
     fmt = output_format.strip().lower()
     if not fmt or fmt == "auto":
         src_ext = src_path.suffix.lower()
-        # Upstream sr-vulkan always encodes GIF (static or animated) as WebP.
-        if src_ext == ".gif":
-            return ".webp"
+        # Upstream sr-vulkan decodes read-only formats (HEIF/HEIC, CUR, PNM/PBM/PGM/PPM, PSD)
+        # and encodes auto output as PNG.
+        if src_ext in READ_ONLY_IMAGE_EXTENSIONS:
+            return ".png"
         # Upstream sr-vulkan encodes AVIF as WebP when built without AVIF encode support.
         if src_ext == ".avif" and not avif_encode_supported:
             return ".webp"

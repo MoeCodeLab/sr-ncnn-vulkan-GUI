@@ -1,4 +1,4 @@
-"""Left navigation rail widget for switching between the 6 top-level pages."""
+"""Left navigation rail widget for switching between the 7 top-level pages."""
 
 from __future__ import annotations
 
@@ -20,7 +20,8 @@ from sr_gui.version import APP_DISPLAY_NAME, __version__
 PAGE_KEYS: tuple[str, ...] = (
     "图片超分",
     "视频超分",
-    "对比查看",
+    "图片对比",
+    "视频播放",
     "模型管理",
     "设置",
     "关于",
@@ -30,12 +31,13 @@ PAGE_ICON_NAMES: tuple[str, ...] = (
     "image",
     "video",
     "compare",
+    "play",
     "models",
     "settings",
     "about",
 )
 
-_PRIMARY_PAGE_COUNT = 4
+_PRIMARY_PAGE_COUNT = 5
 
 
 class NavRail(QFrame):

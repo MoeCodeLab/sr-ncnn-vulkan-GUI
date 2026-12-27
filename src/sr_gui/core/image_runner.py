@@ -161,6 +161,7 @@ class ImageBatchRunner:
         task: ImageTask,
         model_index: int,
         initial_tile: int,
+        on_item_updated: ItemUpdateCallback | None = None,
     ) -> tuple[ImageTaskItem, ProcessImageResult, int, bool]:
         """Process one item with tile-size ladder retry on OOM.
 
@@ -169,6 +170,8 @@ class ImageBatchRunner:
         """
         assert item.id is not None
         self._repository.update_image_item(item.id, status=ImageItemStatus.PROCESSING)
+        if on_item_updated is not None:
+            on_item_updated(replace(item, status=ImageItemStatus.PROCESSING))
 
         try:
             src_bytes = Path(item.src_path).read_bytes()
@@ -193,6 +196,7 @@ class ImageBatchRunner:
                 height=task.params.height,
                 output_format=out_fmt,
                 tile_size=tile_size,
+                quality=task.params.quality,
             )
             if res.error_code == "device_lost":
                 return item, res, tile_size, saw_oom
@@ -306,6 +310,7 @@ class ImageBatchRunner:
                         task=task,
                         model_index=model_index,
                         initial_tile=initial_tile,
+                        on_item_updated=on_item_updated,
                     )
                     in_flight[fut] = next_item
 

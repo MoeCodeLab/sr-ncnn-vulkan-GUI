@@ -1,4 +1,4 @@
-"""Cross-platform PyInstaller packaging script for sr-ncnn-vulkan-GUI.
+"""Cross-platform PyInstaller packaging script for SR GUI.
 
 Compiles Qt translations via ``pyside6-lrelease`` / ``lrelease``, builds an
 ``--onedir --windowed`` bundle via PyInstaller (excluding model weights and
@@ -18,7 +18,7 @@ import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
-APP_BUNDLE_NAME = "sr-ncnn-vulkan-GUI"
+APP_BUNDLE_NAME = "SR-GUI"
 TRANSLATION_NAMES: tuple[str, ...] = (
     "en_US",
     "zh_CN",
@@ -41,6 +41,11 @@ THEME_ICON_NAMES: tuple[str, ...] = (
     "checkbox_unchecked.svg",
     "checkbox_checked.svg",
     "checkbox_disabled.svg",
+)
+LICENSE_FILE_NAMES: tuple[str, ...] = (
+    "THIRD_PARTY_LICENSES.md",
+    "LGPL-3.0.txt",
+    "GPL-3.0.txt",
 )
 EXCLUDED_MODEL_PACKAGES: tuple[str, ...] = (
     "sr_vulkan_model_waifu2x",
@@ -156,6 +161,28 @@ def _default_icon_path(repo_root: Path) -> Path | None:
     return None
 
 
+def _resolve_icon_path(repo_root: Path, icon_path: Path | None) -> Path | None:
+    """Resolve an optional icon path to an absolute path for PyInstaller.
+
+    PyInstaller evaluates relative ``icon`` paths inside the generated ``.spec``
+    file relative to ``--specpath`` (here ``work_dir``), not ``cwd``. Resolving
+    relative paths to absolute paths prevents ``BUNDLE`` / ``EXE`` from looking
+    for icons inside ``build/pyinstaller/``.
+    """
+    if icon_path is None:
+        default_icon = _default_icon_path(repo_root)
+        return default_icon.resolve() if default_icon is not None else None
+    if icon_path.is_absolute():
+        candidate = icon_path
+    elif icon_path.is_file():
+        candidate = icon_path.resolve()
+    else:
+        candidate = (repo_root / icon_path).resolve()
+    if not candidate.is_file():
+        raise FileNotFoundError(f"Icon file not found: {icon_path}")
+    return candidate
+
+
 def build_pyinstaller_command(
     repo_root: Path,
     qm_files: Sequence[Path],
@@ -169,8 +196,13 @@ def build_pyinstaller_command(
 ) -> list[str]:
     """Construct the cross-platform PyInstaller command line."""
     sep = os.pathsep
+    repo_root = repo_root if repo_root.is_absolute() else repo_root.resolve()
+    dist_dir = dist_dir if dist_dir.is_absolute() else dist_dir.resolve()
+    work_dir = work_dir if work_dir.is_absolute() else work_dir.resolve()
     theme_src = repo_root / "resources" / "themes" / "app.qss.tmpl"
     theme_icons_dir = repo_root / "resources" / "themes" / "icons"
+    licenses_dir = repo_root / "resources" / "licenses"
+    app_icon_png = repo_root / "resources" / "packaging" / "app_icon.png"
     entry_script = repo_root / "src" / "sr_gui" / "__main__.py"
 
     cmd: list[str] = [
@@ -195,20 +227,38 @@ def build_pyinstaller_command(
         f"{theme_src}{sep}resources/themes",
         "--add-data",
         f"{theme_icons_dir}{sep}resources/themes/icons",
+        "--add-data",
+        f"{licenses_dir}{sep}resources/licenses",
+        "--add-data",
+        f"{app_icon_png}{sep}resources/packaging",
     ]
     if target_architecture:
         cmd.extend(["--target-architecture", target_architecture])
     if strip:
         cmd.append("--strip")
-    resolved_icon = icon_path if icon_path is not None else _default_icon_path(repo_root)
-    if resolved_icon is not None and resolved_icon.is_file():
+    resolved_icon = _resolve_icon_path(repo_root, icon_path)
+    if resolved_icon is not None:
         cmd.extend(["--icon", str(resolved_icon)])
     for binary_spec in add_binaries:
         cmd.extend(["--add-binary", binary_spec])
     for qm_path in qm_files:
-        cmd.extend(["--add-data", f"{qm_path}{sep}resources/i18n"])
+        abs_qm = qm_path if qm_path.is_absolute() else qm_path.resolve()
+        cmd.extend(["--add-data", f"{abs_qm}{sep}resources/i18n"])
 
-    cmd.extend(["--collect-binaries", "sr_vulkan", "--hidden-import", "sr_vulkan.sr_vulkan"])
+    cmd.extend(
+        [
+            "--collect-binaries",
+            "sr_vulkan",
+            "--hidden-import",
+            "sr_vulkan.sr_vulkan",
+            "--collect-binaries",
+            "sr_vulkan_plugin_heif",
+            "--collect-data",
+            "sr_vulkan_plugin_heif",
+            "--hidden-import",
+            "sr_vulkan_plugin_heif",
+        ]
+    )
 
     # Override sr-vulkan's pyinstaller40 hook hidden imports so no models are bundled (NG2).
     for model_pkg in EXCLUDED_MODEL_PACKAGES:
@@ -252,6 +302,8 @@ def verify_bundle(dist_dir: Path) -> Path:
             for variant in ("light", "dark")
             for icon_name in THEME_ICON_NAMES
         ),
+        *(Path(f"resources/licenses/{name}") for name in LICENSE_FILE_NAMES),
+        Path("resources/packaging/app_icon.png"),
         *(Path(f"resources/i18n/{name}.qm") for name in TRANSLATION_NAMES),
     )
     all_files = [path for path in bundle_dir.rglob("*") if path.is_file()]
@@ -336,7 +388,7 @@ def verify_frozen_smoke_dispatch(exe_path: Path, *, timeout_s: float = 30.0) -> 
 
 def main(argv: Sequence[str] | None = None) -> int:
     """Compile translations, run PyInstaller, validate bundle, and smoke-test early dispatch."""
-    parser = argparse.ArgumentParser(description="Build sr-ncnn-vulkan-GUI standalone package.")
+    parser = argparse.ArgumentParser(description="Build SR GUI standalone package.")
     parser.add_argument(
         "--skip-smoke-check",
         action="store_true",

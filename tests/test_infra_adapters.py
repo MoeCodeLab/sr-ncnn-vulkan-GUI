@@ -52,20 +52,17 @@ def test_app_paths_all_platforms_and_frozen(tmp_path: Path) -> None:
         frozen=True,
         meipass=tmp_path / "meipass",
     )
-    assert win.config_dir == tmp_path / "roaming" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI"
-    assert win.data_dir == tmp_path / "local" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI"
+    assert win.config_dir == tmp_path / "roaming" / "MoeCodeLab" / "SRGUI"
+    assert win.data_dir == tmp_path / "local" / "MoeCodeLab" / "SRGUI"
     assert win.video_work_dir == win.data_dir / "cache" / "video_work"
     assert win.resources_dir == tmp_path / "meipass" / "resources"
 
     mac = AppPaths.for_platform(platform="darwin", env={}, home=tmp_path)
-    assert (
-        mac.config_dir
-        == tmp_path / "Library" / "Application Support" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI"
-    )
+    assert mac.config_dir == tmp_path / "Library" / "Application Support" / "MoeCodeLab" / "SRGUI"
     assert mac.data_dir == mac.config_dir
     assert (
         mac.video_work_dir
-        == tmp_path / "Library" / "Caches" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI" / "video_work"
+        == tmp_path / "Library" / "Caches" / "MoeCodeLab" / "SRGUI" / "video_work"
     )
 
     linux = AppPaths.for_platform(
@@ -77,12 +74,9 @@ def test_app_paths_all_platforms_and_frozen(tmp_path: Path) -> None:
         },
         home=tmp_path,
     )
-    assert linux.config_dir == tmp_path / "cfg" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI"
-    assert linux.data_dir == tmp_path / "dat" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI"
-    assert (
-        linux.video_work_dir
-        == tmp_path / "cache" / "MoeCodeLab" / "sr-ncnn-vulkan-GUI" / "video_work"
-    )
+    assert linux.config_dir == tmp_path / "cfg" / "MoeCodeLab" / "SRGUI"
+    assert linux.data_dir == tmp_path / "dat" / "MoeCodeLab" / "SRGUI"
+    assert linux.video_work_dir == tmp_path / "cache" / "MoeCodeLab" / "SRGUI" / "video_work"
 
 
 # ---------------------------------------------------------------------------
@@ -180,6 +174,9 @@ def test_sr_adapter_init_replay_and_backend_detection() -> None:
                 webp_quality=85,
                 avif_quality=72,
                 avif_speed=4,
+                jpeg_quality=88,
+                jxl_quality=92,
+                gif_quality=82,
                 realcugan_syncgap=2,
             ),
             custom_models=[custom],
@@ -204,18 +201,33 @@ def test_sr_adapter_init_replay_and_backend_detection() -> None:
         assert ("setWebpQuality", (85,), {}) in sr_mod.calls
         assert ("setAvifQuality", (72,), {}) in sr_mod.calls
         assert ("setAvifSpeed", (4,), {}) in sr_mod.calls
+        assert ("setJpegQuality", (88,), {}) in sr_mod.calls
+        assert ("setJxlQuality", (92,), {}) in sr_mod.calls
+        assert ("setGifQuality", (82,), {}) in sr_mod.calls
         assert ("setAutoTransform", (True,), {}) in sr_mod.calls
         assert ("setRealcuganSyncgap", (2,), {}) in sr_mod.calls
         assert "registerModel" in call_names
 
         adapter.update_avif_quality(95)
         adapter.update_avif_speed(2)
+        adapter.update_jpeg_quality(91)
+        adapter.update_jxl_quality(96)
+        adapter.update_gif_quality(75)
         assert ("setAvifQuality", (95,), {}) in sr_mod.calls
         assert ("setAvifSpeed", (2,), {}) in sr_mod.calls
+        assert ("setJpegQuality", (91,), {}) in sr_mod.calls
+        assert ("setJxlQuality", (96,), {}) in sr_mod.calls
+        assert ("setGifQuality", (75,), {}) in sr_mod.calls
         with pytest.raises(ValueError):
             adapter.update_avif_quality(0)
         with pytest.raises(ValueError):
             adapter.update_avif_speed(11)
+        with pytest.raises(ValueError):
+            adapter.update_jpeg_quality(0)
+        with pytest.raises(ValueError):
+            adapter.update_jxl_quality(101)
+        with pytest.raises(ValueError):
+            adapter.update_gif_quality(0)
 
         models = adapter.get_model_list()
         assert any(
@@ -255,9 +267,14 @@ def test_sr_adapter_lease_busy_and_process_overloads() -> None:
             with pytest.raises(EngineBusyError):
                 adapter.update_syncgap(1)
 
-            res_scale = adapter.process(b"img", 1, scale=2.0, output_format="webp", tile_size=100)
+            res_scale = adapter.process(
+                b"img", 1, scale=2.0, output_format="webp", tile_size=100, quality=88
+            )
             assert res_scale.data == b"out-bytes"
             assert res_scale.error_code == "ok"
+            assert sr_mod.calls[-1][2].get("quality") == 88
+            with pytest.raises(ValueError):
+                adapter.process(b"img", 1, scale=2.0, quality=101)
 
             res_wh = adapter.process(b"img", 1, width=320, height=240, output_format="png")
             assert res_wh.out_width == 32
@@ -483,23 +500,24 @@ def test_cli_smoke_test_dispatch_does_not_import_pyside6(tmp_path: Path) -> None
 
 
 def test_image_decode_proxy_exif_jxl_16bit_and_downscale(tmp_path: Path) -> None:
-    sr_mod = FakeSrModule()
-    gateway = MediaCodecGateway(sr_module=sr_mod, video_module=FakeVideoModule())
-    proxy = ImageDecodeProxy(media_gateway=gateway)
-
-    # EXIF orientation 6 swaps 20x10 -> 10x20 when auto_transform=True
+    # Real sr_vulkan decodeRaw verifies EXIF auto-orientation and max_edge downscaling.
+    real_proxy = ImageDecodeProxy()
     jpeg_bytes = make_exif_rotated_jpeg_bytes(20, 10, orientation=6)
-    rotated = proxy.decode_static(jpeg_bytes, auto_transform=True)
+    rotated = real_proxy.decode_static(jpeg_bytes, auto_transform=True)
     assert (rotated.width, rotated.height) == (10, 20)
-    raw = proxy.decode_static(jpeg_bytes, auto_transform=False)
+    raw = real_proxy.decode_static(jpeg_bytes, auto_transform=False)
     assert (raw.width, raw.height) == (20, 10)
 
-    # Static max_edge downsampling
     png_bytes = make_png_bytes(40, 20)
-    small = proxy.decode_static(png_bytes, max_edge=10)
+    small = real_proxy.decode_static(png_bytes, max_edge=10)
     assert (small.width, small.height) == (10, 5)
     assert small.downsampled is True
     assert (small.orig_width, small.orig_height) == (40, 20)
+
+    # All formats route cleanly through MediaCodecGateway.decode_raw & probe_image.
+    sr_mod = FakeSrModule()
+    gateway = MediaCodecGateway(sr_module=sr_mod, video_module=FakeVideoModule())
+    proxy = ImageDecodeProxy(media_gateway=gateway)
 
     # JXL path routes through decode_raw
     jxl_path = tmp_path / "sample.jxl"
@@ -508,25 +526,34 @@ def test_image_decode_proxy_exif_jxl_16bit_and_downscale(tmp_path: Path) -> None
     assert jxl_frame.bit_depth == 16
     assert any(c[0] == "decodeRaw" for c in sr_mod.calls)
 
-    # AVIF path and raw ISOBMFF ftyp bytes route through decode_raw
-    sr_mod.calls.clear()
-    avif_header = b"\x00\x00\x00\x1cftypavif\x00\x00\x00\x00avifmif1miaf"
-    avif_path = tmp_path / "sample.avif"
-    avif_path.write_bytes(avif_header)
-    avif_frame = proxy.decode_static(avif_path, max_edge=8192, auto_transform=True)
-    assert avif_frame.width == 8
-    assert any(c[0] == "decodeRaw" for c in sr_mod.calls)
+    # AVIF / HEIC / 16-bit PNG / TIFF / JP2 / J2K / CUR / PSD / PNM / TGA all route via decode_raw
+    native_samples = (
+        ("sample.avif", b"\x00\x00\x00\x1cftypavif\x00\x00\x00\x00avifmif1miaf"),
+        ("sample.heic", b"\x00\x00\x00\x18ftypheic\x00\x00\x00\x00mif1heic"),
+        ("sample16.png", make_16bit_png_header_bytes()),
+        ("sample.tiff", b"II*\x00\x08\x00\x00\x00"),
+        ("sample.jp2", b"\x00\x00\x00\x0cjP  \r\n\x87\n\x00\x00"),
+        ("sample.j2k", b"\xff\x4f\xff\x51\x00\x2f"),
+        ("sample.cur", b"\x00\x00\x02\x00\x01\x00\x10\x10"),
+        ("sample.psd", b"8BPS\x00\x01\x00\x00\x00\x00\x00\x00"),
+        ("sample.ppm", b"P6\n2 2\n255\n\x00\x00\x00"),
+        ("sample.tga", b"stub-tga"),
+    )
+    for filename, magic_bytes in native_samples:
+        sample_path = tmp_path / filename
+        sample_path.write_bytes(magic_bytes)
 
-    sr_mod.calls.clear()
-    avif_raw_frame = proxy.decode_static(avif_header, max_edge=8192, auto_transform=True)
-    assert avif_raw_frame.width == 8
-    assert any(c[0] == "decodeRaw" for c in sr_mod.calls)
+        sr_mod.calls.clear()
+        frame_by_path = proxy.decode_static(sample_path, max_edge=8192, auto_transform=True)
+        assert frame_by_path.width == 8
+        assert proxy.is_animated(sample_path) is False
+        assert any(c[0] == "decodeRaw" for c in sr_mod.calls)
 
-    # 16-bit PNG routes through decode_raw
-    sr_mod.calls.clear()
-    png16_frame = proxy.decode_static(make_16bit_png_header_bytes(), max_edge=8192)
-    assert png16_frame.bit_depth == 16
-    assert any(c[0] == "decodeRaw" for c in sr_mod.calls)
+        sr_mod.calls.clear()
+        frame_by_bytes = proxy.decode_static(magic_bytes, max_edge=8192, auto_transform=True)
+        assert frame_by_bytes.width == 8
+        assert proxy.is_animated(magic_bytes) is False
+        assert any(c[0] == "decodeRaw" for c in sr_mod.calls)
 
 
 def test_image_decode_proxy_animation_lru_bounds() -> None:

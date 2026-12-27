@@ -228,6 +228,12 @@ QLabel[role="statusChip"][status="ok"] {
     border-color: ${status_ok_border};
 }
 
+QLabel[role="statusChip"][status="info"] {
+    background-color: ${accent_soft};
+    color: ${accent};
+    border-color: ${accent_border_soft};
+}
+
 QLabel[role="statusChip"][status="warn"] {
     background-color: ${status_warn_soft};
     color: ${status_warn};
@@ -281,6 +287,30 @@ QFrame#InlineWarnBanner {
 QFrame#RestartBanner QLabel,
 QFrame#InlineWarnBanner QLabel {
     color: ${badge_text};
+    font-weight: 500;
+}
+
+QFrame#QueueFeedbackBanner {
+    background-color: ${accent_soft};
+    border: 1px solid ${accent_border_soft};
+    border-left: 2px solid ${accent};
+    border-radius: 8px;
+}
+
+QFrame#QueueFeedbackBanner[severity="warn"] {
+    background-color: ${status_warn_soft};
+    border: 1px solid ${status_warn_border};
+    border-left: 2px solid ${status_warn};
+}
+
+QFrame#QueueFeedbackBanner[severity="ok"] {
+    background-color: ${status_ok_soft};
+    border: 1px solid ${status_ok_border};
+    border-left: 2px solid ${status_ok};
+}
+
+QFrame#QueueFeedbackBanner QLabel {
+    color: ${text_primary};
     font-weight: 500;
 }
 

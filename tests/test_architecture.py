@@ -78,3 +78,12 @@ def test_domain_imports_only_stdlib_and_domain() -> None:
                 continue
             violations.append(f"{path.relative_to(REPO_ROOT)}:{lineno} imports {module}")
     assert not violations, "Forbidden domain imports:\n" + "\n".join(violations)
+
+
+def test_no_pillow_in_src() -> None:
+    violations: list[str] = []
+    for path in _iter_py_files(SRC_ROOT):
+        for module, lineno in _extract_imported_roots(path):
+            if module == "PIL" or module.startswith("PIL."):
+                violations.append(f"{path.relative_to(REPO_ROOT)}:{lineno} imports {module}")
+    assert not violations, "Forbidden Pillow imports in runtime src:\n" + "\n".join(violations)

@@ -4,6 +4,10 @@
     <context>
         <name>AboutPage</name>
         <message>
+            <source>关于 Qt</source>
+            <translation>Qt 정보</translation>
+        </message>
+        <message>
             <source>发现新正式版: {0}</source>
             <translation>새 정식 버전: {0}</translation>
         </message>
@@ -22,6 +26,10 @@
         <message>
             <source>应用信息</source>
             <translation>앱 정보</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>오픈 소스 라이선스</translation>
         </message>
         <message>
             <source>当前已是最新版本</source>
@@ -52,6 +60,14 @@
             <translation>업데이트 확인 서비스 미설정</translation>
         </message>
         <message>
+            <source>本软件基于 BSD 3-Clause 协议开源。界面基于遵循 GNU LGPL v3 协议动态链接的 Qt / PySide6，HEIF 解码基于遵循 GNU LGPL v3 协议动态加载的 libheif。</source>
+            <translation>이 소프트웨어는 BSD 3-Clause 라이선스로 제공됩니다. UI는 GNU LGPL v3에 따라 Qt / PySide6에 동적 링크하며, HEIF 디코딩은 GNU LGPL v3에 따라 libheif를 동적 로드합니다.</translation>
+        </message>
+        <message>
+            <source>查看开源许可</source>
+            <translation>오픈 소스 라이선스 보기</translation>
+        </message>
+        <message>
             <source>检查更新</source>
             <translation>업데이트 확인</translation>
         </message>
@@ -71,28 +87,12 @@
     <context>
         <name>ComparePage</name>
         <message>
-            <source>4K120 硬件直出 (libmpv)</source>
-            <translation>4K120 하드웨어 직출력 (libmpv)</translation>
-        </message>
-        <message>
-            <source>FFmpeg 预览模式</source>
-            <translation>FFmpeg 미리보기 모드</translation>
-        </message>
-        <message>
-            <source>libmpv 回退至 FFmpeg 预览...</source>
-            <translation>libmpv에서 FFmpeg 미리보기로 전환 중...</translation>
-        </message>
-        <message>
             <source>上一帧</source>
             <translation>이전 프레임</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>다음 프레임</translation>
-        </message>
-        <message>
-            <source>不支持混合对比</source>
-            <translation>혼합 비교는 지원되지 않습니다</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -111,22 +111,6 @@
             <translation>프레임 수가 달라 짧은 쪽에 맞췄습니다</translation>
         </message>
         <message>
-            <source>双侧帧率不等，已按统一帧率对齐</source>
-            <translation>프레임률이 달라 공통 FPS로 정렬했습니다</translation>
-        </message>
-        <message>
-            <source>双侧时长不等，已按较短视频截齐</source>
-            <translation>길이가 달라 짧은 비디오에 맞췄습니다</translation>
-        </message>
-        <message>
-            <source>双视频对比</source>
-            <translation>두 비디오 비교</translation>
-        </message>
-        <message>
-            <source>取消静音</source>
-            <translation>음소거 해제</translation>
-        </message>
-        <message>
             <source>另存为</source>
             <translation>다른 이름으로 저장</translation>
         </message>
@@ -143,16 +127,8 @@
             <translation>수동 비교</translation>
         </message>
         <message>
-            <source>打开视频</source>
-            <translation>비디오 열기</translation>
-        </message>
-        <message>
-            <source>打开视频失败</source>
-            <translation>비디오 열기 실패</translation>
-        </message>
-        <message>
-            <source>拖拽图片或视频进行对比与播放</source>
-            <translation>이미지 또는 비디오를 드래그하여 비교 및 재생</translation>
+            <source>拖拽图片进行对比</source>
+            <translation>이미지를 드래그하여 비교</translation>
         </message>
         <message>
             <source>提示</source>
@@ -163,32 +139,16 @@
             <translation>재생</translation>
         </message>
         <message>
-            <source>播放中断</source>
-            <translation>재생이 중단되었습니다</translation>
-        </message>
-        <message>
-            <source>播放单视频</source>
-            <translation>단일 비디오 재생</translation>
-        </message>
-        <message>
-            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
-            <translation>단일 이미지 빠른 미리보기, 이미지/비디오 동기 분할 비교, 단일 비디오 재생 지원</translation>
+            <source>支持单图快速试跑、双图与动图同步分屏对比</source>
+            <translation>단일 이미지 빠른 실행 및 정지/애니메이션 이미지 동기 분할 비교 지원</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>일시정지</translation>
         </message>
         <message>
-            <source>未知错误</source>
-            <translation>알 수 없는 오류</translation>
-        </message>
-        <message>
             <source>模型</source>
             <translation>모델</translation>
-        </message>
-        <message>
-            <source>正在加载视频...</source>
-            <translation>비디오 불러오는 중...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -207,10 +167,6 @@
             <translation>먼저 모델을 선택하세요</translation>
         </message>
         <message>
-            <source>请勿同时拖入图片和视频文件</source>
-            <translation>이미지와 비디오 파일을 함께 드래그하지 마세요</translation>
-        </message>
-        <message>
             <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
             <translation>비교하려면 이미지 2장을 드래그하거나 '빠른 미리보기'를 사용하세요</translation>
         </message>
@@ -219,20 +175,8 @@
             <translation>원본 이미지 선택</translation>
         </message>
         <message>
-            <source>选择原视频</source>
-            <translation>원본 비디오 선택</translation>
-        </message>
-        <message>
             <source>选择对比图</source>
             <translation>결과 이미지 선택</translation>
-        </message>
-        <message>
-            <source>选择对比视频</source>
-            <translation>비교 비디오 선택</translation>
-        </message>
-        <message>
-            <source>选择视频文件</source>
-            <translation>비디오 파일 선택</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -241,10 +185,6 @@
         <message>
             <source>重置缩放</source>
             <translation>배율 초기화</translation>
-        </message>
-        <message>
-            <source>静音</source>
-            <translation>음소거</translation>
         </message>
     </context>
     <context>
@@ -396,8 +336,8 @@
             <translation>연산 엔진 초기화 실패</translation>
         </message>
         <message>
-            <source>请下载官方模型包或在设置中指定模型目录</source>
-            <translation>공식 모델을 다운로드하거나 설정에서 지정하세요</translation>
+            <source>请下载模型包或在设置中指定模型目录</source>
+            <translation>모델을 다운로드하거나 설정에서 지정하세요</translation>
         </message>
         <message>
             <source>请在 FFmpeg 同目录提供 ffprobe 以启用分段视频超分</source>
@@ -425,10 +365,65 @@
         </message>
     </context>
     <context>
+        <name>ImageItemTableModel</name>
+        <message>
+            <source>源文件</source>
+            <translation>원본 파일</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>耗时 (ms)</source>
+            <translation>소요 시간 (ms)</translation>
+        </message>
+        <message>
+            <source>输入尺寸</source>
+            <translation>입력 크기</translation>
+        </message>
+        <message>
+            <source>输出尺寸</source>
+            <translation>출력 크기</translation>
+        </message>
+        <message>
+            <source>错误</source>
+            <translation>오류</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageSrPage</name>
         <message>
             <source>仅重试失败项</source>
             <translation>실패 항목만 재시도</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>작업 "{0}"이(가) 대기열에 추가되었습니다 (총 {1}개 대기). '시작'을 클릭해 처리를 시작하세요.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列，正在开始处理…</source>
+            <translation>작업 "{0}"이(가) 대기열에 추가되어 처리를 시작합니다…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>작업 "{0}"이(가) 대기열에 추가되었습니다. 현재 {1} 작업 "{2}" 실행 중이며 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>작업 "{0}"은(는) 이미 대기 중이며 "{1}" 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>작업 "{0}"이(가) 대기 중이며 처리를 시작합니다…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>작업 "{0}"이(가) 다시 대기열에 추가되었으며 "{1}" 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>작업 "{0}"은(는) 이미 실행 중입니다.</translation>
         </message>
         <message>
             <source>任务队列</source>
@@ -443,8 +438,36 @@
             <translation>대기열에 추가</translation>
         </message>
         <message>
+            <source>单个图片任务内同时超分的图片数（1–8）；显存不足会自动降并发，自动路由模型固定为 1</source>
+            <translation>단일 이미지 작업 내에서 동시에 초해상도 처리할 이미지 수 (1–8); VRAM 부족 시 자동 감소하며 자동 라우팅 모델은 1로 고정됩니다.</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}（单个任务内将同时处理最多 {0} 张图片）</source>
+            <translation>단일 작업 이미지 동시 처리 수가 {0}(으)로 설정되었습니다 (작업당 최대 {0}장 병렬 처리).</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}，将在下一个图片任务开始时生效</source>
+            <translation>단일 작업 이미지 동시 처리 수가 {0}(으)로 설정되었습니다. 다음 이미지 작업부터 적용됩니다.</translation>
+        </message>
+        <message>
+            <source>单任务并发</source>
+            <translation>동시 처리 수</translation>
+        </message>
+        <message>
+            <source>单任务执行中</source>
+            <translation>단일 작업 실행 중</translation>
+        </message>
+        <message>
             <source>取消</source>
             <translation>취소</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>일시 중지된 작업만 계속할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>이미지</translation>
         </message>
         <message>
             <source>在左侧选择或拖入图片文件夹后加入队列</source>
@@ -455,12 +478,112 @@
             <translation>선택 항목 비교</translation>
         </message>
         <message>
+            <source>已加入</source>
+            <translation>추가됨</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>대기열에 추가됨</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>대기열 시작됨</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个图片任务将按顺序串行执行…</source>
+            <translation>대기열이 시작되었습니다. 이미지 작업 {0}개를 순서대로 실행합니다…</translation>
+        </message>
+        <message>
+            <source>已将 {0} 个失败项重新加入队列</source>
+            <translation>실패한 항목 {0}개를 다시 대기열에 추가했습니다.</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>시작됨</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>작업 "{0}"을(를) 재개하여 처리를 시작합니다…</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>대기 중</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>재개됨</translation>
+        </message>
+        <message>
+            <source>已请求取消当前任务…</source>
+            <translation>현재 작업 취소를 요청했습니다…</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前步骤完成后生效…</source>
+            <translation>일시 중지를 요청했습니다. 현재 항목 완료 후 적용됩니다…</translation>
+        </message>
+        <message>
             <source>已选择 {0} 项输入</source>
             <translation>{0}개 선택됨</translation>
         </message>
         <message>
+            <source>已选择输入路径，请先点击左侧「加入队列」后再开始</source>
+            <translation>입력 경로가 선택되었습니다. 시작하기 전에 왼쪽의 '대기열에 추가'를 먼저 클릭하세요.</translation>
+        </message>
+        <message>
+            <source>已重试</source>
+            <translation>재시도 중</translation>
+        </message>
+        <message>
+            <source>并发已更新</source>
+            <translation>동시 처리 수 업데이트됨</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>시작</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>엔진 사용 중</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있습니다. 일시 중지된 작업을 이어 실행하려면 선택 후 '계속'을 클릭하세요.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있으며, 이 페이지의 대기 작업 {2}개는 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入队列」排队等待</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있습니다. 왼쪽의 '대기열에 추가'를 클릭해 대기하세요.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>현재 "{0}" 실행 중입니다 (한 번에 1개 작업). 새 작업은 완료 후 자동으로 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>현재 대기 중인 작업이 없습니다. 일시 중지된 작업이 {0}개 있습니다. 선택 후 '계속'을 클릭해 재개하세요.</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>현재 실행 중인 작업이 없습니다.</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>대기 중인 작업을 순서대로 실행합니다 (한 번에 1개 작업 실행)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>대기 중</translation>
         </message>
         <message>
             <source>提示</source>
@@ -469,6 +592,14 @@
         <message>
             <source>文件明细</source>
             <translation>파일 세부 정보</translation>
+        </message>
+        <message>
+            <source>文件明细（当前并行处理 {0} 张）</source>
+            <translation>파일 상세 (현재 {0}장 병렬 처리 중)</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>대기 작업 없음</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -487,6 +618,10 @@
             <translation>더보기</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>대기열 미추가</translation>
+        </message>
+        <message>
             <source>未选中任务</source>
             <translation>선택된 작업 없음</translation>
         </message>
@@ -495,12 +630,36 @@
             <translation>입력 미선택</translation>
         </message>
         <message>
+            <source>本页没有排队任务，已启动队列处理视频页面的 {0} 个排队任务</source>
+            <translation>이 페이지에 대기 작업이 없어 비디오 페이지의 대기 작업 {0}개를 시작했습니다.</translation>
+        </message>
+        <message>
+            <source>正在取消</source>
+            <translation>취소 중</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>일시 중지 중</translation>
+        </message>
+        <message>
             <source>点击上方任务查看处理明细</source>
             <translation>위 작업을 클릭해 세부 항목을 확인하세요</translation>
         </message>
         <message>
             <source>继续</source>
             <translation>계속</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>동영상</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>재개할 작업을 목록에서 먼저 선택하세요.</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要重试的任务</source>
+            <translation>재시도할 작업을 목록에서 먼저 선택하세요.</translation>
         </message>
         <message>
             <source>请先选择输入文件或文件夹</source>
@@ -514,9 +673,68 @@
             <source>请选择有效的超分模型</source>
             <translation>유효한 모델을 선택하세요</translation>
         </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>초해상도 엔진이 미리보기 테스트 또는 모델 검사에 사용 중입니다. 완료 후 다시 시도하세요.</translation>
+        </message>
+        <message>
+            <source>选中的任务没有失败项需要重试</source>
+            <translation>선택한 작업에 재시도할 실패 항목이 없습니다.</translation>
+        </message>
+        <message>
+            <source>队列中没有待处理任务，请先在左侧选择文件并点击「加入队列」</source>
+            <translation>대기열에 처리할 작업이 없습니다. 왼쪽에서 파일을 선택하고 '대기열에 추가'를 먼저 클릭하세요.</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>대기열 비어 있음</translation>
+        </message>
+    </context>
+    <context>
+        <name>ImageTaskTableModel</name>
+        <message>
+            <source>任务名称</source>
+            <translation>작업 이름</translation>
+        </message>
+        <message>
+            <source>失败</source>
+            <translation>실패</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>모델</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>输出目录</source>
+            <translation>출력 폴더</translation>
+        </message>
+        <message>
+            <source>进度</source>
+            <translation>진행률</translation>
+        </message>
     </context>
     <context>
         <name>MainWindow</name>
+        <message>
+            <source>不再弹出选择（可在设置中修改）</source>
+            <translation>다시 묻지 않기 (설정에서 변경 가능)</translation>
+        </message>
+        <message>
+            <source>关闭主窗口</source>
+            <translation>창 닫기</translation>
+        </message>
+        <message>
+            <source>关闭窗口时希望如何操作？</source>
+            <translation>창을 닫을 때 어떻게 하시겠습니까?</translation>
+        </message>
+        <message>
+            <source>取消</source>
+            <translation>취소</translation>
+        </message>
         <message>
             <source>后端</source>
             <translation>백엔드</translation>
@@ -526,16 +744,103 @@
             <translation>백엔드: 초기화 중</translation>
         </message>
         <message>
+            <source>图片</source>
+            <translation>이미지</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」。每次仅同时执行 1 个任务，排队任务将按顺序自动开始。</source>
+            <translation>현재 "{0}" 실행 중입니다. 한 번에 1개 작업만 실행되며 대기 작업은 순서대로 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>显示主窗口</source>
+            <translation>창 표시</translation>
+        </message>
+        <message>
+            <source>最小化到托盘</source>
+            <translation>트레이로 최소화</translation>
+        </message>
+        <message>
+            <source>点击「开始」按顺序串行执行队列中的任务（每次同时执行 1 个任务）。</source>
+            <translation>'시작'을 클릭하여 대기열 작업을 순차적으로 실행하세요 (한 번에 1개 작업).</translation>
+        </message>
+        <message>
             <source>环境就绪</source>
             <translation>준비됨</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>동영상</translation>
         </message>
         <message>
             <source>计算设备已更改，重启应用后生效</source>
             <translation>연산 장치가 변경되었습니다. 앱을 다시 시작하면 적용됩니다.</translation>
         </message>
         <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放。</source>
+            <translation>초해상도 엔진이 미리보기 테스트 또는 모델 검사에 사용 중이며 완료 후 자동으로 해제됩니다.</translation>
+        </message>
+        <message>
+            <source>退出</source>
+            <translation>종료</translation>
+        </message>
+        <message>
+            <source>退出程序</source>
+            <translation>프로그램 종료</translation>
+        </message>
+        <message>
+            <source>队列: {0} 个任务待开始</source>
+            <translation>대기열: {0}개 대기 중</translation>
+        </message>
+        <message>
+            <source>队列: 引擎忙（预览试跑中）</source>
+            <translation>대기열: 엔진 사용 중 (미리보기)</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}）</source>
+            <translation>대기열: 실행 중 ({0}: {1})</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}） · {2} 个排队（单任务串行）</source>
+            <translation>대기열: 실행 중 ({0}: {1}) · {2}개 대기 (순차)</translation>
+        </message>
+        <message>
             <source>队列: 空闲</source>
             <translation>대기열: 유휴</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelCatalogTableModel</name>
+        <message>
+            <source>倍率</source>
+            <translation>배율</translation>
+        </message>
+        <message>
+            <source>大小</source>
+            <translation>크기</translation>
+        </message>
+        <message>
+            <source>引擎</source>
+            <translation>엔진</translation>
+        </message>
+        <message>
+            <source>显示名称</source>
+            <translation>표시 이름</translation>
+        </message>
+        <message>
+            <source>标签</source>
+            <translation>태그</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>目录</source>
+            <translation>디렉터리</translation>
+        </message>
+        <message>
+            <source>类型</source>
+            <translation>유형</translation>
         </message>
     </context>
     <context>
@@ -794,16 +1099,16 @@
     <context>
         <name>ModelsPage</name>
         <message>
-            <source>下载官方模型包</source>
-            <translation>공식 모델 다운로드</translation>
-        </message>
-        <message>
-            <source>下载官方模型包或在设置中指定模型目录</source>
-            <translation>공식 모델을 다운로드하거나 설정에서 지정하세요</translation>
-        </message>
-        <message>
             <source>下载并注册</source>
             <translation>다운로드 및 등록</translation>
+        </message>
+        <message>
+            <source>下载模型包</source>
+            <translation>모델 다운로드</translation>
+        </message>
+        <message>
+            <source>下载模型包或在设置中指定模型目录</source>
+            <translation>모델을 다운로드하거나 설정에서 지정하세요</translation>
         </message>
         <message>
             <source>下载模型时发生未知错误</source>
@@ -941,16 +1246,20 @@
             <translation>정보</translation>
         </message>
         <message>
+            <source>图片对比</source>
+            <translation>이미지 비교</translation>
+        </message>
+        <message>
             <source>图片超分</source>
             <translation>이미지 업스케일</translation>
         </message>
         <message>
-            <source>对比查看</source>
-            <translation>비교 보기</translation>
-        </message>
-        <message>
             <source>模型管理</source>
             <translation>모델 관리</translation>
+        </message>
+        <message>
+            <source>视频播放</source>
+            <translation>동영상 재생</translation>
         </message>
         <message>
             <source>视频超分</source>
@@ -959,6 +1268,21 @@
         <message>
             <source>设置</source>
             <translation>설정</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenSourceLicensesDialog</name>
+        <message>
+            <source>关闭</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>오픈 소스 라이선스</translation>
+        </message>
+        <message>
+            <source>第三方声明</source>
+            <translation>서드파티 고지</translation>
         </message>
     </context>
     <context>
@@ -976,6 +1300,14 @@
             <translation>동영상 파일을 드롭하세요</translation>
         </message>
         <message>
+            <source>未选择视频文件</source>
+            <translation>동영상 미선택</translation>
+        </message>
+        <message>
+            <source>未选择输入路径</source>
+            <translation>입력 미선택</translation>
+        </message>
+        <message>
             <source>清除</source>
             <translation>지우기</translation>
         </message>
@@ -986,6 +1318,61 @@
         <message>
             <source>选择目录</source>
             <translation>폴더 선택</translation>
+        </message>
+    </context>
+    <context>
+        <name>QueueStatusBanner</name>
+        <message>
+            <source>图片</source>
+            <translation>이미지</translation>
+        </message>
+        <message>
+            <source>已有 {0} 个任务待处理，点击「开始」启动队列（单任务串行执行）</source>
+            <translation>대기 중인 작업이 {0}개 있습니다. '시작'을 클릭하여 순차 실행하세요 (한 번에 1개 실행).</translation>
+        </message>
+        <message>
+            <source>引擎占用</source>
+            <translation>엔진 사용 중</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>엔진 사용 중</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅同时执行 1 个任务，新任务将自动排队</source>
+            <translation>현재 {0} 작업 "{1}"을(를) 실행 중입니다. 한 번에 1개 작업만 실행되며 새 작업은 자동 대기합니다.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅执行 1 个任务，本页 {2} 个排队任务将在其完成后自动开始</source>
+            <translation>현재 {0} 작업 "{1}"을(를) 실행 중입니다. 한 번에 1개 작업만 실행되며, 이 페이지의 대기 작업 {2}개는 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>待开始</source>
+            <translation>시작 대기</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>查看当前任务</source>
+            <translation>현재 작업 보기</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」（每次仅执行 1 个任务，新任务将自动排队）</source>
+            <translation>"{0}" 실행 중입니다 (한 번에 1개 작업만 실행되며 새 작업은 자동 대기합니다).</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」，另有 {1} 个排队任务将在完成后自动开始（单任务串行）</source>
+            <translation>"{0}" 실행 중입니다. 대기 중인 {1}개 작업은 완료 후 자동으로 시작됩니다 (단일 작업 순차 실행).</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>동영상</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放</source>
+            <translation>초해상도 엔진이 미리보기 테스트 또는 모델 검사에 사용 중이며 완료 후 자동으로 해제됩니다.</translation>
         </message>
     </context>
     <context>
@@ -1031,6 +1418,14 @@
             <translation>프록시 모드</translation>
         </message>
         <message>
+            <source>关闭主窗口时</source>
+            <translation>창을 닫을 때</translation>
+        </message>
+        <message>
+            <source>前往下载</source>
+            <translation>다운로드</translation>
+        </message>
+        <message>
             <source>单任务图片并发</source>
             <translation>작업당 이미지 동시 처리</translation>
         </message>
@@ -1055,6 +1450,10 @@
             <translation>저장됨</translation>
         </message>
         <message>
+            <source>已就绪</source>
+            <translation>준비됨</translation>
+        </message>
+        <message>
             <source>已清理 {0} 个孤儿视频临时目录</source>
             <translation>{0}개의 잔여 폴더를 정리했습니다.</translation>
         </message>
@@ -1075,8 +1474,16 @@
             <translation>업데이트 확인</translation>
         </message>
         <message>
+            <source>最小化到托盘</source>
+            <translation>트레이로 최소화</translation>
+        </message>
+        <message>
             <source>模型目录 (models_dir)</source>
             <translation>모델 폴더 (models_dir)</translation>
+        </message>
+        <message>
+            <source>每次询问</source>
+            <translation>매번 묻기</translation>
         </message>
         <message>
             <source>浅色</source>
@@ -1097,6 +1504,10 @@
         <message>
             <source>清理残留视频临时目录</source>
             <translation>남은 동영상 임시 폴더 정리</translation>
+        </message>
+        <message>
+            <source>直接退出</source>
+            <translation>바로 종료</translation>
         </message>
         <message>
             <source>禁用代理</source>
@@ -1155,6 +1566,18 @@
             <translation>기본 AVIF 품질</translation>
         </message>
         <message>
+            <source>默认 GIF 质量</source>
+            <translation>기본 GIF 품질</translation>
+        </message>
+        <message>
+            <source>默认 JPEG 质量</source>
+            <translation>기본 JPEG 품질</translation>
+        </message>
+        <message>
+            <source>默认 JXL 质量</source>
+            <translation>기본 JXL 품질</translation>
+        </message>
+        <message>
             <source>默认 WebP 质量</source>
             <translation>기본 WebP 품질</translation>
         </message>
@@ -1170,20 +1593,28 @@
             <translation>AVIF</translation>
         </message>
         <message>
-            <source>AVIF 编码速度</source>
-            <translation>AVIF 인코딩 속도</translation>
-        </message>
-        <message>
-            <source>AVIF 质量</source>
-            <translation>AVIF 품질</translation>
-        </message>
-        <message>
             <source>BMP</source>
             <translation>BMP</translation>
         </message>
         <message>
+            <source>GIF</source>
+            <translation>GIF</translation>
+        </message>
+        <message>
             <source>HDR 模式</source>
             <translation>HDR 모드</translation>
+        </message>
+        <message>
+            <source>ICO</source>
+            <translation>ICO</translation>
+        </message>
+        <message>
+            <source>J2K</source>
+            <translation>J2K</translation>
+        </message>
+        <message>
+            <source>JP2</source>
+            <translation>JP2</translation>
         </message>
         <message>
             <source>JPG</source>
@@ -1198,16 +1629,16 @@
             <translation>PNG</translation>
         </message>
         <message>
-            <source>Real-CUGAN syncgap</source>
-            <translation>Real-CUGAN syncgap</translation>
+            <source>TGA</source>
+            <translation>TGA</translation>
+        </message>
+        <message>
+            <source>TIFF</source>
+            <translation>TIFF</translation>
         </message>
         <message>
             <source>WebP</source>
             <translation>WebP</translation>
-        </message>
-        <message>
-            <source>WebP 质量</source>
-            <translation>WebP 품질</translation>
         </message>
         <message>
             <source>nv12</source>
@@ -1362,8 +1793,8 @@
             <translation>自动 (按容器默认)</translation>
         </message>
         <message>
-            <source>自动（GIF 转 WebP）</source>
-            <translation>자동 (GIF → WebP)</translation>
+            <source>自动则使用设置中的各格式默认质量；1–100 覆盖当前任务输出质量（WebP/AVIF/JXL 设为 100 为无损）</source>
+            <translation>자동은 설정의 형식별 기본 품질을 사용; 1–100은 이 작업의 출력 품질을 덮어씁니다 (WebP/AVIF/JXL은 100이 무손실)</translation>
         </message>
         <message>
             <source>若含多帧动图将仅保留首帧</source>
@@ -1418,6 +1849,10 @@
             <translation>출력 폴더</translation>
         </message>
         <message>
+            <source>输出质量</source>
+            <translation>출력 품질</translation>
+        </message>
+        <message>
             <source>选择输出目录</source>
             <translation>출력 폴더 선택</translation>
         </message>
@@ -1451,7 +1886,134 @@
         </message>
     </context>
     <context>
+        <name>VideoPlayerPage</name>
+        <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 하드웨어 직출력 (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>FFmpeg 미리보기 모드</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>libmpv에서 FFmpeg 미리보기로 전환 중...</translation>
+        </message>
+        <message>
+            <source>上一帧</source>
+            <translation>이전 프레임</translation>
+        </message>
+        <message>
+            <source>下一帧</source>
+            <translation>다음 프레임</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>혼합 비교는 지원되지 않습니다</translation>
+        </message>
+        <message>
+            <source>切换原图/结果 (T)</source>
+            <translation>전후 전환 (T)</translation>
+        </message>
+        <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>프레임률이 달라 공통 FPS로 정렬했습니다</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>길이가 달라 짧은 비디오에 맞췄습니다</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>두 비디오 비교</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>음소거 해제</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>비디오 열기 실패</translation>
+        </message>
+        <message>
+            <source>拖入 1 个视频直接播放，拖入 2 个视频同步分屏对比</source>
+            <translation>동영상 1개를 드롭하면 바로 재생, 2개를 드롭하면 동기 분할 비교</translation>
+        </message>
+        <message>
+            <source>拖拽视频进行播放或对比</source>
+            <translation>동영상을 드래그하여 재생 또는 비교</translation>
+        </message>
+        <message>
+            <source>播放</source>
+            <translation>재생</translation>
+        </message>
+        <message>
+            <source>播放中断</source>
+            <translation>재생이 중단되었습니다</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>단일 비디오 재생</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>일시정지</translation>
+        </message>
+        <message>
+            <source>未知错误</source>
+            <translation>알 수 없는 오류</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>비디오 불러오는 중...</translation>
+        </message>
+        <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>이미지와 비디오 파일을 함께 드래그하지 마세요</translation>
+        </message>
+        <message>
+            <source>选择原视频</source>
+            <translation>원본 비디오 선택</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>비교 비디오 선택</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>비디오 파일 선택</translation>
+        </message>
+        <message>
+            <source>重置缩放</source>
+            <translation>배율 초기화</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>음소거</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoSrPage</name>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>작업 "{0}"은(는) 이미 대기 중이며 "{1}" 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>작업 "{0}"이(가) 대기 중이며 처리를 시작합니다…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>작업 "{0}"이(가) 다시 대기열에 추가되었으며 "{1}" 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>작업 "{0}"은(는) 이미 실행 중입니다.</translation>
+        </message>
+        <message>
+            <source>任务说明</source>
+            <translation>작업 설명</translation>
+        </message>
         <message>
             <source>允许 VFR 转 CFR</source>
             <translation>VFR→CFR 변환 허용</translation>
@@ -1465,28 +2027,132 @@
             <translation>동영상 작업 추가</translation>
         </message>
         <message>
+            <source>单任务执行中</source>
+            <translation>단일 작업 실행 중</translation>
+        </message>
+        <message>
             <source>参数不兼容</source>
             <translation>호환되지 않는 설정</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>일시 중지된 작업만 계속할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>이미지</translation>
         </message>
         <message>
             <source>在左侧拖入视频文件后加入队列</source>
             <translation>왼쪽에 동영상을 놓아 대기열에 추가하세요</translation>
         </message>
         <message>
+            <source>复制报错信息</source>
+            <translation>오류 복사</translation>
+        </message>
+        <message>
             <source>对比原/结果视频</source>
             <translation>원본/결과 비디오 비교</translation>
+        </message>
+        <message>
+            <source>已加入</source>
+            <translation>추가됨</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>비디오 작업 {0}개가 추가되었습니다 (총 {1}개 대기). '시작'을 클릭해 처리를 시작하세요.</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务，正在开始处理…</source>
+            <translation>비디오 작업 {0}개가 추가되어 처리를 시작합니다…</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>비디오 작업 {0}개가 추가되었습니다. 현재 {1} 작업 "{2}" 실행 중이며 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>대기열에 추가됨</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>대기열 시작됨</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个视频任务将按顺序串行执行…</source>
+            <translation>대기열이 시작되었습니다. 비디오 작업 {0}개를 순서대로 실행합니다…</translation>
+        </message>
+        <message>
+            <source>已复制</source>
+            <translation>복사됨</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>시작됨</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>작업 "{0}"을(를) 재개하여 처리를 시작합니다…</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>대기 중</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>재개됨</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前分段完成后生效…</source>
+            <translation>일시 중지를 요청했습니다. 현재 세그먼트 완료 후 적용됩니다…</translation>
         </message>
         <message>
             <source>已选择 {0} 个视频</source>
             <translation>{0}개 동영상 선택됨</translation>
         </message>
         <message>
+            <source>已选择视频文件，请先点击左侧「加入视频队列」后再开始</source>
+            <translation>비디오 파일이 선택되었습니다. 시작하기 전에 왼쪽의 '비디오 대기열에 추가'를 먼저 클릭하세요.</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>시작</translation>
         </message>
         <message>
+            <source>引擎忙</source>
+            <translation>엔진 사용 중</translation>
+        </message>
+        <message>
             <source>当前分段完成后暂停</source>
             <translation>현재 세그먼트 완료 후 일시 중지</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있습니다.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있습니다. 일시 중지된 작업을 이어 실행하려면 선택 후 '계속'을 클릭하세요.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있으며, 이 페이지의 대기 작업 {2}개는 완료 후 자동 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入视频队列」排队等待</source>
+            <translation>현재 {0} 작업 "{1}" 실행 중입니다. 한 번에 1개 작업만 실행할 수 있습니다. 왼쪽의 '비디오 대기열에 추가'를 클릭해 대기하세요.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>현재 "{0}" 실행 중입니다 (한 번에 1개 작업). 새 작업은 완료 후 자동으로 시작됩니다.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>현재 대기 중인 작업이 없습니다. 일시 중지된 작업이 {0}개 있습니다. 선택 후 '계속'을 클릭해 재개하세요.</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>현재 실행 중인 작업이 없습니다.</translation>
         </message>
         <message>
             <source>所选目录中未找到支持的视频文件</source>
@@ -1497,12 +2163,32 @@
             <translation>打开输出目录</translation>
         </message>
         <message>
+            <source>执行中</source>
+            <translation>실행 중</translation>
+        </message>
+        <message>
+            <source>报错信息</source>
+            <translation>오류 상세</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>대기 중인 작업을 순서대로 실행합니다 (한 번에 1개 작업 실행)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>대기 중</translation>
+        </message>
+        <message>
             <source>提示</source>
             <translation>알림</translation>
         </message>
         <message>
             <source>播放结果视频</source>
             <translation>결과 비디오 재생</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>대기 작업 없음</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1521,8 +2207,20 @@
             <translation>더보기</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>대기열 미추가</translation>
+        </message>
+        <message>
             <source>未选择视频文件</source>
             <translation>동영상 미선택</translation>
+        </message>
+        <message>
+            <source>本页没有排队任务，已启动队列处理图片页面的 {0} 个排队任务</source>
+            <translation>이 페이지에 대기 작업이 없어 이미지 페이지의 대기 작업 {0}개를 시작했습니다.</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>일시 중지 중</translation>
         </message>
         <message>
             <source>清理临时分段</source>
@@ -1553,8 +2251,16 @@
             <translation>계속</translation>
         </message>
         <message>
+            <source>视频</source>
+            <translation>동영상</translation>
+        </message>
+        <message>
             <source>视频任务</source>
             <translation>동영상 작업</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>재개할 작업을 목록에서 먼저 선택하세요.</translation>
         </message>
         <message>
             <source>请先选择视频文件</source>
@@ -1563,6 +2269,10 @@
         <message>
             <source>请选择有效的超分模型</source>
             <translation>유효한 모델을 선택하세요</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>초해상도 엔진이 미리보기 테스트 또는 모델 검사에 사용 중입니다. 완료 후 다시 시도하세요.</translation>
         </message>
         <message>
             <source>跳过不兼容字幕</source>
@@ -1577,6 +2287,14 @@
             <translation>FFmpeg 설정</translation>
         </message>
         <message>
+            <source>队列中没有待处理任务，请先在左侧选择视频并点击「加入视频队列」</source>
+            <translation>대기열에 처리할 작업이 없습니다. 왼쪽에서 비디오를 선택하고 '비디오 대기열에 추가'를 먼저 클릭하세요.</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>대기열 비어 있음</translation>
+        </message>
+        <message>
             <source>需要配置 FFmpeg</source>
             <translation>FFmpeg 설정 필요</translation>
         </message>
@@ -1588,12 +2306,40 @@
     <context>
         <name>VideoTaskTableModel</name>
         <message>
+            <source>VFR</source>
+            <translation>VFR</translation>
+        </message>
+        <message>
+            <source>任务名称</source>
+            <translation>작업 이름</translation>
+        </message>
+        <message>
+            <source>分段</source>
+            <translation>세그먼트</translation>
+        </message>
+        <message>
+            <source>帧进度</source>
+            <translation>프레임 진행</translation>
+        </message>
+        <message>
             <source>未完成</source>
             <translation>미완료</translation>
         </message>
         <message>
             <source>未知</source>
             <translation>알 수 없음</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>모델</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>상태</translation>
+        </message>
+        <message>
+            <source>说明</source>
+            <translation>설명</translation>
         </message>
     </context>
 </TS>

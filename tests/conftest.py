@@ -175,6 +175,18 @@ class FakeSrModule:
         self.calls.append(("setAvifSpeed", (speed,), {}))
         return 0
 
+    def setJpegQuality(self, quality: int) -> int:
+        self.calls.append(("setJpegQuality", (quality,), {}))
+        return 0
+
+    def setJxlQuality(self, quality: int) -> int:
+        self.calls.append(("setJxlQuality", (quality,), {}))
+        return 0
+
+    def setGifQuality(self, quality: int) -> int:
+        self.calls.append(("setGifQuality", (quality,), {}))
+        return 0
+
     def setAutoTransform(self, flag: bool) -> int:
         self.calls.append(("setAutoTransform", (flag,), {}))
         return 0
@@ -270,6 +282,71 @@ class FakeSrModule:
         )
         return dict(self.decode_raw_result)
 
+    def probe(
+        self,
+        data: bytes,
+        autoTransform: bool | None = None,
+    ) -> dict[str, Any]:
+        self.calls.append(("probe", (data,), {"autoTransform": autoTransform}))
+        try:
+            with Image.open(io.BytesIO(data)) as img:
+                n_frames = max(1, int(getattr(img, "n_frames", 1)))
+                return {
+                    "format": (img.format or "").lower(),
+                    "width": int(img.width),
+                    "height": int(img.height),
+                    "origWidth": int(img.width),
+                    "origHeight": int(img.height),
+                    "isAnimated": n_frames > 1,
+                    "frameCount": n_frames,
+                    "hasAlpha": "A" in img.mode,
+                    "bitDepth": 8,
+                    "loopCount": 0,
+                    "orientation": 1,
+                    "error": "",
+                    "errorCode": "ok",
+                }
+        except Exception:
+            return {
+                "format": "",
+                "width": 0,
+                "height": 0,
+                "origWidth": 0,
+                "origHeight": 0,
+                "isAnimated": False,
+                "frameCount": 1,
+                "hasAlpha": False,
+                "bitDepth": 8,
+                "loopCount": 1,
+                "orientation": 1,
+                "error": "",
+                "errorCode": "ok",
+            }
+
+    def AnimDecoder(
+        self,
+        data: bytes,
+        maxEdge: int = 0,
+        maxWidth: int = 0,
+        maxHeight: int = 0,
+        autoTransform: bool | None = None,
+        pixelFormat: str = "bgra",
+    ) -> Any:
+        self.calls.append(
+            (
+                "AnimDecoder",
+                (data,),
+                {
+                    "maxEdge": maxEdge,
+                    "maxWidth": maxWidth,
+                    "maxHeight": maxHeight,
+                    "autoTransform": autoTransform,
+                    "pixelFormat": pixelFormat,
+                },
+            )
+        )
+        return _FakeAnimDecoder(data, max_edge=maxEdge)
+
     def convert(
         self,
         data: bytes,
@@ -298,6 +375,80 @@ class FakeSrModule:
 
     def getLastError(self) -> str:
         return self.last_error
+
+
+class _FakeAnimDecoder:
+    """Minimal Pillow-backed test double implementing ``sr_vulkan.AnimDecoder``."""
+
+    def __init__(self, data: bytes, *, max_edge: int = 0) -> None:
+        self._max_edge = int(max_edge)
+        self._cursor = 0
+        self._closed = False
+        self._frames: list[dict[str, Any]] = []
+        self.isValid = False
+        self.format = ""
+        self.width = 0
+        self.height = 0
+        self.origWidth = 0
+        self.origHeight = 0
+        self.isAnimated = False
+        self.frameCount = 0
+        self.loopCount = 0
+        self.error = ""
+        self.errorCode = "ok"
+        try:
+            with Image.open(io.BytesIO(data)) as img:
+                self.format = (img.format or "").lower()
+                self.origWidth = int(img.width)
+                self.origHeight = int(img.height)
+                n_frames = max(1, int(getattr(img, "n_frames", 1)))
+                self.frameCount = n_frames
+                self.isAnimated = n_frames > 1
+                for idx in range(n_frames):
+                    img.seek(idx)
+                    rgba = img.convert("RGBA")
+                    if self._max_edge > 0 and max(rgba.width, rgba.height) > self._max_edge:
+                        scale = self._max_edge / float(max(rgba.width, rgba.height))
+                        new_w = max(1, int(round(rgba.width * scale)))
+                        new_h = max(1, int(round(rgba.height * scale)))
+                        rgba = rgba.resize((new_w, new_h), Image.Resampling.LANCZOS)
+                    dur = int(round(float(img.info.get("duration", 100) or 100)))
+                    self._frames.append(
+                        {
+                            "data": rgba.tobytes(),
+                            "width": rgba.width,
+                            "height": rgba.height,
+                            "channels": 4,
+                            "pixelFormat": "rgba",
+                            "durationMs": max(10, dur),
+                            "frameIndex": idx,
+                            "error": "",
+                            "errorCode": "ok",
+                        }
+                    )
+                self.width = self._frames[0]["width"]
+                self.height = self._frames[0]["height"]
+                self.isValid = True
+        except Exception as exc:
+            self.error = str(exc)
+            self.errorCode = "io_error"
+
+    def nextFrame(self) -> dict[str, Any] | None:
+        if self._closed or self._cursor >= len(self._frames):
+            return None
+        frame = dict(self._frames[self._cursor])
+        self._cursor += 1
+        return frame
+
+    def reset(self) -> bool:
+        if self._closed:
+            return False
+        self._cursor = 0
+        return True
+
+    def close(self) -> None:
+        self._closed = True
+        self._frames.clear()
 
 
 class FakeFfprobeNotFoundError(RuntimeError):

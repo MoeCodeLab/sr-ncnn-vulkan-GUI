@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import logging
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from typing import Literal
 
 from sr_gui.core.config_store import ConfigStore
@@ -32,6 +33,29 @@ logger = logging.getLogger("sr_gui.core.scheduler")
 ActiveKind = Literal["image", "video"]
 
 
+@dataclass(frozen=True)
+class SchedulerStatus:
+    """Thread-safe snapshot of serial scheduler and queue state."""
+
+    running: bool
+    busy: bool
+    active_kind: ActiveKind | None
+    active_task_id: str | None
+    active_task_name: str
+    queued_image_count: int
+    queued_video_count: int
+    paused_image_count: int
+    paused_video_count: int
+
+    @property
+    def total_queued(self) -> int:
+        """Return total number of queued image and video tasks."""
+        return self.queued_image_count + self.queued_video_count
+
+
+SchedulerStateCallback = Callable[[SchedulerStatus], None]
+
+
 class TaskScheduler:
     """Single-model serial scheduler coordinating image and video runners."""
 
@@ -49,6 +73,7 @@ class TaskScheduler:
         on_image_item_updated: ItemUpdateCallback | None = None,
         on_video_task_updated: VideoTaskUpdateCallback | None = None,
         on_video_progress: VideoProgressCallback | None = None,
+        on_state_changed: SchedulerStateCallback | None = None,
     ) -> None:
         self._repository = repository
         self._engine_adapter = engine_adapter
@@ -61,6 +86,7 @@ class TaskScheduler:
         self._on_image_item_updated = on_image_item_updated
         self._on_video_task_updated = on_video_task_updated
         self._on_video_progress = on_video_progress
+        self._on_state_changed = on_state_changed
 
         self._lock = threading.Lock()
         self._wakeup = threading.Event()
@@ -68,6 +94,7 @@ class TaskScheduler:
         self._worker: threading.Thread | None = None
         self._active_task_id: str | None = None
         self._active_kind: ActiveKind | None = None
+        self._active_task_name: str = ""
 
     @property
     def active_task_id(self) -> str | None:
@@ -79,6 +106,41 @@ class TaskScheduler:
     def is_busy(self) -> bool:
         """Return True if the engine currently holds an active lease."""
         return self._engine_adapter.state == EngineState.BUSY
+
+    def status_snapshot(self) -> SchedulerStatus:
+        """Return a thread-safe snapshot of current execution and queue counts."""
+        with self._lock:
+            running = self._worker is not None and self._worker.is_alive()
+            active_kind = self._active_kind
+            active_task_id = self._active_task_id
+            active_task_name = self._active_task_name
+
+        image_tasks = self._repository.list_image_tasks()
+        video_tasks = self._repository.list_video_tasks()
+        queued_image = sum(1 for t in image_tasks if t.status == ImageTaskStatus.QUEUED)
+        paused_image = sum(1 for t in image_tasks if t.status == ImageTaskStatus.PAUSED)
+        queued_video = sum(1 for t in video_tasks if t.status == VideoTaskStatus.QUEUED)
+        paused_video = sum(1 for t in video_tasks if t.status == VideoTaskStatus.PAUSED)
+        return SchedulerStatus(
+            running=running,
+            busy=self.is_busy,
+            active_kind=active_kind,
+            active_task_id=active_task_id,
+            active_task_name=active_task_name,
+            queued_image_count=queued_image,
+            queued_video_count=queued_video,
+            paused_image_count=paused_image,
+            paused_video_count=paused_video,
+        )
+
+    def _notify_state_changed(self) -> None:
+        cb = self._on_state_changed
+        if cb is None:
+            return
+        try:
+            cb(self.status_snapshot())
+        except Exception as exc:
+            logger.debug("Scheduler state callback error: %s", exc)
 
     def apply_models_dir(self, models_dir: str) -> None:
         """Update ``models_dir`` only while idle and refresh the catalog."""
@@ -99,7 +161,12 @@ class TaskScheduler:
     def acquire_quick_run_lease(self, owner: str = "compare_quick_run") -> Iterator[None]:
         """Acquire the exclusive lease for a single-image quick-run preview."""
         with self._engine_adapter.lease(owner):
-            yield
+            self._notify_state_changed()
+            try:
+                yield
+            finally:
+                pass
+        self._notify_state_changed()
 
     def _find_next_queued(self) -> tuple[ActiveKind, ImageTask | VideoTask] | None:
         candidates: list[tuple[float, ActiveKind, ImageTask | VideoTask]] = []
@@ -121,6 +188,9 @@ class TaskScheduler:
         webp_quality: int | None = None,
         avif_quality: int | None = None,
         avif_speed: int | None = None,
+        jpeg_quality: int | None = None,
+        jxl_quality: int | None = None,
+        gif_quality: int | None = None,
         auto_transform: bool | None = None,
         realcugan_syncgap: int,
     ) -> None:
@@ -130,6 +200,12 @@ class TaskScheduler:
             self._engine_adapter.update_avif_quality(avif_quality)
         if avif_speed is not None:
             self._engine_adapter.update_avif_speed(avif_speed)
+        if jpeg_quality is not None:
+            self._engine_adapter.update_jpeg_quality(jpeg_quality)
+        if jxl_quality is not None:
+            self._engine_adapter.update_jxl_quality(jxl_quality)
+        if gif_quality is not None:
+            self._engine_adapter.update_gif_quality(gif_quality)
         if auto_transform is not None:
             self._engine_adapter.update_auto_transform(auto_transform)
         self._engine_adapter.update_syncgap(realcugan_syncgap)
@@ -151,17 +227,22 @@ class TaskScheduler:
         settings = self._config_store.get_settings()
 
         self._apply_task_engine_params(
-            webp_quality=task.params.webp_quality,
-            avif_quality=task.params.avif_quality,
-            avif_speed=task.params.avif_speed,
+            webp_quality=settings.webp_quality,
+            avif_quality=settings.avif_quality,
+            avif_speed=settings.avif_speed,
+            jpeg_quality=settings.jpeg_quality,
+            jxl_quality=settings.jxl_quality,
+            gif_quality=settings.gif_quality,
             auto_transform=task.params.auto_transform,
-            realcugan_syncgap=task.params.realcugan_syncgap,
+            realcugan_syncgap=settings.realcugan_syncgap,
         )
         with self._lock:
             self._active_task_id = task.id
             self._active_kind = "image"
+            self._active_task_name = task.name
         try:
             with self._engine_adapter.lease(f"image:{task.id}"):
+                self._notify_state_changed()
                 self._image_runner.run_task(
                     task,
                     model_index=model_index,
@@ -174,6 +255,8 @@ class TaskScheduler:
             with self._lock:
                 self._active_task_id = None
                 self._active_kind = None
+                self._active_task_name = ""
+            self._notify_state_changed()
 
     def _run_video_task(self, task: VideoTask) -> None:
         try:
@@ -207,14 +290,17 @@ class TaskScheduler:
                     self._on_video_task_updated(updated)
             return
 
-        self._apply_task_engine_params(realcugan_syncgap=task.params.realcugan_syncgap)
+        settings = self._config_store.get_settings()
+        self._apply_task_engine_params(realcugan_syncgap=settings.realcugan_syncgap)
         model_identity = f"{task.model_key}:tta={int(task.tta)}"
 
         with self._lock:
             self._active_task_id = task.id
             self._active_kind = "video"
+            self._active_task_name = task.name
         try:
             with self._engine_adapter.lease(f"video:{task.id}"):
+                self._notify_state_changed()
                 self._video_runner.run_task(
                     task,
                     model_index=model_index,
@@ -227,6 +313,8 @@ class TaskScheduler:
             with self._lock:
                 self._active_task_id = None
                 self._active_kind = None
+                self._active_task_name = ""
+            self._notify_state_changed()
 
     def run_next_blocking(self) -> bool:
         """Execute at most one queued task synchronously; return True if one ran."""
@@ -244,23 +332,29 @@ class TaskScheduler:
             self._run_video_task(task)
         return True
 
-    def pause_active(self) -> None:
+    def pause_active(self) -> bool:
         """Request cooperative pause on the active image or video task."""
         with self._lock:
             kind = self._active_kind
         if kind == "image":
             self._image_runner.request_pause()
-        elif kind == "video":
+            return True
+        if kind == "video":
             self._video_runner.request_pause()
+            return True
+        return False
 
-    def cancel_active(self) -> None:
+    def cancel_active(self) -> bool:
         """Request cancellation on the active image or video task."""
         with self._lock:
             kind = self._active_kind
         if kind == "image":
             self._image_runner.request_cancel()
-        elif kind == "video":
+            return True
+        if kind == "video":
             self._video_runner.request_cancel()
+            return True
+        return False
 
     def resume_task(self, task_id: str) -> bool:
         """Validate model readiness and re-queue a paused image or video task."""
@@ -299,16 +393,23 @@ class TaskScheduler:
 
     def start(self) -> None:
         """Start the background serial scheduler thread if not already running."""
+        started = False
         with self._lock:
-            if self._worker is not None and self._worker.is_alive():
-                return
-            self._stop_event.clear()
-            self._worker = threading.Thread(target=self._loop, name="sr-scheduler", daemon=True)
-            self._worker.start()
+            if self._worker is None or not self._worker.is_alive():
+                self._stop_event.clear()
+                self._worker = threading.Thread(
+                    target=self._loop, name="sr-scheduler", daemon=True
+                )
+                self._worker.start()
+                started = True
+        self._wakeup.set()
+        if started:
+            self._notify_state_changed()
 
     def trigger(self) -> None:
         """Wake the background scheduler loop immediately."""
         self._wakeup.set()
+        self._notify_state_changed()
 
     def shutdown(self) -> None:
         """Stop the scheduler loop, cancel active work, and wait for thread exit."""

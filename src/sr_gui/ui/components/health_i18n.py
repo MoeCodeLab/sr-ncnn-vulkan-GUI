@@ -27,7 +27,7 @@ _SUMMARY_TEMPLATES: dict[str, str] = {
 
 _HINT_TEMPLATES: dict[str, str] = {
     "models_nested": "请将模型目录指向 {0}",
-    "models_missing": "请下载官方模型包或在设置中指定模型目录",
+    "models_missing": "请下载模型包或在设置中指定模型目录",
     "ffmpeg_missing": "请在设置中配置 FFmpeg 目录以启用视频超分",
     "ffmpeg_no_ffprobe": "请在 FFmpeg 同目录提供 ffprobe 以启用分段视频超分",
     "device_failed": "请重启应用或在设置中切换为 CPU 模式",

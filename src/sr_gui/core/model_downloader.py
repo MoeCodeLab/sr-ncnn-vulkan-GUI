@@ -457,7 +457,7 @@ class ModelDownloadService:
         cached = self.manifest
         headers: dict[str, str] = {
             "Accept": "application/json",
-            "User-Agent": f"sr-ncnn-vulkan-GUI/{__version__}",
+            "User-Agent": f"SR-GUI/{__version__}",
         }
         if not force and cached is not None and cached.etag:
             headers["If-None-Match"] = cached.etag
@@ -1011,7 +1011,7 @@ class ModelDownloadService:
             completed_bytes = 0
             completed_files = 0
             file_cursor = 0
-            headers = {"User-Agent": f"sr-ncnn-vulkan-GUI/{__version__}"}
+            headers = {"User-Agent": f"SR-GUI/{__version__}"}
             newly_written_paths: list[Path] = []
             backup_pairs: list[tuple[Path, Path]] = []
 

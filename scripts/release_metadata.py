@@ -43,7 +43,7 @@ def build_metadata(
     """Compute package naming and release tag outputs for GitHub Actions."""
     short_sha = sha.strip()[:7] or "0000000"
     tag = ref[len("refs/tags/") :] if event_name == "push" and ref.startswith("refs/tags/") else ""
-    prefix = f"sr-ncnn-vulkan-GUI_{tag}" if tag else f"sr-ncnn-vulkan-GUI_dev_{short_sha}"
+    prefix = f"SR-GUI_{tag}" if tag else f"SR-GUI_dev_{short_sha}"
     fallback_ver = app_version if app_version is not None else read_app_version()
     deb_version = format_deb_version(tag, fallback_ver, short_sha)
     return {

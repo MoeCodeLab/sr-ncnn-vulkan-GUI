@@ -115,7 +115,7 @@ class ModelsPage(QWidget):
         self.refresh_btn = QPushButton(self.tr("刷新目录"), top_card)
         self.refresh_btn.clicked.connect(self.refresh_catalog)
 
-        self.download_btn = QPushButton(self.tr("下载官方模型包"), top_card)
+        self.download_btn = QPushButton(self.tr("下载模型包"), top_card)
         self.download_btn.setProperty("role", "ghost")
         self.download_btn.clicked.connect(self._on_open_models_repo)
 
@@ -195,8 +195,8 @@ class ModelsPage(QWidget):
         self.empty_state = EmptyStateWidget(
             "models",
             self.tr("未发现模型"),
-            self.tr("下载官方模型包或在设置中指定模型目录"),
-            primary_text=self.tr("下载官方模型包"),
+            self.tr("下载模型包或在设置中指定模型目录"),
+            primary_text=self.tr("下载模型包"),
             secondary_text=self.tr("刷新目录"),
             parent=self,
         )
@@ -230,11 +230,18 @@ class ModelsPage(QWidget):
             self.tag_filter.setItemText(idx, translate_model_tag(tag))
         self.sync_manifest_btn.setText(self.tr("同步清单"))
         self.refresh_btn.setText(self.tr("刷新目录"))
-        self.download_btn.setText(self.tr("下载官方模型包"))
+        self.download_btn.setText(self.tr("下载模型包"))
         self.cancel_download_btn.setText(self.tr("取消下载"))
         self.register_btn.setText(self.tr("注册自定义模型"))
         self.edit_btn.setText(self.tr("编辑选中"))
         self.delete_btn.setText(self.tr("删除选中"))
+        self.empty_state.set_content(
+            title=self.tr("未发现模型"),
+            subtitle=self.tr("下载模型包或在设置中指定模型目录"),
+            primary_text=self.tr("下载模型包"),
+            secondary_text=self.tr("刷新目录"),
+        )
+        self.table_model.refresh_headers()
         self.table_view.viewport().update()
         self._update_summary_label()
         self._update_selection_actions()

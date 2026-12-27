@@ -31,3 +31,4 @@ resources/i18n/*.qm
 Thumbs.db
 AGENTS.md
 doc
+/.idea

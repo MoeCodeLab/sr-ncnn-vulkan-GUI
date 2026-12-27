@@ -78,7 +78,7 @@ class UpdateChecker:
         settings = self._config_store.get_settings()
         headers: dict[str, str] = {
             "Accept": "application/vnd.github+json",
-            "User-Agent": f"sr-ncnn-vulkan-GUI/{self._current_version}",
+            "User-Agent": f"SR-GUI/{self._current_version}",
         }
         if settings.update_etag:
             headers["If-None-Match"] = settings.update_etag

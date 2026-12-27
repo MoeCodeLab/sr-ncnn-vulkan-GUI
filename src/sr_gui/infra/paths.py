@@ -70,6 +70,16 @@ class AppPaths:
         """Directory containing Qt translation source/compiled files."""
         return self.resources_dir / "i18n"
 
+    @property
+    def licenses_dir(self) -> Path:
+        """Directory containing bundled third-party license notices and full texts."""
+        return self.resources_dir / "licenses"
+
+    @property
+    def app_icon_file(self) -> Path:
+        """Path to the bundled application icon PNG."""
+        return self.resources_dir / "packaging" / "app_icon.png"
+
     def ensure_dirs(self) -> None:
         """Create writable application directories if they do not exist."""
         self.config_dir.mkdir(parents=True, exist_ok=True)

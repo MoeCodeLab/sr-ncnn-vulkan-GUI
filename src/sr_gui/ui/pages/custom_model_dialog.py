@@ -58,10 +58,10 @@ class CustomModelDialog(QDialog):
         self.engine_combo = QComboBox(self)
         for eng in VALID_ENGINES:
             self.engine_combo.addItem(eng, eng)
-        if existing is not None:
-            idx = self.engine_combo.findData(existing.engine)
-            if idx >= 0:
-                self.engine_combo.setCurrentIndex(idx)
+        default_engine = existing.engine if existing is not None else "realesrgan"
+        idx = self.engine_combo.findData(default_engine)
+        if idx >= 0:
+            self.engine_combo.setCurrentIndex(idx)
         form.addRow(self.tr("引擎"), self.engine_combo)
 
         self.scale_spin = QSpinBox(self)

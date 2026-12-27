@@ -9,8 +9,8 @@ from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QPushButton, QSizePol
 from sr_gui.domain.models import DependencyCheckResult, EnvironmentHealthReport, HealthStatus
 from sr_gui.ui.components.health_i18n import format_dependency_hint, format_dependency_summary
 
-# Pages where the global health banner is allowed to appear (Image, Video, Compare).
-_WORK_PAGE_INDICES: frozenset[int] = frozenset({0, 1, 2})
+# Pages where the global health banner is allowed to appear (Image, Video, Compare, Player).
+_WORK_PAGE_INDICES: frozenset[int] = frozenset({0, 1, 2, 3})
 _PAGE_VIDEO = 1
 
 

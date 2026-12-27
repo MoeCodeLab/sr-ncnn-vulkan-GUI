@@ -50,6 +50,7 @@ LanguageCode = Literal[
     "ar_SA",
 ]
 ProxyMode = Literal["system", "http", "socks5", "none"]
+CloseBehavior = Literal["ask", "minimize", "exit"]
 
 SUPPORTED_LOCALES: tuple[LocaleCode, ...] = (
     "en_US",
@@ -102,6 +103,7 @@ _TRADITIONAL_ZH_TOKENS: frozenset[str] = frozenset({"tw", "hk", "mo", "hant"})
 _VALID_THEMES: frozenset[str] = frozenset({"system", "light", "dark"})
 _VALID_LANGUAGES: frozenset[str] = frozenset({"auto", *SUPPORTED_LOCALES})
 _VALID_PROXY_MODES: frozenset[str] = frozenset({"system", "http", "socks5", "none"})
+_VALID_CLOSE_BEHAVIORS: frozenset[str] = frozenset({"ask", "minimize", "exit"})
 
 
 def resolve_system_locale(raw_locale: str | None) -> LocaleCode:
@@ -158,10 +160,13 @@ class AppSettings:
     language: LanguageCode = DEFAULT_LANGUAGE
     gpu_id: int = 0
     cpu_num: int = 0
-    image_concurrency: int = 1
+    image_concurrency: int = 2
     webp_quality: int = 90
     avif_quality: int = 80
     avif_speed: int = 6
+    jpeg_quality: int = 85
+    jxl_quality: int = 90
+    gif_quality: int = 90
     auto_transform: bool = True
     realcugan_syncgap: int = 3
     models_dir: str = ""
@@ -172,6 +177,7 @@ class AppSettings:
     proxy_url: str = ""
     check_update_on_startup: bool = True
     update_etag: str = ""
+    close_behavior: CloseBehavior = "ask"
 
     def to_dict(self) -> dict[str, Any]:
         """Serialize settings into a JSON-compatible dictionary."""
@@ -185,6 +191,9 @@ class AppSettings:
             "webp_quality": int(self.webp_quality),
             "avif_quality": int(self.avif_quality),
             "avif_speed": int(self.avif_speed),
+            "jpeg_quality": int(self.jpeg_quality),
+            "jxl_quality": int(self.jxl_quality),
+            "gif_quality": int(self.gif_quality),
             "auto_transform": bool(self.auto_transform),
             "realcugan_syncgap": int(self.realcugan_syncgap),
             "models_dir": str(self.models_dir),
@@ -195,6 +204,7 @@ class AppSettings:
             "proxy_url": str(self.proxy_url),
             "check_update_on_startup": bool(self.check_update_on_startup),
             "update_etag": str(self.update_etag),
+            "close_behavior": self.close_behavior,
         }
 
     @classmethod
@@ -208,6 +218,11 @@ class AppSettings:
 
         proxy_raw = str(data.get("proxy_mode", "system"))
         proxy_mode: ProxyMode = proxy_raw if proxy_raw in _VALID_PROXY_MODES else "system"  # type: ignore[assignment]
+
+        close_raw = str(data.get("close_behavior", "ask"))
+        close_behavior: CloseBehavior = (
+            close_raw if close_raw in _VALID_CLOSE_BEHAVIORS else "ask"  # type: ignore[assignment]
+        )
 
         try:
             gpu_id = max(-1, int(data.get("gpu_id", 0)))
@@ -232,7 +247,7 @@ class AppSettings:
             gpu_id=gpu_id,
             cpu_num=cpu_num,
             image_concurrency=_clamp_int(
-                data.get("image_concurrency", 1), default=1, minimum=1, maximum=8
+                data.get("image_concurrency", 2), default=2, minimum=1, maximum=8
             ),
             webp_quality=_clamp_int(
                 data.get("webp_quality", 90), default=90, minimum=1, maximum=100
@@ -241,6 +256,15 @@ class AppSettings:
                 data.get("avif_quality", 80), default=80, minimum=1, maximum=100
             ),
             avif_speed=_clamp_int(data.get("avif_speed", 6), default=6, minimum=0, maximum=10),
+            jpeg_quality=_clamp_int(
+                data.get("jpeg_quality", 85), default=85, minimum=1, maximum=100
+            ),
+            jxl_quality=_clamp_int(
+                data.get("jxl_quality", 90), default=90, minimum=1, maximum=100
+            ),
+            gif_quality=_clamp_int(
+                data.get("gif_quality", 90), default=90, minimum=1, maximum=100
+            ),
             auto_transform=auto_transform,
             realcugan_syncgap=_clamp_int(
                 data.get("realcugan_syncgap", 3), default=3, minimum=1, maximum=3
@@ -253,6 +277,7 @@ class AppSettings:
             proxy_url=str(data.get("proxy_url", "") or ""),
             check_update_on_startup=check_update,
             update_etag=str(data.get("update_etag", "") or ""),
+            close_behavior=close_behavior,
         )
 
     def to_engine_init_config(self) -> EngineInitConfig:
@@ -264,6 +289,9 @@ class AppSettings:
             webp_quality=self.webp_quality,
             avif_quality=self.avif_quality,
             avif_speed=self.avif_speed,
+            jpeg_quality=self.jpeg_quality,
+            jxl_quality=self.jxl_quality,
+            gif_quality=self.gif_quality,
             auto_transform=self.auto_transform,
             realcugan_syncgap=self.realcugan_syncgap,
             model_cache_size=1,

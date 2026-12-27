@@ -211,6 +211,24 @@ class SrEngineAdapter:
                 return False
         return bool(getattr(sr_mod, "HAS_AVIF_ENCODE", False))
 
+    @property
+    def has_heif_plugin(self) -> bool:
+        """Return True if the optional ``sr-vulkan-plugin-heif`` decoder is loaded."""
+        with self._lock:
+            sr_mod = self._sr_module
+        if sr_mod is None:
+            try:
+                sr_mod, _ = self._ensure_modules()
+            except Exception:
+                return False
+        checker = getattr(sr_mod, "hasHeifPlugin", None)
+        if not callable(checker):
+            return False
+        try:
+            return bool(checker())
+        except Exception:
+            return False
+
     def acquire_lease(self, lease_id: str) -> None:
         """Acquire the exclusive ``BUSY`` lease for a running task or quick-run."""
         if not lease_id:
@@ -313,6 +331,12 @@ class SrEngineAdapter:
                 sr_mod.setAvifQuality(int(config.avif_quality))
             if hasattr(sr_mod, "setAvifSpeed"):
                 sr_mod.setAvifSpeed(int(config.avif_speed))
+            if hasattr(sr_mod, "setJpegQuality"):
+                sr_mod.setJpegQuality(int(config.jpeg_quality))
+            if hasattr(sr_mod, "setJxlQuality"):
+                sr_mod.setJxlQuality(int(config.jxl_quality))
+            if hasattr(sr_mod, "setGifQuality"):
+                sr_mod.setGifQuality(int(config.gif_quality))
             sr_mod.setAutoTransform(bool(config.auto_transform))
             sr_mod.setRealcuganSyncgap(syncgap)
 
@@ -446,6 +470,51 @@ class SrEngineAdapter:
 
         self._run_on_lifecycle_thread(_do_update)
 
+    def update_jpeg_quality(self, quality: int) -> None:
+        """Update JPEG output quality (1..100) while the engine is idle."""
+        val = int(quality)
+        if val < 1 or val > 100:
+            raise ValueError(f"jpeg_quality must be in 1..100, got {val}")
+        self._require_idle_ready()
+
+        def _do_update() -> None:
+            sr_mod, _ = self._ensure_modules()
+            self._require_idle_ready()
+            if hasattr(sr_mod, "setJpegQuality"):
+                sr_mod.setJpegQuality(val)
+
+        self._run_on_lifecycle_thread(_do_update)
+
+    def update_jxl_quality(self, quality: int) -> None:
+        """Update JPEG XL output quality (1..100) while the engine is idle."""
+        val = int(quality)
+        if val < 1 or val > 100:
+            raise ValueError(f"jxl_quality must be in 1..100, got {val}")
+        self._require_idle_ready()
+
+        def _do_update() -> None:
+            sr_mod, _ = self._ensure_modules()
+            self._require_idle_ready()
+            if hasattr(sr_mod, "setJxlQuality"):
+                sr_mod.setJxlQuality(val)
+
+        self._run_on_lifecycle_thread(_do_update)
+
+    def update_gif_quality(self, quality: int) -> None:
+        """Update GIF quantization quality (1..100) while the engine is idle."""
+        val = int(quality)
+        if val < 1 or val > 100:
+            raise ValueError(f"gif_quality must be in 1..100, got {val}")
+        self._require_idle_ready()
+
+        def _do_update() -> None:
+            sr_mod, _ = self._ensure_modules()
+            self._require_idle_ready()
+            if hasattr(sr_mod, "setGifQuality"):
+                sr_mod.setGifQuality(val)
+
+        self._run_on_lifecycle_thread(_do_update)
+
     def update_auto_transform(self, enabled: bool) -> None:
         """Update EXIF auto-transform setting while the engine is idle."""
         self._require_idle_ready()
@@ -547,11 +616,19 @@ class SrEngineAdapter:
         height: int = 0,
         output_format: str = "",
         tile_size: int = 0,
+        quality: int | None = None,
     ) -> ProcessImageResult:
         """Synchronously process an image buffer using scale or exact dimensions."""
         with self._lock:
             if self._state not in (EngineState.READY, EngineState.BUSY):
                 raise EngineNotReadyError(f"Engine is not ready (state={self._state.value})")
+
+        extra_kwargs: dict[str, Any] = {}
+        if quality is not None:
+            q_val = int(quality)
+            if q_val < 1 or q_val > 100:
+                raise ValueError(f"quality must be in 1..100, got {q_val}")
+            extra_kwargs["quality"] = q_val
 
         sr_mod, _ = self._ensure_modules()
         if width > 0 and height > 0:
@@ -562,6 +639,7 @@ class SrEngineAdapter:
                 height=int(height),
                 format=output_format,
                 tileSize=int(tile_size),
+                **extra_kwargs,
             )
         else:
             raw = sr_mod.process(
@@ -570,6 +648,7 @@ class SrEngineAdapter:
                 scale=float(scale),
                 format=output_format,
                 tileSize=int(tile_size),
+                **extra_kwargs,
             )
         fallback = str(sr_mod.getLastError() or "") if raw is None else ""
         return _map_load_result(raw, fallback_error=fallback)

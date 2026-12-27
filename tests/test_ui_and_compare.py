@@ -31,7 +31,7 @@ from sr_gui.core.health_service import EnvironmentHealthService
 from sr_gui.core.image_planner import ImagePlanner
 from sr_gui.core.image_runner import ImageBatchRunner
 from sr_gui.core.model_catalog import ModelCatalogService
-from sr_gui.core.scheduler import TaskScheduler
+from sr_gui.core.scheduler import SchedulerStatus, TaskScheduler
 from sr_gui.core.video_runner import VideoBatchRunner
 from sr_gui.domain.compare import (
     AnimationTimeline,
@@ -44,7 +44,9 @@ from sr_gui.domain.compare import (
 from sr_gui.domain.jobs import (
     ConflictPolicy,
     FfmpegCapabilities,
+    ImageItemStatus,
     ImageTask,
+    ImageTaskItem,
     ImageTaskParams,
     ImageTaskStatus,
 )
@@ -72,6 +74,7 @@ from sr_gui.ui.shell.main_window import (
     PAGE_MODELS,
     PAGE_SETTINGS,
     PAGE_VIDEO,
+    PAGE_VIDEO_PLAYER,
     MainWindow,
 )
 from sr_gui.ui.shell.qt_event_bridge import QtEventBridge
@@ -298,23 +301,31 @@ def test_sr_params_widget_override_badge_reset_and_codec_validation(qtbot: Any) 
         for i in range(img_widget.output_format_combo.count())
     ]
     assert "avif" in formats
+    for new_fmt in ("tiff", "jp2", "j2k", "ico", "tga"):
+        assert new_fmt in formats
+        img_widget.output_format_combo.setCurrentIndex(
+            img_widget.output_format_combo.findData(new_fmt)
+        )
+        assert not img_widget.static_format_hint.isHidden()
+
     img_widget.output_format_combo.setCurrentIndex(img_widget.output_format_combo.findData("avif"))
     assert img_widget.static_format_hint.isHidden()
 
     img_widget.set_advanced_expanded(True)
-    img_widget.avif_quality_spin.setValue(72)
-    img_widget.avif_speed_spin.setValue(4)
+    assert img_widget.quality_spin.value() == 0
+    assert img_widget.build_image_params().quality is None
+    assert img_widget.has_advanced_overrides() is False
+
+    img_widget.quality_spin.setValue(72)
     params = img_widget.build_image_params()
     assert params.output_format == "avif"
-    assert params.avif_quality == 72
-    assert params.avif_speed == 4
+    assert params.quality == 72
     assert img_widget.has_advanced_overrides() is True
 
     img_widget.reset_advanced()
     assert img_widget.has_advanced_overrides() is False
     reset_params = img_widget.build_image_params()
-    assert reset_params.avif_quality == 80
-    assert reset_params.avif_speed == 6
+    assert reset_params.quality is None
 
 
 # ---------------------------------------------------------------------------
@@ -441,8 +452,15 @@ def test_main_window_navigation_health_gate_and_restart_banner(
     )
     qtbot.addWidget(window)
     try:
-        # 6-page navigation & header title sync
-        for idx in (PAGE_VIDEO, PAGE_COMPARE, PAGE_MODELS, PAGE_SETTINGS, PAGE_ABOUT):
+        # 7-page navigation & header title sync
+        for idx in (
+            PAGE_VIDEO,
+            PAGE_COMPARE,
+            PAGE_VIDEO_PLAYER,
+            PAGE_MODELS,
+            PAGE_SETTINGS,
+            PAGE_ABOUT,
+        ):
             window.switch_page(idx)
             assert window.stack.currentIndex() == idx
             assert window.nav_rail.current_index() == idx
@@ -472,10 +490,16 @@ def test_main_window_navigation_health_gate_and_restart_banner(
         window.apply_health_report(_make_report(image_ready=True, video_ready=True))
         assert window.health_banner.isHidden()
 
-        # Compare page empty state & static button gating; Models page edit/delete disabled
+        # Compare & VideoPlayer pages empty state & button gating; Models edit/delete disabled
         assert window.compare_page.canvas_stack.currentWidget() is window.compare_page.empty_state
         assert window.compare_page.play_btn.isHidden()
         assert window.compare_page.flip_btn.isEnabled() is False
+        assert (
+            window.video_player_page.canvas_stack.currentWidget()
+            is window.video_player_page.empty_state
+        )
+        assert window.video_player_page.play_btn.isHidden()
+        assert window.video_player_page.flip_btn.isEnabled() is False
         assert window.models_page.edit_btn.isEnabled() is False
         assert window.models_page.delete_btn.isEnabled() is False
 
@@ -483,6 +507,33 @@ def test_main_window_navigation_health_gate_and_restart_banner(
         window.show()
         window.resize(960, 640)
         qtbot.waitUntil(lambda: window.nav_rail.is_collapsed is True, timeout=1000)
+
+        # FFmpeg ready status label shown in Settings alongside libmpv
+        assert not window.settings_page.ffmpeg_status_label.isHidden()
+        assert window.settings_page.ffmpeg_status_label.property("status") == "ok"
+
+        # Close behavior defaults to ask, persists via Settings & remember-checkbox flow
+        assert config.get_settings().close_behavior == "ask"
+        assert window.settings_page.close_behavior_combo.currentData() == "ask"
+
+        from PySide6.QtGui import QCloseEvent
+
+        orig_prompt = window._prompt_close_action
+        window._prompt_close_action = lambda: ("minimize", True)  # type: ignore[method-assign]
+        try:
+            ev = QCloseEvent()
+            window.handle_user_close_event(ev)
+            assert ev.isAccepted() is False
+            assert config.get_settings().close_behavior == "minimize"
+            assert window.settings_page.close_behavior_combo.currentData() == "minimize"
+            window.restore_from_tray()
+        finally:
+            window._prompt_close_action = orig_prompt  # type: ignore[method-assign]
+
+        exit_idx = window.settings_page.close_behavior_combo.findData("exit")
+        assert exit_idx >= 0
+        window.settings_page.close_behavior_combo.setCurrentIndex(exit_idx)
+        assert config.get_settings().close_behavior == "exit"
 
         # Changing GPU device triggers persistent restart banner & contextual badge
         assert window.restart_banner.isHidden()
@@ -1118,3 +1169,175 @@ def test_model_select_dialog_filters_sorts_and_selects(qtbot: Any) -> None:
     btn.show()
     qtbot.wait(10)
     assert btn.text().endswith("…") or len(btn.text()) <= len(btn.full_display_text())
+
+
+def test_start_button_feedback_and_single_task_status_hints(
+    qtbot: Any, tmp_app_paths: AppPaths
+) -> None:
+    app = QApplication.instance()
+    assert isinstance(app, QApplication)
+
+    config = ConfigStore(tmp_app_paths)
+    repo = JobRepository(tmp_app_paths.db_file)
+    adapter = SrEngineAdapter(sr_module=FakeSrModule(), video_module=FakeVideoModule())
+    gateway = MediaCodecGateway(sr_module=FakeSrModule(), video_module=FakeVideoModule())
+    catalog = ModelCatalogService(config, adapter, repo, _DummySmoke())  # type: ignore[arg-type]
+    health = EnvironmentHealthService(config, catalog, gateway, adapter)
+    img_runner = ImageBatchRunner(repo, adapter, ImagePlanner())
+    vid_runner = VideoBatchRunner(repo, adapter, gateway, config)
+    scheduler = TaskScheduler(repo, adapter, catalog, health, config, img_runner, vid_runner)
+    compare = CompareService(ImageDecodeProxy(gateway), adapter, catalog, config)
+    bridge = QtEventBridge()
+    theme = ThemeManager(app, tmp_app_paths.theme_template_file)
+    i18n = I18nManager(app, Path(tmp_app_paths.i18n_dir))
+
+    window = MainWindow(
+        paths=tmp_app_paths,
+        config_store=config,
+        repository=repo,
+        model_catalog=catalog,
+        health_service=health,
+        scheduler=scheduler,
+        image_runner=img_runner,
+        video_runner=vid_runner,
+        compare_service=compare,
+        update_checker=None,
+        bridge=bridge,
+        theme_manager=theme,
+        i18n_manager=i18n,
+    )
+    qtbot.addWidget(window)
+    try:
+        window.apply_health_report(_make_report(image_ready=True, video_ready=True))
+
+        # Clicking Start on an empty queue gives immediate feedback instead of silence.
+        window.image_page.start_btn.click()
+        assert not window.image_page.queue_banner.isHidden()
+        assert "加入队列" in window.image_page.queue_banner.message_label.text()
+
+        # Clicking Pause when idle also gives clear feedback.
+        window.image_page.pause_btn.click()
+        assert "没有正在执行" in window.image_page.queue_banner.message_label.text()
+
+        # Simulate an active video task running while user is on the Image page.
+        with scheduler._lock:
+            scheduler._active_task_id = "vid-1"
+            scheduler._active_kind = "video"
+            scheduler._active_task_name = "demo.mp4"
+        busy_status = SchedulerStatus(
+            running=True,
+            busy=True,
+            active_kind="video",
+            active_task_id="vid-1",
+            active_task_name="demo.mp4",
+            queued_image_count=2,
+            queued_video_count=0,
+            paused_image_count=0,
+            paused_video_count=0,
+        )
+        window._on_scheduler_status_changed(busy_status)
+        assert "demo.mp4" in window.queue_status_label.text()
+        assert "2" in window.queue_status_label.text()
+        assert not window.image_page.queue_banner.isHidden()
+        assert not window.image_page.queue_banner.jump_btn.isHidden()
+        assert window.compare_page.quick_run_btn.isEnabled() is False
+        assert window.settings_page.models_dir_edit.isEnabled() is False
+
+        # Clicking Start on Image page while video task runs explains single-task serial queue.
+        window.image_page.start_btn.click()
+        assert "demo.mp4" in window.image_page.queue_banner.message_label.text()
+        assert "1 个任务" in window.image_page.queue_banner.message_label.text()
+
+        # Clicking "查看当前任务" jumps straight to the Video page.
+        window.switch_page(PAGE_IMAGE)
+        window.image_page.queue_banner.jump_btn.click()
+        assert window.stack.currentIndex() == PAGE_VIDEO
+
+        with scheduler._lock:
+            scheduler._active_task_id = None
+            scheduler._active_kind = None
+            scheduler._active_task_name = ""
+        window._refresh_queue_status()
+        assert window.compare_page.quick_run_btn.isEnabled() is True
+        assert window.settings_page.models_dir_edit.isEnabled() is True
+
+        # Inline image concurrency syncs with ConfigStore & SettingsPage, and live PROCESSING count
+        # updates the item header.
+        assert window.image_page.concurrency_spin.value() == 2
+        window.image_page.concurrency_spin.setValue(4)
+        assert config.get_settings().image_concurrency == 4
+        window.switch_page(PAGE_SETTINGS)
+        assert window.settings_page.concurrency_spin.value() == 4
+        window.settings_page.concurrency_spin.setValue(3)
+        window.switch_page(PAGE_IMAGE)
+        assert window.image_page.concurrency_spin.value() == 3
+
+        window.image_page.item_model.set_items(
+            [
+                ImageTaskItem(
+                    id=1,
+                    task_id="t1",
+                    src_path="a.png",
+                    dst_path="a_out.png",
+                    status=ImageItemStatus.PROCESSING,
+                ),
+                ImageTaskItem(
+                    id=2,
+                    task_id="t1",
+                    src_path="b.png",
+                    dst_path="b_out.png",
+                    status=ImageItemStatus.PROCESSING,
+                ),
+            ]
+        )
+        window.image_page._sync_empty_states()
+        assert "2" in window.image_page.items_header.text()
+
+        # Live language switching updates Settings, Image, Video, About, and table headers
+        # immediately without requiring a restart.
+        en_idx = window.settings_page.language_combo.findData("en_US")
+        assert en_idx >= 0
+        window.settings_page.language_combo.setCurrentIndex(en_idx)
+        assert window.settings_page._engine_box.title() == "Concurrency & Engine"
+        assert window.image_page.start_btn.text() == "Start"
+        assert window.video_page.add_task_btn.text() == "Add Video Job"
+        assert window.about_page._license_box.title() == "Open Source Licenses"
+        assert window.about_page.about_qt_btn.text() == "About Qt"
+        assert window.about_page._update_box.title() == "Updates"
+        lic_dlg = window.about_page.create_licenses_dialog()
+        qtbot.addWidget(lic_dlg)
+        assert lic_dlg.tabs.count() == 3
+        assert "LGPL" in lic_dlg.editors[0].toPlainText()
+        assert "GNU LESSER GENERAL PUBLIC LICENSE" in lic_dlg.editors[1].toPlainText()
+        assert "GNU GENERAL PUBLIC LICENSE" in lic_dlg.editors[2].toPlainText()
+        assert window.image_page.task_model.headerData(0, Qt.Orientation.Horizontal) == "Task Name"
+
+        zh_idx = window.settings_page.language_combo.findData("zh_CN")
+        assert zh_idx >= 0
+        window.settings_page.language_combo.setCurrentIndex(zh_idx)
+        assert window.settings_page._engine_box.title() == "并发与引擎参数"
+        assert window.image_page.start_btn.text() == "开始"
+    finally:
+        scheduler.shutdown()
+        repo.close()
+
+
+def test_custom_model_dialog_defaults_to_realesrgan(qtbot: Any) -> None:
+    from sr_gui.domain.models import CustomModelSpec
+    from sr_gui.ui.pages.custom_model_dialog import CustomModelDialog
+
+    new_dlg = CustomModelDialog()
+    qtbot.addWidget(new_dlg)
+    assert new_dlg.engine_combo.currentData() == "realesrgan"
+
+    edit_spec = CustomModelSpec(
+        id="c1",
+        display_name="MyCugan",
+        model_dir="/tmp",
+        file_name="m",
+        engine="realcugan",
+        scale=2,
+    )
+    edit_dlg = CustomModelDialog(existing=edit_spec)
+    qtbot.addWidget(edit_dlg)
+    assert edit_dlg.engine_combo.currentData() == "realcugan"

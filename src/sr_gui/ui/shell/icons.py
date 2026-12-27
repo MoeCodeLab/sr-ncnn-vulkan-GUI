@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap, QPolygonF
 from PySide6.QtWidgets import QTableView
@@ -40,6 +42,16 @@ def _draw_glyph(painter: QPainter, name: str, size: float) -> None:
         painter.drawLine(QPointF(s * 0.30, s * 0.50), QPointF(s * 0.38, s * 0.58))
         painter.drawLine(QPointF(s * 0.70, s * 0.50), QPointF(s * 0.62, s * 0.42))
         painter.drawLine(QPointF(s * 0.70, s * 0.50), QPointF(s * 0.62, s * 0.58))
+    elif name == "play":
+        painter.drawRoundedRect(QRectF(s * 0.14, s * 0.18, s * 0.72, s * 0.64), 3.0, 3.0)
+        tri = QPolygonF(
+            [
+                QPointF(s * 0.41, s * 0.35),
+                QPointF(s * 0.66, s * 0.50),
+                QPointF(s * 0.41, s * 0.65),
+            ]
+        )
+        painter.drawPolygon(tri)
     elif name == "models":
         top = QPolygonF(
             [
@@ -167,6 +179,18 @@ def build_app_logo_pixmap(size: int, accent_color: str) -> QPixmap:
     painter.drawLine(QPointF(s * 0.72, s * 0.28), QPointF(s * 0.72, s * 0.56))
     painter.end()
     return pixmap
+
+
+def build_app_icon(accent_color: str, *, icon_path: Path | None = None) -> QIcon:
+    """Load the bundled application icon, or render a multi-size vector fallback."""
+    if icon_path is not None and icon_path.is_file():
+        file_icon = QIcon(str(icon_path))
+        if not file_icon.isNull():
+            return file_icon
+    icon = QIcon()
+    for sz in (16, 24, 32, 48, 64, 128):
+        icon.addPixmap(build_app_logo_pixmap(sz, accent_color))
+    return icon
 
 
 def build_empty_icon_pixmap(kind: str, color: str, size: int = 40) -> QPixmap:

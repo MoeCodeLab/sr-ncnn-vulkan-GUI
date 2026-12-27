@@ -8,15 +8,17 @@ from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
-from PySide6.QtCore import QPoint, Qt, QUrl, Signal
+from PySide6.QtCore import QPoint, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QAbstractItemView,
+    QApplication,
     QFrame,
     QHBoxLayout,
     QLabel,
     QMenu,
     QMessageBox,
+    QPlainTextEdit,
     QProgressBar,
     QPushButton,
     QScrollArea,
@@ -29,7 +31,7 @@ from PySide6.QtWidgets import (
 
 from sr_gui.core.health_service import EnvironmentHealthService
 from sr_gui.core.model_catalog import ModelCatalogService
-from sr_gui.core.scheduler import TaskScheduler
+from sr_gui.core.scheduler import SchedulerStatus, TaskScheduler
 from sr_gui.core.video_runner import VideoBatchRunner
 from sr_gui.domain.errors import DomainError
 from sr_gui.domain.jobs import (
@@ -43,6 +45,7 @@ from sr_gui.infra.job_repository import JobRepository
 from sr_gui.ui.components.empty_state import EmptyStateWidget
 from sr_gui.ui.components.health_i18n import format_dependency_hint, format_dependency_summary
 from sr_gui.ui.components.path_drop_widget import PathDropWidget
+from sr_gui.ui.components.queue_status_banner import QueueStatusBanner
 from sr_gui.ui.components.sr_params_widget import SrParamsWidget
 from sr_gui.ui.models.task_table_models import VideoTaskTableModel
 from sr_gui.ui.shell.icons import style_table_view
@@ -132,6 +135,8 @@ class VideoSrPage(QWidget):
     open_models_requested = Signal()
     preview_video_requested = Signal(str, str)
     compare_video_task_requested = Signal(object, str)
+    jump_to_active_requested = Signal()
+    queue_changed = Signal()
 
     def __init__(
         self,
@@ -230,11 +235,14 @@ class VideoSrPage(QWidget):
         self.start_btn = QPushButton(self.tr("开始"), action_card)
         self.start_btn.setProperty("role", "primary")
         self.start_btn.setEnabled(False)
-        self.start_btn.clicked.connect(self._scheduler.start)
+        self.start_btn.setToolTip(
+            self.tr("按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）")
+        )
+        self.start_btn.clicked.connect(self._on_start_clicked)
 
         self.pause_btn = QPushButton(self.tr("暂停"), action_card)
         self.pause_btn.setToolTip(self.tr("当前分段完成后暂停"))
-        self.pause_btn.clicked.connect(self._scheduler.pause_active)
+        self.pause_btn.clicked.connect(self._on_pause_clicked)
         self.resume_btn = QPushButton(self.tr("继续"), action_card)
         self.resume_btn.clicked.connect(self._on_resume_selected)
 
@@ -260,6 +268,10 @@ class VideoSrPage(QWidget):
         actions.addWidget(self.more_btn)
         right_layout.addWidget(action_card)
 
+        self.queue_banner = QueueStatusBanner("video", right_pane)
+        self.queue_banner.jump_to_active_requested.connect(self.jump_to_active_requested.emit)
+        right_layout.addWidget(self.queue_banner)
+
         self.progress_card = QFrame(right_pane)
         self.progress_card.setProperty("role", "card")
         prog_layout = QVBoxLayout(self.progress_card)
@@ -274,9 +286,9 @@ class VideoSrPage(QWidget):
         self.progress_card.setVisible(False)
         right_layout.addWidget(self.progress_card)
 
-        tasks_header = QLabel(self.tr("视频任务"), right_pane)
-        tasks_header.setProperty("role", "sectionTitle")
-        right_layout.addWidget(tasks_header)
+        self.tasks_header = QLabel(self.tr("视频任务"), right_pane)
+        self.tasks_header.setProperty("role", "sectionTitle")
+        right_layout.addWidget(self.tasks_header)
 
         self.task_model = VideoTaskTableModel(self)
         self.task_table = QTableView(right_pane)
@@ -289,6 +301,10 @@ class VideoSrPage(QWidget):
         self.task_table.customContextMenuRequested.connect(self._on_task_context_menu)
         self.task_table.doubleClicked.connect(self._on_task_double_clicked)
         style_table_view(self.task_table)
+        selection_model = self.task_table.selectionModel()
+        if selection_model is not None:
+            selection_model.selectionChanged.connect(lambda *_: self._sync_error_detail())
+            selection_model.currentRowChanged.connect(lambda *_: self._sync_error_detail())
 
         self.tasks_empty = EmptyStateWidget(
             "video",
@@ -301,6 +317,38 @@ class VideoSrPage(QWidget):
         self.tasks_stack.addWidget(self.tasks_empty)
         self.tasks_stack.addWidget(self.task_table)
         right_layout.addWidget(self.tasks_stack, 1)
+
+        self.error_detail_card = QFrame(right_pane)
+        self.error_detail_card.setProperty("role", "card")
+        err_layout = QVBoxLayout(self.error_detail_card)
+        err_layout.setContentsMargins(12, 10, 12, 10)
+        err_layout.setSpacing(6)
+
+        err_header = QHBoxLayout()
+        err_header.setContentsMargins(0, 0, 0, 0)
+        err_header.setSpacing(8)
+        self.error_detail_title = QLabel(self.tr("报错信息"), self.error_detail_card)
+        self.error_detail_title.setProperty("status", "error")
+        self.copy_error_btn = QPushButton(self.tr("复制报错信息"), self.error_detail_card)
+        self.copy_error_btn.clicked.connect(self._on_copy_error_selected)
+        err_header.addWidget(self.error_detail_title)
+        err_header.addStretch(1)
+        err_header.addWidget(self.copy_error_btn)
+        err_layout.addLayout(err_header)
+
+        self.error_detail_edit = QPlainTextEdit(self.error_detail_card)
+        self.error_detail_edit.setReadOnly(True)
+        self.error_detail_edit.setLineWrapMode(QPlainTextEdit.LineWrapMode.WidgetWidth)
+        self.error_detail_edit.setMinimumHeight(96)
+        self.error_detail_edit.setMaximumHeight(160)
+        err_layout.addWidget(self.error_detail_edit)
+
+        self.error_detail_card.setVisible(False)
+        right_layout.addWidget(self.error_detail_card)
+
+        self._copy_feedback_timer = QTimer(self)
+        self._copy_feedback_timer.setSingleShot(True)
+        self._copy_feedback_timer.timeout.connect(self._reset_copy_error_label)
 
         self.main_splitter.addWidget(right_pane)
         self.main_splitter.setStretchFactor(0, 0)
@@ -318,13 +366,87 @@ class VideoSrPage(QWidget):
         self.tasks_empty.set_theme(effective_theme)
 
     def retranslate_ui(self) -> None:
-        """Refresh translated labels on embedded parameter controls."""
+        """Refresh all translated labels across the video super-resolution page."""
+        self.drop_widget.retranslate_ui()
         self.params_widget.retranslate_ui()
+        self.queue_banner.retranslate_ui()
+        self.add_task_btn.setText(self.tr("加入视频队列"))
+        self.go_settings_btn.setText(self.tr("配置 FFmpeg"))
+        self.start_btn.setText(self.tr("开始"))
+        self.pause_btn.setText(self.tr("暂停"))
+        self.pause_btn.setToolTip(self.tr("当前分段完成后暂停"))
+        self.resume_btn.setText(self.tr("继续"))
+        self.more_btn.setText(self.tr("更多"))
+        self._open_dir_action.setText(self.tr("打开输出目录"))
+        self._vfr_action.setText(self.tr("允许 VFR 转 CFR"))
+        self._skip_sub_action.setText(self.tr("跳过不兼容字幕"))
+        self._cleanup_action.setText(self.tr("清理临时分段"))
+        self._delete_action.setText(self.tr("删除任务"))
+        self.tasks_header.setText(self.tr("视频任务"))
+        self.error_detail_title.setText(self.tr("报错信息"))
+        if not self.progress_card.isVisible():
+            self.progress_label.setText(self.tr("空闲"))
+        self.task_model.refresh_headers()
+        self.apply_scheduler_status(self._scheduler.status_snapshot())
+        if self._copy_feedback_timer.isActive():
+            self.copy_error_btn.setText(self.tr("已复制"))
+        else:
+            self.copy_error_btn.setText(self.tr("复制报错信息"))
+        self._sync_error_detail()
+
+    def apply_scheduler_status(self, status: SchedulerStatus) -> None:
+        """Reflect live serial scheduler state in the queue banner and Start tooltip."""
+        self.queue_banner.apply_scheduler_status(status)
+        if status.active_task_id is not None:
+            name = status.active_task_name or status.active_task_id
+            self.start_btn.setToolTip(
+                self.tr("当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始").format(
+                    name
+                )
+            )
+        else:
+            self.start_btn.setToolTip(
+                self.tr("按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）")
+            )
 
     def _sync_empty_state(self) -> None:
         self.tasks_stack.setCurrentWidget(
             self.task_table if self.task_model.rowCount() > 0 else self.tasks_empty
         )
+        self._sync_error_detail()
+
+    def _sync_error_detail(self) -> None:
+        task = self._selected_task()
+        msg = task.error_msg.strip() if task is not None else ""
+        if not msg or task is None:
+            self.error_detail_edit.clear()
+            self.error_detail_card.setVisible(False)
+            return
+        is_failed = task.status == VideoTaskStatus.FAILED
+        self.error_detail_title.setText(
+            self.tr("报错信息") if is_failed else self.tr("任务说明")
+        )
+        status_prop = "error" if is_failed else "warn"
+        if self.error_detail_title.property("status") != status_prop:
+            self.error_detail_title.setProperty("status", status_prop)
+            self.error_detail_title.style().unpolish(self.error_detail_title)
+            self.error_detail_title.style().polish(self.error_detail_title)
+        if self.error_detail_edit.toPlainText() != task.error_msg:
+            self.error_detail_edit.setPlainText(task.error_msg)
+        self.error_detail_card.setVisible(True)
+
+    def _on_copy_error_selected(self) -> None:
+        task = self._selected_task()
+        if task is None or not task.error_msg.strip():
+            return
+        clipboard = QApplication.clipboard()
+        if clipboard is not None:
+            clipboard.setText(task.error_msg)
+        self.copy_error_btn.setText(self.tr("已复制"))
+        self._copy_feedback_timer.start(1800)
+
+    def _reset_copy_error_label(self) -> None:
+        self.copy_error_btn.setText(self.tr("复制报错信息"))
 
     def refresh_models(self) -> None:
         """Reload video-compatible models (excluding auto-route models)."""
@@ -430,6 +552,8 @@ class VideoSrPage(QWidget):
         compare_act.setEnabled(can_compare)
         menu.addSeparator()
         menu.addAction(self.tr("打开输出目录"), self._on_open_output_dir)
+        copy_err_act = menu.addAction(self.tr("复制报错信息"), self._on_copy_error_selected)
+        copy_err_act.setEnabled(bool(task.error_msg.strip()))
         menu.addSeparator()
         menu.addAction(self.tr("继续"), self._on_resume_selected)
         menu.addAction(self.tr("允许 VFR 转 CFR"), self._on_confirm_vfr)
@@ -492,6 +616,7 @@ class VideoSrPage(QWidget):
             os.path.normcase(os.path.normpath(t.dst_path))
             for t in self._repository.list_video_tasks()
         }
+        added_count = len(self._pending_paths)
         for raw_src in self._pending_paths:
             src = Path(raw_src)
             out_dir = Path(out_override) if out_override else src.parent
@@ -502,7 +627,7 @@ class VideoSrPage(QWidget):
                 src_path=src,
                 dst_path=dst,
                 model_key=model_key,
-                tta=self.params_widget.tta_enabled(),
+                tta=False,
                 params=params,
             )
             self.task_model.upsert_task(created)
@@ -510,6 +635,137 @@ class VideoSrPage(QWidget):
         self.drop_widget.set_selected_summary(self.tr("未选择视频文件"), has_selection=False)
         self._sync_empty_state()
         self._scheduler.trigger()
+        status = self._scheduler.status_snapshot()
+        if status.active_task_id is not None:
+            active_name = status.active_task_name or status.active_task_id
+            active_kind_label = (
+                self.tr("图片") if status.active_kind == "image" else self.tr("视频")
+            )
+            self.queue_banner.show_feedback(
+                "info",
+                self.tr("已排队"),
+                self.tr(
+                    "已加入 {0} 个视频任务；当前正在执行{1}任务「{2}」，将在其完成后自动开始"
+                ).format(added_count, active_kind_label, active_name),
+                show_jump=status.active_kind != "video",
+            )
+        elif status.running:
+            self.queue_banner.show_feedback(
+                "ok",
+                self.tr("已加入"),
+                self.tr("已加入 {0} 个视频任务，正在开始处理…").format(added_count),
+            )
+        else:
+            self.queue_banner.show_feedback(
+                "info",
+                self.tr("已加入队列"),
+                self.tr(
+                    "已加入 {0} 个视频任务（当前共 {1} 个待处理），点击「开始」启动处理"
+                ).format(added_count, status.queued_video_count),
+            )
+        self.queue_changed.emit()
+
+    def _on_start_clicked(self) -> None:
+        status = self._scheduler.status_snapshot()
+        if status.active_task_id is not None:
+            self._scheduler.start()
+            active_name = status.active_task_name or status.active_task_id
+            active_kind_label = (
+                self.tr("图片") if status.active_kind == "image" else self.tr("视频")
+            )
+            show_jump = status.active_kind != "video"
+            if status.queued_video_count > 0:
+                msg = self.tr(
+                    "当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；"
+                    "本页 {2} 个排队任务将在完成后自动开始"
+                ).format(active_kind_label, active_name, status.queued_video_count)
+            elif self._pending_paths:
+                msg = self.tr(
+                    "当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；"
+                    "请先点击左侧「加入视频队列」排队等待"
+                ).format(active_kind_label, active_name)
+            elif status.paused_video_count > 0:
+                msg = self.tr(
+                    "当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；"
+                    "如需随后执行已暂停任务，请选中后点击「继续」加入排队"
+                ).format(active_kind_label, active_name)
+            else:
+                msg = self.tr("当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务").format(
+                    active_kind_label, active_name
+                )
+            self.queue_banner.show_feedback(
+                "warn", self.tr("单任务执行中"), msg, show_jump=show_jump
+            )
+            return
+
+        if status.busy:
+            self.queue_banner.show_feedback(
+                "warn",
+                self.tr("引擎忙"),
+                self.tr("超分引擎正被预览试跑或模型检测占用，请稍候完成后再试"),
+            )
+            return
+
+        if status.queued_video_count > 0:
+            self._scheduler.start()
+            self.queue_banner.show_feedback(
+                "ok",
+                self.tr("已开始"),
+                self.tr("已启动队列，共 {0} 个视频任务将按顺序串行执行…").format(
+                    status.queued_video_count
+                ),
+            )
+            self.queue_changed.emit()
+            return
+
+        if self._pending_paths:
+            self.queue_banner.show_feedback(
+                "warn",
+                self.tr("未加入队列"),
+                self.tr("已选择视频文件，请先点击左侧「加入视频队列」后再开始"),
+            )
+            return
+
+        if status.queued_image_count > 0:
+            self._scheduler.start()
+            self.queue_banner.show_feedback(
+                "info",
+                self.tr("已启动"),
+                self.tr("本页没有排队任务，已启动队列处理图片页面的 {0} 个排队任务").format(
+                    status.queued_image_count
+                ),
+                show_jump=True,
+            )
+            self.queue_changed.emit()
+            return
+
+        if status.paused_video_count > 0:
+            self.queue_banner.show_feedback(
+                "warn",
+                self.tr("无排队任务"),
+                self.tr(
+                    "当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复"
+                ).format(status.paused_video_count),
+            )
+            return
+
+        self.queue_banner.show_feedback(
+            "warn",
+            self.tr("队列为空"),
+            self.tr("队列中没有待处理任务，请先在左侧选择视频并点击「加入视频队列」"),
+        )
+
+    def _on_pause_clicked(self) -> None:
+        if self._scheduler.pause_active():
+            self.queue_banner.show_feedback(
+                "info",
+                self.tr("正在暂停"),
+                self.tr("已请求暂停当前任务，当前分段完成后生效…"),
+            )
+        else:
+            self.queue_banner.show_feedback(
+                "warn", self.tr("提示"), self.tr("当前没有正在执行的任务")
+            )
 
     def _on_open_output_dir(self) -> None:
         task = self._selected_task()
@@ -528,20 +784,85 @@ class VideoSrPage(QWidget):
     def _on_resume_selected(self) -> None:
         task = self._selected_task()
         if task is None:
+            self.queue_banner.show_feedback(
+                "warn", self.tr("提示"), self.tr("请先在任务列表中选中要继续的任务")
+            )
+            return
+        if task.status in (
+            VideoTaskStatus.PROBING,
+            VideoTaskStatus.RUNNING,
+            VideoTaskStatus.MUXING,
+        ):
+            self.queue_banner.show_feedback(
+                "info", self.tr("执行中"), self.tr("任务「{0}」正在执行中").format(task.name)
+            )
+            return
+        if task.status == VideoTaskStatus.QUEUED:
+            status = self._scheduler.status_snapshot()
+            self._scheduler.start()
+            if status.active_task_id is not None:
+                active_name = status.active_task_name or status.active_task_id
+                self.queue_banner.show_feedback(
+                    "info",
+                    self.tr("排队中"),
+                    self.tr("任务「{0}」已在排队中，将在「{1}」完成后自动开始").format(
+                        task.name, active_name
+                    ),
+                    show_jump=status.active_kind != "video",
+                )
+            else:
+                self.queue_banner.show_feedback(
+                    "ok",
+                    self.tr("已开始"),
+                    self.tr("任务「{0}」已在排队中，正在开始处理…").format(task.name),
+                )
+            self.queue_changed.emit()
+            return
+        if task.status != VideoTaskStatus.PAUSED:
+            self.queue_banner.show_feedback(
+                "warn", self.tr("提示"), self.tr("只有已暂停的任务可以继续")
+            )
             return
         try:
-            self._scheduler.resume_task(task.id)
-            self.reload_tasks()
+            resumed = self._scheduler.resume_task(task.id)
         except DomainError as exc:
             QMessageBox.warning(self, self.tr("无法继续任务"), str(exc))
+            return
+        if resumed:
+            status = self._scheduler.status_snapshot()
+            self._scheduler.start()
+            self.reload_tasks()
+            if status.active_task_id is not None:
+                active_name = status.active_task_name or status.active_task_id
+                self.queue_banner.show_feedback(
+                    "info",
+                    self.tr("已排队"),
+                    self.tr("任务「{0}」已重新加入排队，将在「{1}」完成后自动开始").format(
+                        task.name, active_name
+                    ),
+                    show_jump=status.active_kind != "video",
+                )
+            else:
+                self.queue_banner.show_feedback(
+                    "ok",
+                    self.tr("已继续"),
+                    self.tr("已恢复任务「{0}」，正在开始处理…").format(task.name),
+                )
+            self.queue_changed.emit()
 
     def _on_confirm_vfr(self) -> None:
         task = self._selected_task()
         if task is None:
             return
         self._repository.update_video_task(task.id, allow_vfr_to_cfr=True)
-        self._scheduler.resume_task(task.id)
+        try:
+            self._scheduler.resume_task(task.id)
+        except DomainError as exc:
+            QMessageBox.warning(self, self.tr("无法继续任务"), str(exc))
+            return
+        self._scheduler.start()
         self.reload_tasks()
+        self.queue_changed.emit()
 
     def _on_skip_incompatible_subs(self) -> None:
         task = self._selected_task()
@@ -549,8 +870,14 @@ class VideoSrPage(QWidget):
             return
         new_params = replace(task.params, subtitle_policy="skip_incompatible")
         self._repository.update_video_task(task.id, params=new_params)
-        self._scheduler.resume_task(task.id)
+        try:
+            self._scheduler.resume_task(task.id)
+        except DomainError as exc:
+            QMessageBox.warning(self, self.tr("无法继续任务"), str(exc))
+            return
+        self._scheduler.start()
         self.reload_tasks()
+        self.queue_changed.emit()
 
     def _on_cleanup_selected(self) -> None:
         task = self._selected_task()
@@ -581,3 +908,4 @@ class VideoSrPage(QWidget):
         self._video_runner.cleanup_task_work_dir(task.id)
         self._repository.delete_video_task(task.id)
         self.reload_tasks()
+        self.queue_changed.emit()

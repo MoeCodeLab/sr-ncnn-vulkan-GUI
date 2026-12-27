@@ -1,4 +1,4 @@
-Package: sr-ncnn-vulkan-gui
+Package: sr-gui
 Version: @VERSION@
 Section: graphics
 Priority: optional

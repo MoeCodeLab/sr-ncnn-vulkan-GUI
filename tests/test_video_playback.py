@@ -12,8 +12,8 @@ from typing import Any
 
 import pytest
 from PySide6.QtCore import QEvent, QMimeData, QPointF, Qt, QUrl
-from PySide6.QtGui import QDropEvent, QKeyEvent
-from PySide6.QtWidgets import QMessageBox
+from PySide6.QtGui import QDesktopServices, QDropEvent, QKeyEvent
+from PySide6.QtWidgets import QApplication, QMessageBox
 from scripts import build_package
 
 from sr_gui.core.compare_service import CompareService
@@ -71,7 +71,9 @@ from sr_gui.ui.components.qt_audio_sink import QtAudioSinkAdapter, _PcmPullDevic
 from sr_gui.ui.pages.compare_canvas import CompareCanvas
 from sr_gui.ui.pages.compare_page import ComparePage
 from sr_gui.ui.pages.settings_page import SettingsPage
+from sr_gui.ui.pages.video_player_page import VideoPlayerPage
 from sr_gui.ui.pages.video_sr_page import VideoSrPage
+from sr_gui.version import FFMPEG_DOWNLOAD_URL, LIBMPV_DOWNLOAD_URL
 
 
 def _make_frame(
@@ -744,7 +746,14 @@ def test_compare_page_rtl_transport_and_mixed_drop_rejection(
     catalog = ModelCatalogService(cfg, adapter, repo, CustomModelSmokeTester())
     cmp_svc = CompareService(ImageDecodeProxy(), adapter, catalog, cfg)
 
-    page = ComparePage(cmp_svc, catalog)
+    img_page = ComparePage(cmp_svc, catalog)
+    qtbot.addWidget(img_page)
+    img_page.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
+    assert img_page.transport_buttons.layoutDirection() == Qt.LayoutDirection.LeftToRight
+    img_page.retranslate_ui()
+    img_page.shutdown()
+
+    page = VideoPlayerPage(cmp_svc)
     qtbot.addWidget(page)
     page.setLayoutDirection(Qt.LayoutDirection.RightToLeft)
     # Transport seek bar and transport buttons remain strictly LeftToRight
@@ -849,7 +858,9 @@ def test_playback_controller_async_seek_coalescing() -> None:
         ctrl.close()
 
 
-def test_video_sr_page_double_click_gate_and_settings_libmpv(qtbot: Any, tmp_path: Path) -> None:
+def test_video_sr_page_double_click_gate_and_settings_libmpv(
+    qtbot: Any, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     paths = AppPaths(
         config_dir=tmp_path / "cfg",
         data_dir=tmp_path / "data",
@@ -905,13 +916,74 @@ def test_video_sr_page_double_click_gate_and_settings_libmpv(qtbot: Any, tmp_pat
     vpage._on_task_double_clicked()
     assert len(emitted) == 1
 
-    # Settings page renders optional libmpv health summary
+    # Selecting a failed video task shows multi-line error detail and supports copy
+    long_err = (
+        "FFmpeg segment encoder pipe closed unexpectedly: "
+        "Unrecognized option 'x264-params'. | Error splitting the argument list: Option not found"
+    )
+    failed_task = VideoTask(
+        id="vt-err",
+        name="broken.mp4",
+        src_path=str(src_vid),
+        dst_path=str(tmp_path / "broken_out.mp4"),
+        work_dir=str(tmp_path / "work" / "vt-err"),
+        model_key="builtin:MODEL_REALESRGAN_X4PLUS",
+        tta=False,
+        params=VideoTaskParams(),
+        status=VideoTaskStatus.FAILED,
+        error_msg=long_err,
+    )
+    repo.create_video_task(failed_task)
+    vpage.reload_tasks()
+    assert vpage.error_detail_card.isHidden()
+
+    err_row = next(
+        row
+        for row in range(vpage.task_model.rowCount())
+        if vpage.task_model.task_at(row) is not None
+        and vpage.task_model.task_at(row).id == "vt-err"
+    )
+    err_idx = vpage.task_model.index(err_row, 6)
+    assert vpage.task_model.data(err_idx, Qt.ItemDataRole.ToolTipRole) == long_err
+
+    vpage.task_table.selectRow(err_row)
+    assert not vpage.error_detail_card.isHidden()
+    assert vpage.error_detail_edit.toPlainText() == long_err
+    vpage.copy_error_btn.click()
+    clipboard = QApplication.clipboard()
+    assert clipboard is not None
+    assert clipboard.text() == long_err
+
+    # Selecting a task without error hides the detail card
+    ok_row = 0 if err_row != 0 else 1
+    vpage.task_table.selectRow(ok_row)
+    assert vpage.error_detail_card.isHidden()
+
+    # Video params omit TTA and global-only Real-CUGAN syncgap
+    assert not hasattr(vpage.params_widget, "tta_check")
+    assert not hasattr(vpage.params_widget, "syncgap_spin")
+    assert vpage.params_widget.tta_enabled() is False
+
+    # Settings page renders FFmpeg + optional libmpv health summary and download links
     spage = SettingsPage(cfg, scheduler, vid_runner, health_service=health)
     qtbot.addWidget(spage)
     report = health.check()
     spage.apply_health_report(report)
+    assert not spage.ffmpeg_status_label.isHidden()
     assert not spage.libmpv_status_label.isHidden()
     assert spage.libmpv_status_label.property("status") == "ok"
+
+    opened_urls: list[str] = []
+    monkeypatch.setattr(
+        QDesktopServices,
+        "openUrl",
+        lambda url: opened_urls.append(url.toString()) or True,
+    )
+    assert spage.ffmpeg_download_btn.toolTip() == FFMPEG_DOWNLOAD_URL
+    assert spage.libmpv_download_btn.toolTip() == LIBMPV_DOWNLOAD_URL
+    spage.ffmpeg_download_btn.click()
+    spage.libmpv_download_btn.click()
+    assert opened_urls == [FFMPEG_DOWNLOAD_URL, LIBMPV_DOWNLOAD_URL]
 
     scheduler.shutdown()
     health.shutdown()

@@ -4,6 +4,10 @@
     <context>
         <name>AboutPage</name>
         <message>
+            <source>关于 Qt</source>
+            <translation>About Qt</translation>
+        </message>
+        <message>
             <source>发现新正式版: {0}</source>
             <translation>New release available: {0}</translation>
         </message>
@@ -22,6 +26,10 @@
         <message>
             <source>应用信息</source>
             <translation>Application Info</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>Open Source Licenses</translation>
         </message>
         <message>
             <source>当前已是最新版本</source>
@@ -52,6 +60,14 @@
             <translation>Update checker not configured</translation>
         </message>
         <message>
+            <source>本软件基于 BSD 3-Clause 协议开源。界面基于遵循 GNU LGPL v3 协议动态链接的 Qt / PySide6，HEIF 解码基于遵循 GNU LGPL v3 协议动态加载的 libheif。</source>
+            <translation>Licensed under the BSD 3-Clause License. The UI dynamically links to Qt / PySide6 under GNU LGPL v3, and HEIF decoding dynamically loads libheif under GNU LGPL v3.</translation>
+        </message>
+        <message>
+            <source>查看开源许可</source>
+            <translation>View Open Source Licenses</translation>
+        </message>
+        <message>
             <source>检查更新</source>
             <translation>Check for Updates</translation>
         </message>
@@ -71,28 +87,12 @@
     <context>
         <name>ComparePage</name>
         <message>
-            <source>4K120 硬件直出 (libmpv)</source>
-            <translation>4K120 Hardware Direct (libmpv)</translation>
-        </message>
-        <message>
-            <source>FFmpeg 预览模式</source>
-            <translation>FFmpeg Preview Mode</translation>
-        </message>
-        <message>
-            <source>libmpv 回退至 FFmpeg 预览...</source>
-            <translation>Falling back from libmpv to FFmpeg preview...</translation>
-        </message>
-        <message>
             <source>上一帧</source>
             <translation>Prev Frame</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>Next Frame</translation>
-        </message>
-        <message>
-            <source>不支持混合对比</source>
-            <translation>Mixed Comparison Unsupported</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -111,22 +111,6 @@
             <translation>Frame counts differ; clamped to shorter clip</translation>
         </message>
         <message>
-            <source>双侧帧率不等，已按统一帧率对齐</source>
-            <translation>Frame rates differ; aligned to common FPS</translation>
-        </message>
-        <message>
-            <source>双侧时长不等，已按较短视频截齐</source>
-            <translation>Durations differ; clamped to shorter video</translation>
-        </message>
-        <message>
-            <source>双视频对比</source>
-            <translation>Compare Two Videos</translation>
-        </message>
-        <message>
-            <source>取消静音</source>
-            <translation>Unmute</translation>
-        </message>
-        <message>
             <source>另存为</source>
             <translation>Save As</translation>
         </message>
@@ -143,16 +127,8 @@
             <translation>Manual Pair</translation>
         </message>
         <message>
-            <source>打开视频</source>
-            <translation>Open Video</translation>
-        </message>
-        <message>
-            <source>打开视频失败</source>
-            <translation>Failed to Open Video</translation>
-        </message>
-        <message>
-            <source>拖拽图片或视频进行对比与播放</source>
-            <translation>Drop images or videos to compare and play</translation>
+            <source>拖拽图片进行对比</source>
+            <translation>Drop images to compare</translation>
         </message>
         <message>
             <source>提示</source>
@@ -163,32 +139,16 @@
             <translation>Play</translation>
         </message>
         <message>
-            <source>播放中断</source>
-            <translation>Playback Interrupted</translation>
-        </message>
-        <message>
-            <source>播放单视频</source>
-            <translation>Play Single Video</translation>
-        </message>
-        <message>
-            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
-            <translation>Supports quick preview, synced image/video split compare, and single-video playback</translation>
+            <source>支持单图快速试跑、双图与动图同步分屏对比</source>
+            <translation>Supports single-image quick run and split-screen image/animation comparison</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>Pause</translation>
         </message>
         <message>
-            <source>未知错误</source>
-            <translation>Unknown error</translation>
-        </message>
-        <message>
             <source>模型</source>
             <translation>Models</translation>
-        </message>
-        <message>
-            <source>正在加载视频...</source>
-            <translation>Loading video...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -207,10 +167,6 @@
             <translation>Select a model first</translation>
         </message>
         <message>
-            <source>请勿同时拖入图片和视频文件</source>
-            <translation>Do not drop image and video files together</translation>
-        </message>
-        <message>
             <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
             <translation>Drop 2 images to compare, or click Quick Run for a single image</translation>
         </message>
@@ -219,20 +175,8 @@
             <translation>Select Before Image</translation>
         </message>
         <message>
-            <source>选择原视频</source>
-            <translation>Select Source Video</translation>
-        </message>
-        <message>
             <source>选择对比图</source>
             <translation>Select After Image</translation>
-        </message>
-        <message>
-            <source>选择对比视频</source>
-            <translation>Select Comparison Video</translation>
-        </message>
-        <message>
-            <source>选择视频文件</source>
-            <translation>Select Video File</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -241,10 +185,6 @@
         <message>
             <source>重置缩放</source>
             <translation>Reset Zoom</translation>
-        </message>
-        <message>
-            <source>静音</source>
-            <translation>Mute</translation>
         </message>
     </context>
     <context>
@@ -396,8 +336,8 @@
             <translation>Compute engine failed</translation>
         </message>
         <message>
-            <source>请下载官方模型包或在设置中指定模型目录</source>
-            <translation>Download official models or set models_dir in Settings</translation>
+            <source>请下载模型包或在设置中指定模型目录</source>
+            <translation>Download models or set models_dir in Settings</translation>
         </message>
         <message>
             <source>请在 FFmpeg 同目录提供 ffprobe 以启用分段视频超分</source>
@@ -425,10 +365,65 @@
         </message>
     </context>
     <context>
+        <name>ImageItemTableModel</name>
+        <message>
+            <source>源文件</source>
+            <translation>Source File</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>耗时 (ms)</source>
+            <translation>Time (ms)</translation>
+        </message>
+        <message>
+            <source>输入尺寸</source>
+            <translation>Input Size</translation>
+        </message>
+        <message>
+            <source>输出尺寸</source>
+            <translation>Output Size</translation>
+        </message>
+        <message>
+            <source>错误</source>
+            <translation>Error</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageSrPage</name>
         <message>
             <source>仅重试失败项</source>
             <translation>Retry Failed</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>Task "{0}" added to queue ({1} pending). Click Start to begin processing.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列，正在开始处理…</source>
+            <translation>Task "{0}" added to queue, starting now...</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>Task "{0}" queued. Currently running {1} task "{2}"; it will start automatically when finished.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>Task "{0}" is already queued and will start automatically after "{1}" finishes.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>Task "{0}" is queued, starting now...</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>Task "{0}" re-queued; it will start automatically after "{1}" finishes.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>Task "{0}" is already running.</translation>
         </message>
         <message>
             <source>任务队列</source>
@@ -443,8 +438,36 @@
             <translation>Add to Queue</translation>
         </message>
         <message>
+            <source>单个图片任务内同时超分的图片数（1–8）；显存不足会自动降并发，自动路由模型固定为 1</source>
+            <translation>Number of images upscaled concurrently within one task (1–8); auto-reduces on OOM and stays 1 for auto-route models.</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}（单个任务内将同时处理最多 {0} 张图片）</source>
+            <translation>Per-task image concurrency set to {0} (up to {0} images processed in parallel per task).</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}，将在下一个图片任务开始时生效</source>
+            <translation>Per-task image concurrency set to {0}. It will apply to the next image task.</translation>
+        </message>
+        <message>
+            <source>单任务并发</source>
+            <translation>Concurrency</translation>
+        </message>
+        <message>
+            <source>单任务执行中</source>
+            <translation>Single Task Running</translation>
+        </message>
+        <message>
             <source>取消</source>
             <translation>Cancel</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>Only paused tasks can be resumed.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>image</translation>
         </message>
         <message>
             <source>在左侧选择或拖入图片文件夹后加入队列</source>
@@ -455,12 +478,112 @@
             <translation>Compare selected</translation>
         </message>
         <message>
+            <source>已加入</source>
+            <translation>Added</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>Queued</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>Queue Started</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个图片任务将按顺序串行执行…</source>
+            <translation>Queue started: {0} image task(s) will run sequentially...</translation>
+        </message>
+        <message>
+            <source>已将 {0} 个失败项重新加入队列</source>
+            <translation>Re-queued {0} failed item(s) for retry.</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>Started</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>Resumed task "{0}", starting now...</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>Queued</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>Resumed</translation>
+        </message>
+        <message>
+            <source>已请求取消当前任务…</source>
+            <translation>Cancel requested for the active task...</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前步骤完成后生效…</source>
+            <translation>Pause requested. The current task will pause after the active item finishes...</translation>
+        </message>
+        <message>
             <source>已选择 {0} 项输入</source>
             <translation>{0} inputs selected</translation>
         </message>
         <message>
+            <source>已选择输入路径，请先点击左侧「加入队列」后再开始</source>
+            <translation>Input path selected. Click "Add to Queue" on the left before starting.</translation>
+        </message>
+        <message>
+            <source>已重试</source>
+            <translation>Retrying</translation>
+        </message>
+        <message>
+            <source>并发已更新</source>
+            <translation>Concurrency Updated</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>Start</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>Engine Busy</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time; select a paused task and click "Resume" to queue it next.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time; {2} queued task(s) on this page will start automatically when it finishes.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入队列」排队等待</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time; click "Add to Queue" on the left to queue your selection.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>Currently running "{0}" (1 task at a time); new tasks will start automatically after it finishes.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>No queued tasks right now. There are {0} paused task(s); select one and click "Resume" to continue.</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>No task is currently running.</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>Running</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>Run queued tasks sequentially (1 task at a time)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>Queued</translation>
         </message>
         <message>
             <source>提示</source>
@@ -469,6 +592,14 @@
         <message>
             <source>文件明细</source>
             <translation>File Details</translation>
+        </message>
+        <message>
+            <source>文件明细（当前并行处理 {0} 张）</source>
+            <translation>File Details ({0} processing in parallel)</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>No Queued Tasks</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -487,6 +618,10 @@
             <translation>More</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>Not Queued</translation>
+        </message>
+        <message>
             <source>未选中任务</source>
             <translation>No task selected</translation>
         </message>
@@ -495,12 +630,36 @@
             <translation>No input selected</translation>
         </message>
         <message>
+            <source>本页没有排队任务，已启动队列处理视频页面的 {0} 个排队任务</source>
+            <translation>No queued tasks on this page; started the queue for {0} queued task(s) on the Video page.</translation>
+        </message>
+        <message>
+            <source>正在取消</source>
+            <translation>Cancelling</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>Pausing</translation>
+        </message>
+        <message>
             <source>点击上方任务查看处理明细</source>
             <translation>Select a task above to inspect file items</translation>
         </message>
         <message>
             <source>继续</source>
             <translation>Resume</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>Select a task in the list first to resume it.</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要重试的任务</source>
+            <translation>Select a task in the list first to retry failed items.</translation>
         </message>
         <message>
             <source>请先选择输入文件或文件夹</source>
@@ -514,9 +673,68 @@
             <source>请选择有效的超分模型</source>
             <translation>Select a valid model</translation>
         </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>The SR engine is currently busy with a preview quick-run or model check. Please try again shortly.</translation>
+        </message>
+        <message>
+            <source>选中的任务没有失败项需要重试</source>
+            <translation>The selected task has no failed items to retry.</translation>
+        </message>
+        <message>
+            <source>队列中没有待处理任务，请先在左侧选择文件并点击「加入队列」</source>
+            <translation>No pending tasks in the queue. Select files on the left and click "Add to Queue" first.</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>Queue Empty</translation>
+        </message>
+    </context>
+    <context>
+        <name>ImageTaskTableModel</name>
+        <message>
+            <source>任务名称</source>
+            <translation>Task Name</translation>
+        </message>
+        <message>
+            <source>失败</source>
+            <translation>Failed</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>Models</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>输出目录</source>
+            <translation>Output Folder</translation>
+        </message>
+        <message>
+            <source>进度</source>
+            <translation>Progress</translation>
+        </message>
     </context>
     <context>
         <name>MainWindow</name>
+        <message>
+            <source>不再弹出选择（可在设置中修改）</source>
+            <translation>Do not ask again (can be changed in Settings)</translation>
+        </message>
+        <message>
+            <source>关闭主窗口</source>
+            <translation>Close Window</translation>
+        </message>
+        <message>
+            <source>关闭窗口时希望如何操作？</source>
+            <translation>What would you like to do when closing the window?</translation>
+        </message>
+        <message>
+            <source>取消</source>
+            <translation>Cancel</translation>
+        </message>
         <message>
             <source>后端</source>
             <translation>Backend</translation>
@@ -526,16 +744,103 @@
             <translation>Backend: Initializing</translation>
         </message>
         <message>
+            <source>图片</source>
+            <translation>image</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」。每次仅同时执行 1 个任务，排队任务将按顺序自动开始。</source>
+            <translation>Currently running "{0}". Only 1 task runs at a time; queued tasks will start automatically in order.</translation>
+        </message>
+        <message>
+            <source>显示主窗口</source>
+            <translation>Show Window</translation>
+        </message>
+        <message>
+            <source>最小化到托盘</source>
+            <translation>Minimize to tray</translation>
+        </message>
+        <message>
+            <source>点击「开始」按顺序串行执行队列中的任务（每次同时执行 1 个任务）。</source>
+            <translation>Click Start to run queued tasks sequentially (1 task at a time).</translation>
+        </message>
+        <message>
             <source>环境就绪</source>
             <translation>Ready</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Video</translation>
         </message>
         <message>
             <source>计算设备已更改，重启应用后生效</source>
             <translation>Compute device changed. Restart the application to take effect.</translation>
         </message>
         <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放。</source>
+            <translation>The SR engine is currently busy with a preview quick-run or model check and will be released automatically.</translation>
+        </message>
+        <message>
+            <source>退出</source>
+            <translation>Exit</translation>
+        </message>
+        <message>
+            <source>退出程序</source>
+            <translation>Exit</translation>
+        </message>
+        <message>
+            <source>队列: {0} 个任务待开始</source>
+            <translation>Queue: {0} pending</translation>
+        </message>
+        <message>
+            <source>队列: 引擎忙（预览试跑中）</source>
+            <translation>Queue: Engine busy (preview)</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}）</source>
+            <translation>Queue: Running ({0}: {1})</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}） · {2} 个排队（单任务串行）</source>
+            <translation>Queue: Running ({0}: {1}) · {2} queued (serial)</translation>
+        </message>
+        <message>
             <source>队列: 空闲</source>
             <translation>Queue: Idle</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelCatalogTableModel</name>
+        <message>
+            <source>倍率</source>
+            <translation>Scale</translation>
+        </message>
+        <message>
+            <source>大小</source>
+            <translation>Size</translation>
+        </message>
+        <message>
+            <source>引擎</source>
+            <translation>Engine</translation>
+        </message>
+        <message>
+            <source>显示名称</source>
+            <translation>Display Name</translation>
+        </message>
+        <message>
+            <source>标签</source>
+            <translation>Tags</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>目录</source>
+            <translation>Directory</translation>
+        </message>
+        <message>
+            <source>类型</source>
+            <translation>Type</translation>
         </message>
     </context>
     <context>
@@ -794,16 +1099,16 @@
     <context>
         <name>ModelsPage</name>
         <message>
-            <source>下载官方模型包</source>
-            <translation>Download official models</translation>
-        </message>
-        <message>
-            <source>下载官方模型包或在设置中指定模型目录</source>
-            <translation>Download official models or set models_dir in Settings</translation>
-        </message>
-        <message>
             <source>下载并注册</source>
             <translation>Download &amp; Register</translation>
+        </message>
+        <message>
+            <source>下载模型包</source>
+            <translation>Download models</translation>
+        </message>
+        <message>
+            <source>下载模型包或在设置中指定模型目录</source>
+            <translation>Download models or set models_dir in Settings</translation>
         </message>
         <message>
             <source>下载模型时发生未知错误</source>
@@ -941,16 +1246,20 @@
             <translation>About</translation>
         </message>
         <message>
+            <source>图片对比</source>
+            <translation>Image Compare</translation>
+        </message>
+        <message>
             <source>图片超分</source>
             <translation>Image SR</translation>
         </message>
         <message>
-            <source>对比查看</source>
-            <translation>Compare</translation>
-        </message>
-        <message>
             <source>模型管理</source>
             <translation>Models</translation>
+        </message>
+        <message>
+            <source>视频播放</source>
+            <translation>Video Player</translation>
         </message>
         <message>
             <source>视频超分</source>
@@ -959,6 +1268,21 @@
         <message>
             <source>设置</source>
             <translation>Settings</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenSourceLicensesDialog</name>
+        <message>
+            <source>关闭</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>Open Source Licenses</translation>
+        </message>
+        <message>
+            <source>第三方声明</source>
+            <translation>Third-Party Notices</translation>
         </message>
     </context>
     <context>
@@ -976,6 +1300,14 @@
             <translation>Drop video files to queue segmented jobs</translation>
         </message>
         <message>
+            <source>未选择视频文件</source>
+            <translation>No video selected</translation>
+        </message>
+        <message>
+            <source>未选择输入路径</source>
+            <translation>No input selected</translation>
+        </message>
+        <message>
             <source>清除</source>
             <translation>Clear</translation>
         </message>
@@ -986,6 +1318,61 @@
         <message>
             <source>选择目录</source>
             <translation>Select Folder</translation>
+        </message>
+    </context>
+    <context>
+        <name>QueueStatusBanner</name>
+        <message>
+            <source>图片</source>
+            <translation>image</translation>
+        </message>
+        <message>
+            <source>已有 {0} 个任务待处理，点击「开始」启动队列（单任务串行执行）</source>
+            <translation>{0} task(s) waiting in queue. Click Start to run them sequentially (1 task at a time).</translation>
+        </message>
+        <message>
+            <source>引擎占用</source>
+            <translation>Engine Occupied</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>Engine Busy</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅同时执行 1 个任务，新任务将自动排队</source>
+            <translation>Currently running {0} task "{1}". Only 1 task runs at a time; new tasks will be queued automatically.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅执行 1 个任务，本页 {2} 个排队任务将在其完成后自动开始</source>
+            <translation>Currently running {0} task "{1}". Only 1 task runs at a time; {2} queued task(s) on this page will start automatically when it finishes.</translation>
+        </message>
+        <message>
+            <source>待开始</source>
+            <translation>Ready to Start</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>Running</translation>
+        </message>
+        <message>
+            <source>查看当前任务</source>
+            <translation>View Active Task</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」（每次仅执行 1 个任务，新任务将自动排队）</source>
+            <translation>Running "{0}" (1 task runs at a time; new tasks are queued automatically).</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」，另有 {1} 个排队任务将在完成后自动开始（单任务串行）</source>
+            <translation>Running "{0}". {1} queued task(s) will start automatically after it finishes (serial single-task mode).</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放</source>
+            <translation>The SR engine is currently busy with a preview quick-run or model check and will be released automatically.</translation>
         </message>
     </context>
     <context>
@@ -1031,6 +1418,14 @@
             <translation>Proxy Mode</translation>
         </message>
         <message>
+            <source>关闭主窗口时</source>
+            <translation>When closing window</translation>
+        </message>
+        <message>
+            <source>前往下载</source>
+            <translation>Download</translation>
+        </message>
+        <message>
             <source>单任务图片并发</source>
             <translation>Per-Task Image Concurrency</translation>
         </message>
@@ -1055,6 +1450,10 @@
             <translation>Saved</translation>
         </message>
         <message>
+            <source>已就绪</source>
+            <translation>Ready</translation>
+        </message>
+        <message>
             <source>已清理 {0} 个孤儿视频临时目录</source>
             <translation>Removed {0} orphan video temp directories.</translation>
         </message>
@@ -1075,8 +1474,16 @@
             <translation>Updates</translation>
         </message>
         <message>
+            <source>最小化到托盘</source>
+            <translation>Minimize to tray</translation>
+        </message>
+        <message>
             <source>模型目录 (models_dir)</source>
             <translation>Models Directory (models_dir)</translation>
+        </message>
+        <message>
+            <source>每次询问</source>
+            <translation>Ask every time</translation>
         </message>
         <message>
             <source>浅色</source>
@@ -1097,6 +1504,10 @@
         <message>
             <source>清理残留视频临时目录</source>
             <translation>Clean leftover video temp dirs</translation>
+        </message>
+        <message>
+            <source>直接退出</source>
+            <translation>Exit directly</translation>
         </message>
         <message>
             <source>禁用代理</source>
@@ -1155,6 +1566,18 @@
             <translation>Default AVIF Quality</translation>
         </message>
         <message>
+            <source>默认 GIF 质量</source>
+            <translation>Default GIF Quality</translation>
+        </message>
+        <message>
+            <source>默认 JPEG 质量</source>
+            <translation>Default JPEG Quality</translation>
+        </message>
+        <message>
+            <source>默认 JXL 质量</source>
+            <translation>Default JXL Quality</translation>
+        </message>
+        <message>
             <source>默认 WebP 质量</source>
             <translation>Default WebP Quality</translation>
         </message>
@@ -1170,20 +1593,28 @@
             <translation>AVIF</translation>
         </message>
         <message>
-            <source>AVIF 编码速度</source>
-            <translation>AVIF Speed</translation>
-        </message>
-        <message>
-            <source>AVIF 质量</source>
-            <translation>AVIF Quality</translation>
-        </message>
-        <message>
             <source>BMP</source>
             <translation>BMP</translation>
         </message>
         <message>
+            <source>GIF</source>
+            <translation>GIF</translation>
+        </message>
+        <message>
             <source>HDR 模式</source>
             <translation>HDR Mode</translation>
+        </message>
+        <message>
+            <source>ICO</source>
+            <translation>ICO</translation>
+        </message>
+        <message>
+            <source>J2K</source>
+            <translation>J2K</translation>
+        </message>
+        <message>
+            <source>JP2</source>
+            <translation>JP2</translation>
         </message>
         <message>
             <source>JPG</source>
@@ -1198,16 +1629,16 @@
             <translation>PNG</translation>
         </message>
         <message>
-            <source>Real-CUGAN syncgap</source>
-            <translation>Real-CUGAN syncgap</translation>
+            <source>TGA</source>
+            <translation>TGA</translation>
+        </message>
+        <message>
+            <source>TIFF</source>
+            <translation>TIFF</translation>
         </message>
         <message>
             <source>WebP</source>
             <translation>WebP</translation>
-        </message>
-        <message>
-            <source>WebP 质量</source>
-            <translation>WebP Quality</translation>
         </message>
         <message>
             <source>nv12</source>
@@ -1362,8 +1793,8 @@
             <translation>自动 (按容器默认)</translation>
         </message>
         <message>
-            <source>自动（GIF 转 WebP）</source>
-            <translation>Auto (GIF → WebP)</translation>
+            <source>自动则使用设置中的各格式默认质量；1–100 覆盖当前任务输出质量（WebP/AVIF/JXL 设为 100 为无损）</source>
+            <translation>Auto uses per-format defaults from Settings; 1–100 overrides this task's output quality (100 = lossless for WebP/AVIF/JXL)</translation>
         </message>
         <message>
             <source>若含多帧动图将仅保留首帧</source>
@@ -1418,6 +1849,10 @@
             <translation>Output Folder</translation>
         </message>
         <message>
+            <source>输出质量</source>
+            <translation>Output Quality</translation>
+        </message>
+        <message>
             <source>选择输出目录</source>
             <translation>Select Output Folder</translation>
         </message>
@@ -1451,7 +1886,134 @@
         </message>
     </context>
     <context>
+        <name>VideoPlayerPage</name>
+        <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 Hardware Direct (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>FFmpeg Preview Mode</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>Falling back from libmpv to FFmpeg preview...</translation>
+        </message>
+        <message>
+            <source>上一帧</source>
+            <translation>Prev Frame</translation>
+        </message>
+        <message>
+            <source>下一帧</source>
+            <translation>Next Frame</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>Mixed Comparison Unsupported</translation>
+        </message>
+        <message>
+            <source>切换原图/结果 (T)</source>
+            <translation>Toggle Before/After (T)</translation>
+        </message>
+        <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>Frame rates differ; aligned to common FPS</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>Durations differ; clamped to shorter video</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>Compare Two Videos</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>Unmute</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>Failed to Open Video</translation>
+        </message>
+        <message>
+            <source>拖入 1 个视频直接播放，拖入 2 个视频同步分屏对比</source>
+            <translation>Drop 1 video to play directly, or 2 videos for synchronized split comparison</translation>
+        </message>
+        <message>
+            <source>拖拽视频进行播放或对比</source>
+            <translation>Drop videos to play or compare</translation>
+        </message>
+        <message>
+            <source>播放</source>
+            <translation>Play</translation>
+        </message>
+        <message>
+            <source>播放中断</source>
+            <translation>Playback Interrupted</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>Play Single Video</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>Pause</translation>
+        </message>
+        <message>
+            <source>未知错误</source>
+            <translation>Unknown error</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>Loading video...</translation>
+        </message>
+        <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>Do not drop image and video files together</translation>
+        </message>
+        <message>
+            <source>选择原视频</source>
+            <translation>Select Source Video</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>Select Comparison Video</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>Select Video File</translation>
+        </message>
+        <message>
+            <source>重置缩放</source>
+            <translation>Reset Zoom</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>Mute</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoSrPage</name>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>Task "{0}" is already queued and will start automatically after "{1}" finishes.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>Task "{0}" is queued, starting now...</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>Task "{0}" re-queued; it will start automatically after "{1}" finishes.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>Task "{0}" is already running.</translation>
+        </message>
+        <message>
+            <source>任务说明</source>
+            <translation>Task Note</translation>
+        </message>
         <message>
             <source>允许 VFR 转 CFR</source>
             <translation>Allow VFR to CFR</translation>
@@ -1465,28 +2027,132 @@
             <translation>Add Video Job</translation>
         </message>
         <message>
+            <source>单任务执行中</source>
+            <translation>Single Task Running</translation>
+        </message>
+        <message>
             <source>参数不兼容</source>
             <translation>Incompatible Settings</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>Only paused tasks can be resumed.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>image</translation>
         </message>
         <message>
             <source>在左侧拖入视频文件后加入队列</source>
             <translation>Drop video files on the left and add them to the queue</translation>
         </message>
         <message>
+            <source>复制报错信息</source>
+            <translation>Copy Error</translation>
+        </message>
+        <message>
             <source>对比原/结果视频</source>
             <translation>Compare Source &amp; Output Video</translation>
+        </message>
+        <message>
+            <source>已加入</source>
+            <translation>Added</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>Added {0} video task(s) ({1} pending). Click Start to begin processing.</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务，正在开始处理…</source>
+            <translation>Added {0} video task(s), starting now...</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>Added {0} video task(s). Currently running {1} task "{2}"; they will start automatically when finished.</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>Queued</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>Queue Started</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个视频任务将按顺序串行执行…</source>
+            <translation>Queue started: {0} video task(s) will run sequentially...</translation>
+        </message>
+        <message>
+            <source>已复制</source>
+            <translation>Copied</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>Started</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>Resumed task "{0}", starting now...</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>Queued</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>Resumed</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前分段完成后生效…</source>
+            <translation>Pause requested. The current task will pause after the active segment finishes...</translation>
         </message>
         <message>
             <source>已选择 {0} 个视频</source>
             <translation>{0} videos selected</translation>
         </message>
         <message>
+            <source>已选择视频文件，请先点击左侧「加入视频队列」后再开始</source>
+            <translation>Video file(s) selected. Click "Add to Video Queue" on the left before starting.</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>Start</translation>
         </message>
         <message>
+            <source>引擎忙</source>
+            <translation>Engine Busy</translation>
+        </message>
+        <message>
             <source>当前分段完成后暂停</source>
             <translation>Pause after the current segment completes</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time; select a paused task and click "Resume" to queue it next.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time; {2} queued task(s) on this page will start automatically when it finishes.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入视频队列」排队等待</source>
+            <translation>Currently running {0} task "{1}". Only 1 task can run at a time; click "Add to Video Queue" on the left to queue your videos.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>Currently running "{0}" (1 task at a time); new tasks will start automatically after it finishes.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>No queued tasks right now. There are {0} paused task(s); select one and click "Resume" to continue.</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>No task is currently running.</translation>
         </message>
         <message>
             <source>所选目录中未找到支持的视频文件</source>
@@ -1497,12 +2163,32 @@
             <translation>打开输出目录</translation>
         </message>
         <message>
+            <source>执行中</source>
+            <translation>Running</translation>
+        </message>
+        <message>
+            <source>报错信息</source>
+            <translation>Error Details</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>Run queued tasks sequentially (1 task at a time)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>Queued</translation>
+        </message>
+        <message>
             <source>提示</source>
             <translation>Info</translation>
         </message>
         <message>
             <source>播放结果视频</source>
             <translation>Play Output Video</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>No Queued Tasks</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1521,8 +2207,20 @@
             <translation>More</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>Not Queued</translation>
+        </message>
+        <message>
             <source>未选择视频文件</source>
             <translation>No video selected</translation>
+        </message>
+        <message>
+            <source>本页没有排队任务，已启动队列处理图片页面的 {0} 个排队任务</source>
+            <translation>No queued tasks on this page; started the queue for {0} queued task(s) on the Image page.</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>Pausing</translation>
         </message>
         <message>
             <source>清理临时分段</source>
@@ -1553,8 +2251,16 @@
             <translation>Resume</translation>
         </message>
         <message>
+            <source>视频</source>
+            <translation>Video</translation>
+        </message>
+        <message>
             <source>视频任务</source>
             <translation>Video Tasks</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>Select a task in the list first to resume it.</translation>
         </message>
         <message>
             <source>请先选择视频文件</source>
@@ -1563,6 +2269,10 @@
         <message>
             <source>请选择有效的超分模型</source>
             <translation>Select a valid model</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>The SR engine is currently busy with a preview quick-run or model check. Please try again shortly.</translation>
         </message>
         <message>
             <source>跳过不兼容字幕</source>
@@ -1577,6 +2287,14 @@
             <translation>Configure FFmpeg</translation>
         </message>
         <message>
+            <source>队列中没有待处理任务，请先在左侧选择视频并点击「加入视频队列」</source>
+            <translation>No pending tasks in the queue. Select videos on the left and click "Add to Video Queue" first.</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>Queue Empty</translation>
+        </message>
+        <message>
             <source>需要配置 FFmpeg</source>
             <translation>FFmpeg required</translation>
         </message>
@@ -1588,12 +2306,40 @@
     <context>
         <name>VideoTaskTableModel</name>
         <message>
+            <source>VFR</source>
+            <translation>VFR</translation>
+        </message>
+        <message>
+            <source>任务名称</source>
+            <translation>Task Name</translation>
+        </message>
+        <message>
+            <source>分段</source>
+            <translation>Segments</translation>
+        </message>
+        <message>
+            <source>帧进度</source>
+            <translation>Frames</translation>
+        </message>
+        <message>
             <source>未完成</source>
             <translation>Incomplete</translation>
         </message>
         <message>
             <source>未知</source>
             <translation>Unknown</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>Models</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Status</translation>
+        </message>
+        <message>
+            <source>说明</source>
+            <translation>Notes</translation>
         </message>
     </context>
 </TS>

@@ -57,9 +57,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyinstaller delocate wheel_filename==1.4.2
-          python scripts/build_universal2.py Pillow --out-dir build/u2_wheels
-          pip install build/u2_wheels/*.whl
+          pip install pyinstaller
           pip install .
           brew install create-dmg
       - name: Build macOS Universal2 DMG
@@ -68,19 +66,19 @@ jobs:
             --target-architecture universal2 \
             --strip \
             --icon resources/packaging/app_icon.icns
-          xattr -cr dist/sr-ncnn-vulkan-GUI.app
-          xattr -dr com.apple.quarantine dist/sr-ncnn-vulkan-GUI.app || true
+          xattr -cr dist/SR-GUI.app
+          xattr -dr com.apple.quarantine dist/SR-GUI.app || true
           create-dmg \
-            --volname "sr-ncnn-vulkan-GUI" \
+            --volname "SR GUI" \
             --volicon "resources/packaging/app_icon.icns" \
-            --icon "sr-ncnn-vulkan-GUI.app" 200 190 \
+            --icon "SR-GUI.app" 200 190 \
             --window-pos 200 120 \
             --window-size 800 400 \
             --icon-size 100 \
-            --hide-extension "sr-ncnn-vulkan-GUI.app" \
+            --hide-extension "SR-GUI.app" \
             --app-drop-link 600 185 \
             "${{ env.PACKAGENAME }}.dmg" \
-            dist/sr-ncnn-vulkan-GUI.app
+            dist/SR-GUI.app
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v4
         with:
@@ -120,10 +118,11 @@ jobs:
             $vsBinArgs += @("--add-binary", "$found;.")
           }
           python scripts/build_package.py --icon resources/packaging/app_icon.ico @vsBinArgs
-          Copy-Item LICENSE dist\sr-ncnn-vulkan-GUI\
-          Copy-Item README.md dist\sr-ncnn-vulkan-GUI\
+          Copy-Item LICENSE dist\SR-GUI\
+          Copy-Item THIRD_PARTY_LICENSES.md dist\SR-GUI\
+          Copy-Item README.md dist\SR-GUI\
           Push-Location dist
-          7z a -t7z -mx9 "..\$($env:PACKAGENAME).7z" sr-ncnn-vulkan-GUI
+          7z a -t7z -mx9 "..\$($env:PACKAGENAME).7z" SR-GUI
           Pop-Location
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
@@ -154,12 +153,12 @@ jobs:
           rm -rf build/AppDir
           mkdir -p build/AppDir/usr/bin
           cp resources/packaging/appimage/AppRun build/AppDir/AppRun
-          cp resources/packaging/appimage/sr-ncnn-vulkan-GUI.desktop build/AppDir/sr-ncnn-vulkan-GUI.desktop
-          cp resources/packaging/app_icon.png build/AppDir/sr-ncnn-vulkan-GUI.png
-          sed -i 's/\r$//' build/AppDir/AppRun build/AppDir/sr-ncnn-vulkan-GUI.desktop
-          cp -r dist/sr-ncnn-vulkan-GUI/* build/AppDir/usr/bin/
+          cp resources/packaging/appimage/SR-GUI.desktop build/AppDir/SR-GUI.desktop
+          cp resources/packaging/app_icon.png build/AppDir/SR-GUI.png
+          sed -i 's/\r$//' build/AppDir/AppRun build/AppDir/SR-GUI.desktop
+          cp -r dist/SR-GUI/* build/AppDir/usr/bin/
           find build/AppDir/usr/bin -name "libxkbcommon*" -delete
-          chmod +x build/AppDir/AppRun build/AppDir/usr/bin/sr-ncnn-vulkan-GUI
+          chmod +x build/AppDir/AppRun build/AppDir/usr/bin/SR-GUI
           ARCH=x86_64 appimagetool-x86_64.AppImage build/AppDir "${{ env.PACKAGENAME }}.AppImage"
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@v4
@@ -189,20 +188,21 @@ jobs:
         run: |
           python3 scripts/build_package.py --strip
           rm -rf build/deb
-          mkdir -p build/deb/DEBIAN build/deb/opt/sr-ncnn-vulkan-gui
-          cp -r dist/sr-ncnn-vulkan-GUI/* build/deb/opt/sr-ncnn-vulkan-gui/
-          find build/deb/opt/sr-ncnn-vulkan-gui -name "libxkbcommon*" -delete
-          cp resources/packaging/ubuntu/sr-ncnn-vulkan-GUI.desktop build/deb/opt/sr-ncnn-vulkan-gui/
-          cp resources/packaging/app_icon.png build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.png
-          cp LICENSE build/deb/opt/sr-ncnn-vulkan-gui/
+          mkdir -p build/deb/DEBIAN build/deb/opt/sr-gui
+          cp -r dist/SR-GUI/* build/deb/opt/sr-gui/
+          find build/deb/opt/sr-gui -name "libxkbcommon*" -delete
+          cp resources/packaging/ubuntu/SR-GUI.desktop build/deb/opt/sr-gui/
+          cp resources/packaging/app_icon.png build/deb/opt/sr-gui/SR-GUI.png
+          cp LICENSE build/deb/opt/sr-gui/
+          cp THIRD_PARTY_LICENSES.md build/deb/opt/sr-gui/
           sed "s/@VERSION@/${DEB_VERSION}/g" resources/packaging/ubuntu/DEBIAN/control.in > build/deb/DEBIAN/control
           cp resources/packaging/ubuntu/DEBIAN/postinst build/deb/DEBIAN/postinst
           cp resources/packaging/ubuntu/DEBIAN/postrm build/deb/DEBIAN/postrm
-          sed -i 's/\r$//' build/deb/DEBIAN/control build/deb/DEBIAN/postinst build/deb/DEBIAN/postrm build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.desktop
+          sed -i 's/\r$//' build/deb/DEBIAN/control build/deb/DEBIAN/postinst build/deb/DEBIAN/postrm build/deb/opt/sr-gui/SR-GUI.desktop
           INSTALLED_KB=$(du -sk build/deb/opt | awk '{print $1}')
           echo "Installed-Size: ${INSTALLED_KB}" >> build/deb/DEBIAN/control
-          chmod 755 build/deb/DEBIAN build/deb/DEBIAN/postinst build/deb/DEBIAN/postrm build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI
-          chmod 644 build/deb/DEBIAN/control build/deb/opt/sr-ncnn-vulkan-gui/sr-ncnn-vulkan-GUI.desktop
+          chmod 755 build/deb/DEBIAN build/deb/DEBIAN/postinst build/deb/DEBIAN/postrm build/deb/opt/sr-gui/SR-GUI
+          chmod 644 build/deb/DEBIAN/control build/deb/opt/sr-gui/SR-GUI.desktop
           dpkg-deb --root-owner-group -b build/deb "${{ env.PACKAGENAME }}.deb"
       - name: Upload deb artifact
         uses: actions/upload-artifact@v4

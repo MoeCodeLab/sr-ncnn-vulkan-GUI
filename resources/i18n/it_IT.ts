@@ -4,6 +4,10 @@
     <context>
         <name>AboutPage</name>
         <message>
+            <source>关于 Qt</source>
+            <translation>Informazioni su Qt</translation>
+        </message>
+        <message>
             <source>发现新正式版: {0}</source>
             <translation>Nuova versione: {0}</translation>
         </message>
@@ -22,6 +26,10 @@
         <message>
             <source>应用信息</source>
             <translation>Info applicazione</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>Licenze open source</translation>
         </message>
         <message>
             <source>当前已是最新版本</source>
@@ -52,6 +60,14 @@
             <translation>Servizio aggiornamenti non configurato</translation>
         </message>
         <message>
+            <source>本软件基于 BSD 3-Clause 协议开源。界面基于遵循 GNU LGPL v3 协议动态链接的 Qt / PySide6，HEIF 解码基于遵循 GNU LGPL v3 协议动态加载的 libheif。</source>
+            <translation>Distribuito con licenza BSD 3-Clause. L'interfaccia è collegata dinamicamente a Qt / PySide6 sotto GNU LGPL v3 e la decodifica HEIF carica dinamicamente libheif sotto GNU LGPL v3.</translation>
+        </message>
+        <message>
+            <source>查看开源许可</source>
+            <translation>Visualizza licenze open source</translation>
+        </message>
+        <message>
             <source>检查更新</source>
             <translation>Controlla aggiornamenti</translation>
         </message>
@@ -71,28 +87,12 @@
     <context>
         <name>ComparePage</name>
         <message>
-            <source>4K120 硬件直出 (libmpv)</source>
-            <translation>4K120 Uscita hardware (libmpv)</translation>
-        </message>
-        <message>
-            <source>FFmpeg 预览模式</source>
-            <translation>Modalità anteprima FFmpeg</translation>
-        </message>
-        <message>
-            <source>libmpv 回退至 FFmpeg 预览...</source>
-            <translation>Passaggio da libmpv all'anteprima FFmpeg...</translation>
-        </message>
-        <message>
             <source>上一帧</source>
             <translation>Frame prec.</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>Frame succ.</translation>
-        </message>
-        <message>
-            <source>不支持混合对比</source>
-            <translation>Confronto misto non supportato</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -111,22 +111,6 @@
             <translation>Numero frame diverso</translation>
         </message>
         <message>
-            <source>双侧帧率不等，已按统一帧率对齐</source>
-            <translation>FPS diversi; allineato a FPS comune</translation>
-        </message>
-        <message>
-            <source>双侧时长不等，已按较短视频截齐</source>
-            <translation>Durate diverse; limitato al video più corto</translation>
-        </message>
-        <message>
-            <source>双视频对比</source>
-            <translation>Confronta due video</translation>
-        </message>
-        <message>
-            <source>取消静音</source>
-            <translation>Attiva audio</translation>
-        </message>
-        <message>
             <source>另存为</source>
             <translation>Salva con nome</translation>
         </message>
@@ -143,16 +127,8 @@
             <translation>Coppia manuale</translation>
         </message>
         <message>
-            <source>打开视频</source>
-            <translation>Apri video</translation>
-        </message>
-        <message>
-            <source>打开视频失败</source>
-            <translation>Impossibile aprire il video</translation>
-        </message>
-        <message>
-            <source>拖拽图片或视频进行对比与播放</source>
-            <translation>Trascina immagini o video per confrontare e riprodurre</translation>
+            <source>拖拽图片进行对比</source>
+            <translation>Trascina immagini per confrontare</translation>
         </message>
         <message>
             <source>提示</source>
@@ -163,32 +139,16 @@
             <translation>Riproduci</translation>
         </message>
         <message>
-            <source>播放中断</source>
-            <translation>Riproduzione interrotta</translation>
-        </message>
-        <message>
-            <source>播放单视频</source>
-            <translation>Riproduci singolo video</translation>
-        </message>
-        <message>
-            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
-            <translation>Supporta anteprima rapida, confronto sincronizzato foto/video e riproduzione video</translation>
+            <source>支持单图快速试跑、双图与动图同步分屏对比</source>
+            <translation>Supporta prova rapida su immagine singola e confronto sincronizzato a schermo diviso</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>Pausa</translation>
         </message>
         <message>
-            <source>未知错误</source>
-            <translation>Errore sconosciuto</translation>
-        </message>
-        <message>
             <source>模型</source>
             <translation>Modelli</translation>
-        </message>
-        <message>
-            <source>正在加载视频...</source>
-            <translation>Caricamento video...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -207,10 +167,6 @@
             <translation>Seleziona prima un modello</translation>
         </message>
         <message>
-            <source>请勿同时拖入图片和视频文件</source>
-            <translation>Non trascinare immagini e video insieme</translation>
-        </message>
-        <message>
             <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
             <translation>Trascina 2 immagini per confrontare o clicca su Prova rapida</translation>
         </message>
@@ -219,20 +175,8 @@
             <translation>Scegli immagine originale</translation>
         </message>
         <message>
-            <source>选择原视频</source>
-            <translation>Seleziona video sorgente</translation>
-        </message>
-        <message>
             <source>选择对比图</source>
             <translation>Scegli immagine risultato</translation>
-        </message>
-        <message>
-            <source>选择对比视频</source>
-            <translation>Seleziona video di confronto</translation>
-        </message>
-        <message>
-            <source>选择视频文件</source>
-            <translation>Seleziona file video</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -241,10 +185,6 @@
         <message>
             <source>重置缩放</source>
             <translation>Reimposta zoom</translation>
-        </message>
-        <message>
-            <source>静音</source>
-            <translation>Muto</translation>
         </message>
     </context>
     <context>
@@ -396,7 +336,7 @@
             <translation>Inizializzazione motore fallita</translation>
         </message>
         <message>
-            <source>请下载官方模型包或在设置中指定模型目录</source>
+            <source>请下载模型包或在设置中指定模型目录</source>
             <translation>Scarica i modelli o imposta la cartella in Impostazioni</translation>
         </message>
         <message>
@@ -425,10 +365,65 @@
         </message>
     </context>
     <context>
+        <name>ImageItemTableModel</name>
+        <message>
+            <source>源文件</source>
+            <translation>File sorgente</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Stato</translation>
+        </message>
+        <message>
+            <source>耗时 (ms)</source>
+            <translation>Tempo (ms)</translation>
+        </message>
+        <message>
+            <source>输入尺寸</source>
+            <translation>Dimensione ingresso</translation>
+        </message>
+        <message>
+            <source>输出尺寸</source>
+            <translation>Dimensione output</translation>
+        </message>
+        <message>
+            <source>错误</source>
+            <translation>Errore</translation>
+        </message>
+    </context>
+    <context>
         <name>ImageSrPage</name>
         <message>
             <source>仅重试失败项</source>
             <translation>Riprova falliti</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>Attività "{0}" aggiunta alla coda ({1} in attesa). Fai clic su "Avvia" per iniziare.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列，正在开始处理…</source>
+            <translation>Attività "{0}" aggiunta alla coda, avvio in corso…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已加入队列；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>Attività "{0}" accodata. Attività {1} "{2}" in corso; partirà automaticamente al termine.</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>L'attività "{0}" è già in coda e partirà automaticamente dopo "{1}".</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>L'attività "{0}" è in coda, avvio in corso…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>Attività "{0}" reinserita in coda; partirà automaticamente dopo "{1}".</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>L'attività "{0}" è già in esecuzione.</translation>
         </message>
         <message>
             <source>任务队列</source>
@@ -443,8 +438,36 @@
             <translation>Aggiungi alla coda</translation>
         </message>
         <message>
+            <source>单个图片任务内同时超分的图片数（1–8）；显存不足会自动降并发，自动路由模型固定为 1</source>
+            <translation>Numero di immagini elaborate in parallelo in un'attività (1–8); si riduce in caso di OOM e resta 1 per i modelli auto-route.</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}（单个任务内将同时处理最多 {0} 张图片）</source>
+            <translation>Concorrenza immagini impostata su {0} (fino a {0} immagini in parallelo per attività).</translation>
+        </message>
+        <message>
+            <source>单任务图片并发已设为 {0}，将在下一个图片任务开始时生效</source>
+            <translation>Concorrenza immagini per attività impostata su {0}. Si applicherà alla prossima attività.</translation>
+        </message>
+        <message>
+            <source>单任务并发</source>
+            <translation>Concorrenza</translation>
+        </message>
+        <message>
+            <source>单任务执行中</source>
+            <translation>Attività singola in corso</translation>
+        </message>
+        <message>
             <source>取消</source>
             <translation>Annulla</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>Solo le attività in pausa possono essere riprese.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>immagine</translation>
         </message>
         <message>
             <source>在左侧选择或拖入图片文件夹后加入队列</source>
@@ -455,12 +478,112 @@
             <translation>Confronta selezione</translation>
         </message>
         <message>
+            <source>已加入</source>
+            <translation>Aggiunto</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>In coda</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>Coda avviata</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个图片任务将按顺序串行执行…</source>
+            <translation>Coda avviata: {0} attività immagine verranno eseguite in serie…</translation>
+        </message>
+        <message>
+            <source>已将 {0} 个失败项重新加入队列</source>
+            <translation>{0} elementi falliti reinseriti in coda.</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>Avviato</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>Attività "{0}" ripresa, avvio in corso…</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>In coda</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>Ripreso</translation>
+        </message>
+        <message>
+            <source>已请求取消当前任务…</source>
+            <translation>Annullamento richiesto per l'attività corrente…</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前步骤完成后生效…</source>
+            <translation>Pausa richiesta. L'attività verrà messa in pausa al termine dell'elemento corrente…</translation>
+        </message>
+        <message>
             <source>已选择 {0} 项输入</source>
             <translation>{0} elementi selezionati</translation>
         </message>
         <message>
+            <source>已选择输入路径，请先点击左侧「加入队列」后再开始</source>
+            <translation>Percorso selezionato. Fai prima clic su "Aggiungi alla coda" a sinistra prima di avviare.</translation>
+        </message>
+        <message>
+            <source>已重试</source>
+            <translation>Nuovo tentativo</translation>
+        </message>
+        <message>
+            <source>并发已更新</source>
+            <translation>Concorrenza aggiornata</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>Avvia</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>Motore occupato</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>Attività {0} "{1}" in corso. Può essere eseguita solo 1 attività alla volta.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>Attività {0} "{1}" in corso. Solo 1 attività alla volta; seleziona un'attività in pausa e fai clic su "Riprendi" per accodarla.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>Attività {0} "{1}" in corso. Può essere eseguita solo 1 attività alla volta; le {2} attività in coda su questa pagina partiranno al termine.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入队列」排队等待</source>
+            <translation>Attività {0} "{1}" in corso. Solo 1 attività alla volta; fai clic su "Aggiungi alla coda" a sinistra per accodarla.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>In esecuzione "{0}" (1 attività alla volta); le nuove attività partiranno automaticamente al termine.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>Nessuna attività in coda al momento. Ci sono {0} attività in pausa; selezionane una e fai clic su "Riprendi".</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>Nessuna attività è attualmente in esecuzione.</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>In corso</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>Esegui le attività in coda in serie (1 attività alla volta)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>In coda</translation>
         </message>
         <message>
             <source>提示</source>
@@ -469,6 +592,14 @@
         <message>
             <source>文件明细</source>
             <translation>Dettagli file</translation>
+        </message>
+        <message>
+            <source>文件明细（当前并行处理 {0} 张）</source>
+            <translation>Dettagli file ({0} in elaborazione in parallelo)</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>Nessuna attività in coda</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -487,6 +618,10 @@
             <translation>Altro</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>Non in coda</translation>
+        </message>
+        <message>
             <source>未选中任务</source>
             <translation>Nessuna attività selezionata</translation>
         </message>
@@ -495,12 +630,36 @@
             <translation>Nessun input selezionato</translation>
         </message>
         <message>
+            <source>本页没有排队任务，已启动队列处理视频页面的 {0} 个排队任务</source>
+            <translation>Nessuna attività in coda qui; avviata la coda per {0} attività nella pagina Video.</translation>
+        </message>
+        <message>
+            <source>正在取消</source>
+            <translation>Annullamento</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>Messa in pausa</translation>
+        </message>
+        <message>
             <source>点击上方任务查看处理明细</source>
             <translation>Seleziona un'attività sopra per i dettagli</translation>
         </message>
         <message>
             <source>继续</source>
             <translation>Riprendi</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>Seleziona prima un'attività nell'elenco per riprenderla.</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要重试的任务</source>
+            <translation>Seleziona prima un'attività nell'elenco per riprovare.</translation>
         </message>
         <message>
             <source>请先选择输入文件或文件夹</source>
@@ -514,9 +673,68 @@
             <source>请选择有效的超分模型</source>
             <translation>Seleziona un modello valido</translation>
         </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>Il motore SR è occupato da un'anteprima rapida o verifica modello. Riprova tra poco.</translation>
+        </message>
+        <message>
+            <source>选中的任务没有失败项需要重试</source>
+            <translation>L'attività selezionata non ha elementi falliti da riprovare.</translation>
+        </message>
+        <message>
+            <source>队列中没有待处理任务，请先在左侧选择文件并点击「加入队列」</source>
+            <translation>Nessuna attività in attesa nella coda. Seleziona i file a sinistra e fai clic su "Aggiungi alla coda".</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>Coda vuota</translation>
+        </message>
+    </context>
+    <context>
+        <name>ImageTaskTableModel</name>
+        <message>
+            <source>任务名称</source>
+            <translation>Nome attività</translation>
+        </message>
+        <message>
+            <source>失败</source>
+            <translation>Falliti</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>Modelli</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Stato</translation>
+        </message>
+        <message>
+            <source>输出目录</source>
+            <translation>Cartella output</translation>
+        </message>
+        <message>
+            <source>进度</source>
+            <translation>Avanzamento</translation>
+        </message>
     </context>
     <context>
         <name>MainWindow</name>
+        <message>
+            <source>不再弹出选择（可在设置中修改）</source>
+            <translation>Non chiedere più (modificabile nelle Impostazioni)</translation>
+        </message>
+        <message>
+            <source>关闭主窗口</source>
+            <translation>Chiudi finestra</translation>
+        </message>
+        <message>
+            <source>关闭窗口时希望如何操作？</source>
+            <translation>Cosa desideri fare alla chiusura della finestra?</translation>
+        </message>
+        <message>
+            <source>取消</source>
+            <translation>Annulla</translation>
+        </message>
         <message>
             <source>后端</source>
             <translation>Backend</translation>
@@ -526,16 +744,103 @@
             <translation>Backend: inizializzazione</translation>
         </message>
         <message>
+            <source>图片</source>
+            <translation>immagine</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」。每次仅同时执行 1 个任务，排队任务将按顺序自动开始。</source>
+            <translation>In esecuzione "{0}". Solo 1 attività alla volta; le attività in coda partiranno automaticamente in ordine.</translation>
+        </message>
+        <message>
+            <source>显示主窗口</source>
+            <translation>Mostra finestra</translation>
+        </message>
+        <message>
+            <source>最小化到托盘</source>
+            <translation>Riduci a icona nel vassoio</translation>
+        </message>
+        <message>
+            <source>点击「开始」按顺序串行执行队列中的任务（每次同时执行 1 个任务）。</source>
+            <translation>Fai clic su "Avvia" per eseguire la coda in serie (1 attività alla volta).</translation>
+        </message>
+        <message>
             <source>环境就绪</source>
             <translation>Pronto</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Video</translation>
         </message>
         <message>
             <source>计算设备已更改，重启应用后生效</source>
             <translation>Dispositivo cambiato. Riavvia l'app per applicare.</translation>
         </message>
         <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放。</source>
+            <translation>Il motore SR è occupato da un'anteprima rapida o verifica modello e verrà rilasciato automaticamente.</translation>
+        </message>
+        <message>
+            <source>退出</source>
+            <translation>Esci</translation>
+        </message>
+        <message>
+            <source>退出程序</source>
+            <translation>Esci</translation>
+        </message>
+        <message>
+            <source>队列: {0} 个任务待开始</source>
+            <translation>Coda: {0} in attesa</translation>
+        </message>
+        <message>
+            <source>队列: 引擎忙（预览试跑中）</source>
+            <translation>Coda: Motore occupato (anteprima)</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}）</source>
+            <translation>Coda: In corso ({0}: {1})</translation>
+        </message>
+        <message>
+            <source>队列: 执行中（{0}：{1}） · {2} 个排队（单任务串行）</source>
+            <translation>Coda: In corso ({0}: {1}) · {2} in coda (seriale)</translation>
+        </message>
+        <message>
             <source>队列: 空闲</source>
             <translation>Coda: inattiva</translation>
+        </message>
+    </context>
+    <context>
+        <name>ModelCatalogTableModel</name>
+        <message>
+            <source>倍率</source>
+            <translation>Scala</translation>
+        </message>
+        <message>
+            <source>大小</source>
+            <translation>Dimensione</translation>
+        </message>
+        <message>
+            <source>引擎</source>
+            <translation>Motore</translation>
+        </message>
+        <message>
+            <source>显示名称</source>
+            <translation>Nome visualizzato</translation>
+        </message>
+        <message>
+            <source>标签</source>
+            <translation>Tag</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Stato</translation>
+        </message>
+        <message>
+            <source>目录</source>
+            <translation>Directory</translation>
+        </message>
+        <message>
+            <source>类型</source>
+            <translation>Tipo</translation>
         </message>
     </context>
     <context>
@@ -794,16 +1099,16 @@
     <context>
         <name>ModelsPage</name>
         <message>
-            <source>下载官方模型包</source>
+            <source>下载并注册</source>
+            <translation>Scarica e registra</translation>
+        </message>
+        <message>
+            <source>下载模型包</source>
             <translation>Scarica modelli</translation>
         </message>
         <message>
-            <source>下载官方模型包或在设置中指定模型目录</source>
+            <source>下载模型包或在设置中指定模型目录</source>
             <translation>Scarica i modelli o imposta la cartella in Impostazioni</translation>
-        </message>
-        <message>
-            <source>下载并注册</source>
-            <translation>Scarica e registra</translation>
         </message>
         <message>
             <source>下载模型时发生未知错误</source>
@@ -941,16 +1246,20 @@
             <translation>Informazioni</translation>
         </message>
         <message>
+            <source>图片对比</source>
+            <translation>Confronto immagini</translation>
+        </message>
+        <message>
             <source>图片超分</source>
             <translation>SR immagine</translation>
         </message>
         <message>
-            <source>对比查看</source>
-            <translation>Confronta</translation>
-        </message>
-        <message>
             <source>模型管理</source>
             <translation>Modelli</translation>
+        </message>
+        <message>
+            <source>视频播放</source>
+            <translation>Lettore video</translation>
         </message>
         <message>
             <source>视频超分</source>
@@ -959,6 +1268,21 @@
         <message>
             <source>设置</source>
             <translation>Impostazioni</translation>
+        </message>
+    </context>
+    <context>
+        <name>OpenSourceLicensesDialog</name>
+        <message>
+            <source>关闭</source>
+            <translation>关闭</translation>
+        </message>
+        <message>
+            <source>开源许可</source>
+            <translation>Licenze open source</translation>
+        </message>
+        <message>
+            <source>第三方声明</source>
+            <translation>Avvisi di terze parti</translation>
         </message>
     </context>
     <context>
@@ -976,6 +1300,14 @@
             <translation>Trascina file video</translation>
         </message>
         <message>
+            <source>未选择视频文件</source>
+            <translation>Nessun video selezionato</translation>
+        </message>
+        <message>
+            <source>未选择输入路径</source>
+            <translation>Nessun input selezionato</translation>
+        </message>
+        <message>
             <source>清除</source>
             <translation>Cancella</translation>
         </message>
@@ -986,6 +1318,61 @@
         <message>
             <source>选择目录</source>
             <translation>Seleziona cartella</translation>
+        </message>
+    </context>
+    <context>
+        <name>QueueStatusBanner</name>
+        <message>
+            <source>图片</source>
+            <translation>immagine</translation>
+        </message>
+        <message>
+            <source>已有 {0} 个任务待处理，点击「开始」启动队列（单任务串行执行）</source>
+            <translation>{0} attività in attesa. Fai clic su "Avvia" per eseguirle in serie (1 attività alla volta).</translation>
+        </message>
+        <message>
+            <source>引擎占用</source>
+            <translation>Motore occupato</translation>
+        </message>
+        <message>
+            <source>引擎忙</source>
+            <translation>Motore occupato</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅同时执行 1 个任务，新任务将自动排队</source>
+            <translation>Attività {0} "{1}" in corso. Solo 1 attività alla volta; le nuove attività verranno accodate automaticamente.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」；每次仅执行 1 个任务，本页 {2} 个排队任务将在其完成后自动开始</source>
+            <translation>Attività {0} "{1}" in corso. Viene eseguita 1 sola attività alla volta; le {2} attività in coda di questa pagina partiranno al termine.</translation>
+        </message>
+        <message>
+            <source>待开始</source>
+            <translation>Pronto per l'avvio</translation>
+        </message>
+        <message>
+            <source>执行中</source>
+            <translation>In corso</translation>
+        </message>
+        <message>
+            <source>查看当前任务</source>
+            <translation>Vedi attività attiva</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」（每次仅执行 1 个任务，新任务将自动排队）</source>
+            <translation>In esecuzione "{0}" (1 attività alla volta; le nuove attività verranno accodate automaticamente).</translation>
+        </message>
+        <message>
+            <source>正在执行「{0}」，另有 {1} 个排队任务将在完成后自动开始（单任务串行）</source>
+            <translation>In esecuzione "{0}". {1} attività in coda partiranno automaticamente al termine (modalità seriale).</translation>
+        </message>
+        <message>
+            <source>视频</source>
+            <translation>Video</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，完成后将自动释放</source>
+            <translation>Il motore SR è occupato da un'anteprima rapida o verifica modello e verrà rilasciato automaticamente.</translation>
         </message>
     </context>
     <context>
@@ -1031,6 +1418,14 @@
             <translation>Modalità proxy</translation>
         </message>
         <message>
+            <source>关闭主窗口时</source>
+            <translation>Alla chiusura</translation>
+        </message>
+        <message>
+            <source>前往下载</source>
+            <translation>Scarica</translation>
+        </message>
+        <message>
             <source>单任务图片并发</source>
             <translation>Concorrenza immagini per attività</translation>
         </message>
@@ -1055,6 +1450,10 @@
             <translation>Salvato</translation>
         </message>
         <message>
+            <source>已就绪</source>
+            <translation>Pronto</translation>
+        </message>
+        <message>
             <source>已清理 {0} 个孤儿视频临时目录</source>
             <translation>Rimosse {0} cartelle temporanee.</translation>
         </message>
@@ -1075,8 +1474,16 @@
             <translation>Aggiornamenti</translation>
         </message>
         <message>
+            <source>最小化到托盘</source>
+            <translation>Riduci a icona nel vassoio</translation>
+        </message>
+        <message>
             <source>模型目录 (models_dir)</source>
             <translation>Cartella modelli (models_dir)</translation>
+        </message>
+        <message>
+            <source>每次询问</source>
+            <translation>Chiedi ogni volta</translation>
         </message>
         <message>
             <source>浅色</source>
@@ -1097,6 +1504,10 @@
         <message>
             <source>清理残留视频临时目录</source>
             <translation>Pulisci cartelle temp. video</translation>
+        </message>
+        <message>
+            <source>直接退出</source>
+            <translation>Esci direttamente</translation>
         </message>
         <message>
             <source>禁用代理</source>
@@ -1155,6 +1566,18 @@
             <translation>Qualità AVIF predefinita</translation>
         </message>
         <message>
+            <source>默认 GIF 质量</source>
+            <translation>Qualità GIF predefinita</translation>
+        </message>
+        <message>
+            <source>默认 JPEG 质量</source>
+            <translation>Qualità JPEG predefinita</translation>
+        </message>
+        <message>
+            <source>默认 JXL 质量</source>
+            <translation>Qualità JXL predefinita</translation>
+        </message>
+        <message>
             <source>默认 WebP 质量</source>
             <translation>Qualità WebP predefinita</translation>
         </message>
@@ -1170,20 +1593,28 @@
             <translation>AVIF</translation>
         </message>
         <message>
-            <source>AVIF 编码速度</source>
-            <translation>Velocità AVIF</translation>
-        </message>
-        <message>
-            <source>AVIF 质量</source>
-            <translation>Qualità AVIF</translation>
-        </message>
-        <message>
             <source>BMP</source>
             <translation>BMP</translation>
         </message>
         <message>
+            <source>GIF</source>
+            <translation>GIF</translation>
+        </message>
+        <message>
             <source>HDR 模式</source>
             <translation>Modalità HDR</translation>
+        </message>
+        <message>
+            <source>ICO</source>
+            <translation>ICO</translation>
+        </message>
+        <message>
+            <source>J2K</source>
+            <translation>J2K</translation>
+        </message>
+        <message>
+            <source>JP2</source>
+            <translation>JP2</translation>
         </message>
         <message>
             <source>JPG</source>
@@ -1198,16 +1629,16 @@
             <translation>PNG</translation>
         </message>
         <message>
-            <source>Real-CUGAN syncgap</source>
-            <translation>Real-CUGAN syncgap</translation>
+            <source>TGA</source>
+            <translation>TGA</translation>
+        </message>
+        <message>
+            <source>TIFF</source>
+            <translation>TIFF</translation>
         </message>
         <message>
             <source>WebP</source>
             <translation>WebP</translation>
-        </message>
-        <message>
-            <source>WebP 质量</source>
-            <translation>Qualità WebP</translation>
         </message>
         <message>
             <source>nv12</source>
@@ -1362,8 +1793,8 @@
             <translation>自动 (按容器默认)</translation>
         </message>
         <message>
-            <source>自动（GIF 转 WebP）</source>
-            <translation>Auto (GIF → WebP)</translation>
+            <source>自动则使用设置中的各格式默认质量；1–100 覆盖当前任务输出质量（WebP/AVIF/JXL 设为 100 为无损）</source>
+            <translation>Automatico usa i valori predefiniti dalle Impostazioni; 1–100 sovrascrive la qualità (100 = senza perdita per WebP/AVIF/JXL)</translation>
         </message>
         <message>
             <source>若含多帧动图将仅保留首帧</source>
@@ -1418,6 +1849,10 @@
             <translation>Cartella output</translation>
         </message>
         <message>
+            <source>输出质量</source>
+            <translation>Qualità di output</translation>
+        </message>
+        <message>
             <source>选择输出目录</source>
             <translation>Scegli cartella output</translation>
         </message>
@@ -1451,7 +1886,134 @@
         </message>
     </context>
     <context>
+        <name>VideoPlayerPage</name>
+        <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 Uscita hardware (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>Modalità anteprima FFmpeg</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>Passaggio da libmpv all'anteprima FFmpeg...</translation>
+        </message>
+        <message>
+            <source>上一帧</source>
+            <translation>Frame prec.</translation>
+        </message>
+        <message>
+            <source>下一帧</source>
+            <translation>Frame succ.</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>Confronto misto non supportato</translation>
+        </message>
+        <message>
+            <source>切换原图/结果 (T)</source>
+            <translation>Prima/Dopo (T)</translation>
+        </message>
+        <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>FPS diversi; allineato a FPS comune</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>Durate diverse; limitato al video più corto</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>Confronta due video</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>Attiva audio</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>Impossibile aprire il video</translation>
+        </message>
+        <message>
+            <source>拖入 1 个视频直接播放，拖入 2 个视频同步分屏对比</source>
+            <translation>Trascina 1 video per riprodurlo o 2 video per il confronto sincronizzato</translation>
+        </message>
+        <message>
+            <source>拖拽视频进行播放或对比</source>
+            <translation>Trascina video per riprodurre o confrontare</translation>
+        </message>
+        <message>
+            <source>播放</source>
+            <translation>Riproduci</translation>
+        </message>
+        <message>
+            <source>播放中断</source>
+            <translation>Riproduzione interrotta</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>Riproduci singolo video</translation>
+        </message>
+        <message>
+            <source>暂停</source>
+            <translation>Pausa</translation>
+        </message>
+        <message>
+            <source>未知错误</source>
+            <translation>Errore sconosciuto</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>Caricamento video...</translation>
+        </message>
+        <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>Non trascinare immagini e video insieme</translation>
+        </message>
+        <message>
+            <source>选择原视频</source>
+            <translation>Seleziona video sorgente</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>Seleziona video di confronto</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>Seleziona file video</translation>
+        </message>
+        <message>
+            <source>重置缩放</source>
+            <translation>Reimposta zoom</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>Muto</translation>
+        </message>
+    </context>
+    <context>
         <name>VideoSrPage</name>
+        <message>
+            <source>任务「{0}」已在排队中，将在「{1}」完成后自动开始</source>
+            <translation>L'attività "{0}" è già in coda e partirà automaticamente dopo "{1}".</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已在排队中，正在开始处理…</source>
+            <translation>L'attività "{0}" è in coda, avvio in corso…</translation>
+        </message>
+        <message>
+            <source>任务「{0}」已重新加入排队，将在「{1}」完成后自动开始</source>
+            <translation>Attività "{0}" reinserita in coda; partirà automaticamente dopo "{1}".</translation>
+        </message>
+        <message>
+            <source>任务「{0}」正在执行中</source>
+            <translation>L'attività "{0}" è già in esecuzione.</translation>
+        </message>
+        <message>
+            <source>任务说明</source>
+            <translation>Dettagli attività</translation>
+        </message>
         <message>
             <source>允许 VFR 转 CFR</source>
             <translation>Consenti VFR a CFR</translation>
@@ -1465,28 +2027,132 @@
             <translation>Aggiungi video</translation>
         </message>
         <message>
+            <source>单任务执行中</source>
+            <translation>Attività singola in corso</translation>
+        </message>
+        <message>
             <source>参数不兼容</source>
             <translation>Impostazioni incompatibili</translation>
+        </message>
+        <message>
+            <source>只有已暂停的任务可以继续</source>
+            <translation>Solo le attività in pausa possono essere riprese.</translation>
+        </message>
+        <message>
+            <source>图片</source>
+            <translation>immagine</translation>
         </message>
         <message>
             <source>在左侧拖入视频文件后加入队列</source>
             <translation>Trascina i video a sinistra per aggiungerli</translation>
         </message>
         <message>
+            <source>复制报错信息</source>
+            <translation>Copia errore</translation>
+        </message>
+        <message>
             <source>对比原/结果视频</source>
             <translation>Confronta video sorgente e risultato</translation>
+        </message>
+        <message>
+            <source>已加入</source>
+            <translation>Aggiunto</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务（当前共 {1} 个待处理），点击「开始」启动处理</source>
+            <translation>Aggiunte {0} attività video ({1} in attesa). Fai clic su "Avvia" per iniziare.</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务，正在开始处理…</source>
+            <translation>Aggiunte {0} attività video, avvio in corso…</translation>
+        </message>
+        <message>
+            <source>已加入 {0} 个视频任务；当前正在执行{1}任务「{2}」，将在其完成后自动开始</source>
+            <translation>Aggiunte {0} attività video. Attività {1} "{2}" in corso; partiranno al termine.</translation>
+        </message>
+        <message>
+            <source>已加入队列</source>
+            <translation>In coda</translation>
+        </message>
+        <message>
+            <source>已启动</source>
+            <translation>Coda avviata</translation>
+        </message>
+        <message>
+            <source>已启动队列，共 {0} 个视频任务将按顺序串行执行…</source>
+            <translation>Coda avviata: {0} attività video verranno eseguite in serie…</translation>
+        </message>
+        <message>
+            <source>已复制</source>
+            <translation>Copiato</translation>
+        </message>
+        <message>
+            <source>已开始</source>
+            <translation>Avviato</translation>
+        </message>
+        <message>
+            <source>已恢复任务「{0}」，正在开始处理…</source>
+            <translation>Attività "{0}" ripresa, avvio in corso…</translation>
+        </message>
+        <message>
+            <source>已排队</source>
+            <translation>In coda</translation>
+        </message>
+        <message>
+            <source>已继续</source>
+            <translation>Ripreso</translation>
+        </message>
+        <message>
+            <source>已请求暂停当前任务，当前分段完成后生效…</source>
+            <translation>Pausa richiesta. L'attività verrà messa in pausa al termine del segmento corrente…</translation>
         </message>
         <message>
             <source>已选择 {0} 个视频</source>
             <translation>{0} video selezionati</translation>
         </message>
         <message>
+            <source>已选择视频文件，请先点击左侧「加入视频队列」后再开始</source>
+            <translation>Video selezionato/i. Fai prima clic su "Aggiungi alla coda video" a sinistra prima di avviare.</translation>
+        </message>
+        <message>
             <source>开始</source>
             <translation>Avvia</translation>
         </message>
         <message>
+            <source>引擎忙</source>
+            <translation>Motore occupato</translation>
+        </message>
+        <message>
             <source>当前分段完成后暂停</source>
             <translation>Pausa al termine del segmento</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务</source>
+            <translation>Attività {0} "{1}" in corso. Può essere eseguita solo 1 attività alla volta.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；如需随后执行已暂停任务，请选中后点击「继续」加入排队</source>
+            <translation>Attività {0} "{1}" in corso. Solo 1 attività alla volta; seleziona un'attività in pausa e fai clic su "Riprendi" per accodarla.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；本页 {2} 个排队任务将在完成后自动开始</source>
+            <translation>Attività {0} "{1}" in corso. Può essere eseguita solo 1 attività alla volta; le {2} attività in coda su questa pagina partiranno al termine.</translation>
+        </message>
+        <message>
+            <source>当前正在执行{0}任务「{1}」，每次仅支持同时运行 1 个任务；请先点击左侧「加入视频队列」排队等待</source>
+            <translation>Attività {0} "{1}" in corso. Solo 1 attività alla volta; fai clic su "Aggiungi alla coda video" a sinistra.</translation>
+        </message>
+        <message>
+            <source>当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始</source>
+            <translation>In esecuzione "{0}" (1 attività alla volta); le nuove attività partiranno automaticamente al termine.</translation>
+        </message>
+        <message>
+            <source>当前没有排队中的任务；列表中有 {0} 个已暂停任务，请选中后点击「继续」恢复</source>
+            <translation>Nessuna attività in coda al momento. Ci sono {0} attività in pausa; selezionane una e fai clic su "Riprendi".</translation>
+        </message>
+        <message>
+            <source>当前没有正在执行的任务</source>
+            <translation>Nessuna attività è attualmente in esecuzione.</translation>
         </message>
         <message>
             <source>所选目录中未找到支持的视频文件</source>
@@ -1497,12 +2163,32 @@
             <translation>打开输出目录</translation>
         </message>
         <message>
+            <source>执行中</source>
+            <translation>In corso</translation>
+        </message>
+        <message>
+            <source>报错信息</source>
+            <translation>Dettagli errore</translation>
+        </message>
+        <message>
+            <source>按顺序串行执行队列中的待处理任务（每次同时执行 1 个任务）</source>
+            <translation>Esegui le attività in coda in serie (1 attività alla volta)</translation>
+        </message>
+        <message>
+            <source>排队中</source>
+            <translation>In coda</translation>
+        </message>
+        <message>
             <source>提示</source>
             <translation>Avviso</translation>
         </message>
         <message>
             <source>播放结果视频</source>
             <translation>Riproduci video risultato</translation>
+        </message>
+        <message>
+            <source>无排队任务</source>
+            <translation>Nessuna attività in coda</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1521,8 +2207,20 @@
             <translation>Altro</translation>
         </message>
         <message>
+            <source>未加入队列</source>
+            <translation>Non in coda</translation>
+        </message>
+        <message>
             <source>未选择视频文件</source>
             <translation>Nessun video selezionato</translation>
+        </message>
+        <message>
+            <source>本页没有排队任务，已启动队列处理图片页面的 {0} 个排队任务</source>
+            <translation>Nessuna attività in coda qui; avviata la coda per {0} attività nella pagina Immagini.</translation>
+        </message>
+        <message>
+            <source>正在暂停</source>
+            <translation>Messa in pausa</translation>
         </message>
         <message>
             <source>清理临时分段</source>
@@ -1553,8 +2251,16 @@
             <translation>Riprendi</translation>
         </message>
         <message>
+            <source>视频</source>
+            <translation>Video</translation>
+        </message>
+        <message>
             <source>视频任务</source>
             <translation>Attività video</translation>
+        </message>
+        <message>
+            <source>请先在任务列表中选中要继续的任务</source>
+            <translation>Seleziona prima un'attività nell'elenco per riprenderla.</translation>
         </message>
         <message>
             <source>请先选择视频文件</source>
@@ -1563,6 +2269,10 @@
         <message>
             <source>请选择有效的超分模型</source>
             <translation>Seleziona un modello valido</translation>
+        </message>
+        <message>
+            <source>超分引擎正被预览试跑或模型检测占用，请稍候完成后再试</source>
+            <translation>Il motore SR è occupato da un'anteprima rapida o verifica modello. Riprova tra poco.</translation>
         </message>
         <message>
             <source>跳过不兼容字幕</source>
@@ -1577,6 +2287,14 @@
             <translation>Configura FFmpeg</translation>
         </message>
         <message>
+            <source>队列中没有待处理任务，请先在左侧选择视频并点击「加入视频队列」</source>
+            <translation>Nessuna attività in attesa nella coda. Seleziona i video a sinistra e fai clic su "Aggiungi alla coda video".</translation>
+        </message>
+        <message>
+            <source>队列为空</source>
+            <translation>Coda vuota</translation>
+        </message>
+        <message>
             <source>需要配置 FFmpeg</source>
             <translation>FFmpeg richiesto</translation>
         </message>
@@ -1588,12 +2306,40 @@
     <context>
         <name>VideoTaskTableModel</name>
         <message>
+            <source>VFR</source>
+            <translation>VFR</translation>
+        </message>
+        <message>
+            <source>任务名称</source>
+            <translation>Nome attività</translation>
+        </message>
+        <message>
+            <source>分段</source>
+            <translation>Segmenti</translation>
+        </message>
+        <message>
+            <source>帧进度</source>
+            <translation>Fotogrammi</translation>
+        </message>
+        <message>
             <source>未完成</source>
             <translation>Incompleto</translation>
         </message>
         <message>
             <source>未知</source>
             <translation>Sconosciuto</translation>
+        </message>
+        <message>
+            <source>模型</source>
+            <translation>Modelli</translation>
+        </message>
+        <message>
+            <source>状态</source>
+            <translation>Stato</translation>
+        </message>
+        <message>
+            <source>说明</source>
+            <translation>Note</translation>
         </message>
     </context>
 </TS>

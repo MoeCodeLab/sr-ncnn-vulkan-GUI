@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=sr-ncnn-vulkan-GUI
+Name=SR GUI
 GenericName=Super-Resolution GUI
 Comment=Batch image and video super-resolution powered by sr-vulkan
-Exec=sr-ncnn-vulkan-GUI
-Icon=sr-ncnn-vulkan-GUI
+Exec=SR-GUI
+Icon=SR-GUI
 Terminal=false
 Categories=Graphics;AudioVideo;

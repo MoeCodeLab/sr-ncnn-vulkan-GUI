@@ -5,6 +5,7 @@ from __future__ import annotations
 from PySide6.QtCore import QObject, Signal
 
 from sr_gui.core.config_store import AppSettings
+from sr_gui.core.scheduler import SchedulerStatus
 from sr_gui.core.update_checker import UpdateCheckResult
 from sr_gui.domain.jobs import (
     ImageTask,
@@ -27,6 +28,7 @@ class QtEventBridge(QObject):
     image_item_updated = Signal(object)
     video_task_updated = Signal(object)
     video_progress_updated = Signal(object)
+    scheduler_status_changed = Signal(object)
     health_report_ready = Signal(object)
     update_check_finished = Signal(object)
     manifest_sync_finished = Signal(object)
@@ -51,6 +53,10 @@ class QtEventBridge(QObject):
     def emit_video_progress_updated(self, report: VideoProgressReport) -> None:
         """Emit a ``VideoProgressReport`` snapshot across threads."""
         self.video_progress_updated.emit(report)
+
+    def emit_scheduler_status_changed(self, status: SchedulerStatus) -> None:
+        """Emit a ``SchedulerStatus`` snapshot across threads."""
+        self.scheduler_status_changed.emit(status)
 
     def emit_health_report_ready(self, report: EnvironmentHealthReport) -> None:
         """Emit a completed ``EnvironmentHealthReport`` across threads."""

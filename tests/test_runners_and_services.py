@@ -757,6 +757,20 @@ def test_scheduler_serial_idle_gates_and_missing_model(
         done = env["repo"].get_image_task("good-task")
         assert done is not None and done.status == ImageTaskStatus.COMPLETED
         assert env["scheduler"].run_next_blocking() is False
+
+        # Snapshot and state-change callbacks track busy leases and pause/cancel booleans.
+        snapshots = []
+        env["scheduler"]._on_state_changed = snapshots.append
+        idle_snap = env["scheduler"].status_snapshot()
+        assert idle_snap.busy is False
+        assert idle_snap.active_task_id is None
+        assert env["scheduler"].pause_active() is False
+        assert env["scheduler"].cancel_active() is False
+        with env["scheduler"].acquire_quick_run_lease("snap-owner"):
+            busy_snap = env["scheduler"].status_snapshot()
+            assert busy_snap.busy is True
+        assert any(s.busy for s in snapshots)
+        assert snapshots[-1].busy is False
     finally:
         _teardown(env)
 
@@ -1137,6 +1151,7 @@ def test_image_runner_pause_cancel_partial_and_read_error(
             on_item_updated=lambda it: item_events.append(it.status),
         )
         assert st == ImageTaskStatus.COMPLETED_WITH_ERRORS
+        assert ImageItemStatus.PROCESSING in item_events
         assert ImageItemStatus.DONE in item_events
         assert ImageItemStatus.FAILED in item_events
         assert ImageTaskStatus.RUNNING in task_events

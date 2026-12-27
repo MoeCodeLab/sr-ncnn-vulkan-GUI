@@ -89,6 +89,40 @@ class MediaCodecGateway:
             downsampled=downsampled,
         )
 
+    def probe_image(
+        self,
+        data: bytes,
+        *,
+        auto_transform: bool | None = None,
+    ) -> dict[str, Any]:
+        """Statelessly probe image container metadata via ``sr_vulkan.probe``."""
+        sr_mod, _ = self._ensure_modules()
+        probe_fn = getattr(sr_mod, "probe", None)
+        if not callable(probe_fn):
+            return {"isAnimated": False, "frameCount": 1, "format": "", "error": ""}
+        raw = probe_fn(data, autoTransform=auto_transform)
+        return dict(raw) if isinstance(raw, dict) else {}
+
+    def open_anim_decoder(
+        self,
+        data: bytes,
+        *,
+        max_edge: int = 0,
+        auto_transform: bool | None = None,
+        pixel_format: str = "auto",
+    ) -> Any:
+        """Open a stateless streaming ``sr_vulkan.AnimDecoder`` for animated images."""
+        sr_mod, _ = self._ensure_modules()
+        decoder_cls = getattr(sr_mod, "AnimDecoder", None)
+        if decoder_cls is None:
+            raise RuntimeError("sr_vulkan.AnimDecoder is unavailable")
+        return decoder_cls(
+            data,
+            maxEdge=int(max_edge),
+            autoTransform=auto_transform,
+            pixelFormat=pixel_format,
+        )
+
     def convert(
         self,
         data: bytes,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import locale
+import xml.etree.ElementTree as ET
 from collections.abc import Callable
 from pathlib import Path
 
@@ -19,6 +20,52 @@ from sr_gui.core.config_store import (
 )
 
 SystemLocaleProvider = Callable[[], str | None]
+
+
+class _TsXmlTranslator(QTranslator):
+    """Pure-Python fallback ``QTranslator`` reading Qt TS 2.1 XML when ``.qm`` is absent."""
+
+    def __init__(self, ts_path: Path, parent: QObject | None = None) -> None:
+        super().__init__(parent)
+        self._table: dict[tuple[str, str], str] = {}
+        try:
+            root = ET.parse(ts_path).getroot()
+        except Exception:
+            return
+        for ctx_el in root.findall("context"):
+            name_el = ctx_el.find("name")
+            ctx_name = (name_el.text or "").strip() if name_el is not None else ""
+            if not ctx_name:
+                continue
+            for msg_el in ctx_el.findall("message"):
+                src_el = msg_el.find("source")
+                tr_el = msg_el.find("translation")
+                if src_el is None or tr_el is None or src_el.text is None:
+                    continue
+                if tr_el.attrib.get("type") in ("unfinished", "obsolete", "vanished"):
+                    continue
+                if tr_el.text:
+                    self._table[(ctx_name, src_el.text)] = tr_el.text
+
+    @property
+    def has_entries(self) -> bool:
+        """Return True if at least one translation entry was parsed."""
+        return bool(self._table)
+
+    def isEmpty(self) -> bool:  # noqa: N802
+        """Return True when no translation entries were loaded."""
+        return not self._table
+
+    def translate(
+        self,
+        context: str,
+        source_text: str,
+        /,
+        disambiguation: str | None = None,
+        n: int = -1,
+    ) -> str | None:
+        """Look up ``(context, source_text)`` in the parsed TS table."""
+        return self._table.get((context, source_text))
 
 
 def _default_system_locale_provider() -> str | None:
@@ -107,6 +154,14 @@ class I18nManager(QObject):
                 self._app.installTranslator(translator)
                 self._translator = translator
                 loaded = True
+        if not loaded:
+            ts_path = self._i18n_dir / f"{effective}.ts"
+            if ts_path.is_file():
+                ts_translator = _TsXmlTranslator(ts_path, self._app)
+                if ts_translator.has_entries:
+                    self._app.installTranslator(ts_translator)
+                    self._translator = ts_translator
+                    loaded = True
 
         self.language_changed.emit(effective)
         return loaded

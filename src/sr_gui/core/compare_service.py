@@ -149,21 +149,56 @@ class CompareService:
         self._config_store = config_store
         self._media_gateway = media_gateway
         self._mpv_locator = mpv_locator
+        self._active_image: CompareLoadedPair | None = None
+        self._active_video: CompareLoadedPair | None = None
         self._active: CompareLoadedPair | None = None
 
     @property
     def active_pair(self) -> CompareLoadedPair | None:
-        """Return the currently loaded comparison pair, if any."""
+        """Return the most recently loaded comparison or video pair, if any."""
         return self._active
 
-    def close_active(self) -> None:
-        """Close and clear the currently active comparison buffers."""
-        if self._active is not None:
-            self._active.close()
-            self._active = None
+    @property
+    def active_image_pair(self) -> CompareLoadedPair | None:
+        """Return the currently loaded image comparison pair, if any."""
+        return self._active_image
 
-    def _replace_active(self, pair: CompareLoadedPair) -> CompareLoadedPair:
-        self.close_active()
+    @property
+    def active_video_pair(self) -> CompareLoadedPair | None:
+        """Return the currently loaded video playback/comparison pair, if any."""
+        return self._active_video
+
+    def close_active_image(self) -> None:
+        """Close and clear the currently active image comparison buffers."""
+        if self._active_image is not None:
+            if self._active is self._active_image:
+                self._active = self._active_video
+            self._active_image.close()
+            self._active_image = None
+
+    def close_active_video(self) -> None:
+        """Close and clear the currently active video playback session."""
+        if self._active_video is not None:
+            if self._active is self._active_video:
+                self._active = self._active_image
+            self._active_video.close()
+            self._active_video = None
+
+    def close_active(self) -> None:
+        """Close and clear all active image and video sessions."""
+        self.close_active_image()
+        self.close_active_video()
+        self._active = None
+
+    def _replace_active_image(self, pair: CompareLoadedPair) -> CompareLoadedPair:
+        self.close_active_image()
+        self._active_image = pair
+        self._active = pair
+        return pair
+
+    def _replace_active_video(self, pair: CompareLoadedPair) -> CompareLoadedPair:
+        self.close_active_video()
+        self._active_video = pair
         self._active = pair
         return pair
 
@@ -252,7 +287,7 @@ class CompareService:
             after_bytes=after_bytes,
             after_format=after_format,
         )
-        return self._replace_active(pair)
+        return self._replace_active_image(pair)
 
     def open_batch_item(
         self,
@@ -341,6 +376,14 @@ class CompareService:
         settings = self._config_store.get_settings()
         out_fmt = "" if output_format in ("", "auto") else output_format.lower()
 
+        self._engine_adapter.update_webp_quality(settings.webp_quality)
+        self._engine_adapter.update_avif_quality(settings.avif_quality)
+        self._engine_adapter.update_avif_speed(settings.avif_speed)
+        self._engine_adapter.update_jpeg_quality(settings.jpeg_quality)
+        self._engine_adapter.update_jxl_quality(settings.jxl_quality)
+        self._engine_adapter.update_gif_quality(settings.gif_quality)
+        self._engine_adapter.update_auto_transform(settings.auto_transform)
+
         with self._engine_adapter.lease("compare_quick_run"):
             res = self._engine_adapter.process(
                 src_bytes,
@@ -383,10 +426,10 @@ class CompareService:
 
     def save_quick_result(self, dst_path: str | Path) -> Path:
         """Atomically save the active quick-run output buffer to disk."""
-        if self._active is None or self._active.after_bytes is None:
+        if self._active_image is None or self._active_image.after_bytes is None:
             raise DomainError("No quick-run preview buffer is available to save", code="no_preview")
         target = Path(dst_path)
-        _atomic_write_bytes(target, self._active.after_bytes)
+        _atomic_write_bytes(target, self._active_image.after_bytes)
         return target
 
     def _require_ffmpeg_caps(self) -> tuple[str, str, bool]:
@@ -537,7 +580,7 @@ class CompareService:
             after_frame=init_a.frame,
             video_controller=controller,
         )
-        return self._replace_active(pair)
+        return self._replace_active_video(pair)
 
     def open_video_task(
         self,
@@ -644,7 +687,7 @@ class CompareService:
                     after_frame=_empty_frame(),
                     libmpv_library_path=mpv_info.library_path,
                 )
-                return self._replace_active(pair)
+                return self._replace_active_video(pair)
 
         # Fallback: single-video playback via external FFmpeg pipe + CompareCanvas.
         ffmpeg_path, ffprobe_path, has_zscale = self._require_ffmpeg_caps()
@@ -722,4 +765,4 @@ class CompareService:
             after_frame=_empty_frame(),
             video_controller=controller,
         )
-        return self._replace_active(pair)
+        return self._replace_active_video(pair)

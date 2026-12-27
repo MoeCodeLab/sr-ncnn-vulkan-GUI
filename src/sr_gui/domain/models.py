@@ -281,6 +281,9 @@ class EngineInitConfig:
     webp_quality: int = 90
     avif_quality: int = 80
     avif_speed: int = 6
+    jpeg_quality: int = 85
+    jxl_quality: int = 90
+    gif_quality: int = 90
     auto_transform: bool = True
     realcugan_syncgap: int = 3
     model_cache_size: int = 1

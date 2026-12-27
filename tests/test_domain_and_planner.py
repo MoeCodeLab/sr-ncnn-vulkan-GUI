@@ -15,7 +15,13 @@ from sr_gui.core.config_store import (
     ConfigStore,
     resolve_system_locale,
 )
-from sr_gui.core.image_planner import ImagePlanner, default_output_root_for_files
+from sr_gui.core.image_planner import (
+    READ_ONLY_IMAGE_EXTENSIONS,
+    SUPPORTED_IMAGE_EXTENSIONS,
+    ImagePlanner,
+    build_image_file_filter,
+    default_output_root_for_files,
+)
 from sr_gui.domain.compare import (
     AnimationTimeline,
     CompareEntryKind,
@@ -99,9 +105,7 @@ def test_task_params_overrides_and_codec_tables() -> None:
     assert img_default.has_advanced_overrides() is False
     img_custom = ImageTaskParams(
         tile_size=100,
-        webp_quality=75,
-        avif_quality=65,
-        avif_speed=4,
+        quality=75,
         auto_transform=False,
         realcugan_syncgap=1,
     )
@@ -109,6 +113,9 @@ def test_task_params_overrides_and_codec_tables() -> None:
     assert img_custom.reset_advanced_to_defaults().has_advanced_overrides() is False
     assert ImageTaskParams.from_dict(img_custom.to_dict()) == img_custom
     assert ImageTaskParams.from_dict({}) == img_default
+    assert ImageTaskParams.from_dict({"quality": 0}) == img_default
+    assert ImageTaskParams.from_dict({"quality": 150}).quality == 100
+    assert ImageTaskParams.from_dict({"webp_quality": 70, "avif_quality": 60}) == img_default
 
     vid_default = VideoTaskParams()
     assert vid_default.has_advanced_overrides() is False
@@ -222,6 +229,9 @@ def test_config_store_defaults_sanitization_and_subscriptions(tmp_app_paths: App
         webp_quality=0,  # clamped to 1
         avif_quality=150,  # clamped to 100
         avif_speed=25,  # clamped to 10
+        jpeg_quality=0,  # clamped to 1
+        jxl_quality=120,  # clamped to 100
+        gif_quality=77,
         realcugan_syncgap=99,  # clamped to 3
         video_work_dir=str(tmp_app_paths.data_dir / "custom_work"),
     )
@@ -230,6 +240,9 @@ def test_config_store_defaults_sanitization_and_subscriptions(tmp_app_paths: App
     assert updated.webp_quality == 1
     assert updated.avif_quality == 100
     assert updated.avif_speed == 10
+    assert updated.jpeg_quality == 1
+    assert updated.jxl_quality == 100
+    assert updated.gif_quality == 77
     assert updated.realcugan_syncgap == 3
     assert store.restart_required is True
     assert store.effective_video_work_dir() == tmp_app_paths.data_dir / "custom_work"
@@ -237,6 +250,9 @@ def test_config_store_defaults_sanitization_and_subscriptions(tmp_app_paths: App
     assert engine_cfg.gpu_id == 1
     assert engine_cfg.avif_quality == 100
     assert engine_cfg.avif_speed == 10
+    assert engine_cfg.jpeg_quality == 1
+    assert engine_cfg.jxl_quality == 100
+    assert engine_cfg.gif_quality == 77
     assert len(events) == 1
     assert "gpu_id" in events[0][1]
 
@@ -295,7 +311,7 @@ def test_config_store_handles_corrupt_and_invalid_json(tmp_app_paths: AppPaths) 
     assert sanitized.proxy_mode == "system"
     assert sanitized.gpu_id == 0
     assert sanitized.cpu_num == 0
-    assert sanitized.image_concurrency == 1
+    assert sanitized.image_concurrency == 2
 
 
 def test_resolve_system_locale_all_languages_and_english_fallback() -> None:
@@ -364,7 +380,7 @@ def test_image_planner_scan_gif_jxl_nested_and_conflicts(tmp_path: Path) -> None
     )
     by_src = {Path(it.src_path).name: it for it in plan_auto.items}
     assert set(by_src.keys()) == {"a.png", "b.gif", "c.jxl", "d.webp", "e.avif"}
-    assert Path(by_src["b.gif"].dst_path).suffix == ".webp"
+    assert Path(by_src["b.gif"].dst_path).suffix == ".gif"
     assert Path(by_src["c.jxl"].dst_path).suffix == ".jxl"
     assert Path(by_src["e.avif"].dst_path).suffix == ".avif"
     assert plan_auto.pending_count == 5
@@ -400,6 +416,75 @@ def test_image_planner_scan_gif_jxl_nested_and_conflicts(tmp_path: Path) -> None
         recursive=False,
     )
     assert len(non_rec.items) == 4
+
+
+def test_image_planner_heif_auto_png_and_explicit_format(tmp_path: Path) -> None:
+    planner = ImagePlanner()
+    src_dir = tmp_path / "heif_photos"
+    out_dir = tmp_path / "out"
+    src_dir.mkdir()
+    (src_dir / "photo.heic").write_bytes(b"not-a-real-heic")
+    (src_dir / "still.HEIF").write_bytes(b"not-a-real-heif")
+
+    plan_auto = planner.plan(
+        input_root=src_dir,
+        input_paths=(),
+        output_root=out_dir,
+        output_format="auto",
+    )
+    by_src = {Path(it.src_path).name: it for it in plan_auto.items}
+    assert set(by_src.keys()) == {"photo.heic", "still.HEIF"}
+    assert Path(by_src["photo.heic"].dst_path).suffix == ".png"
+    assert Path(by_src["still.HEIF"].dst_path).suffix == ".png"
+
+    plan_webp = planner.plan(
+        input_root=src_dir,
+        input_paths=(),
+        output_root=out_dir,
+        output_format="webp",
+    )
+    assert all(Path(it.dst_path).suffix == ".webp" for it in plan_webp.items)
+
+
+def test_image_planner_extended_writable_and_readonly_formats(tmp_path: Path) -> None:
+    planner = ImagePlanner()
+    src_dir = tmp_path / "extended"
+    out_dir = tmp_path / "out"
+    src_dir.mkdir()
+
+    writable_files = ("a.tif", "b.tiff", "c.jp2", "d.j2k", "e.ico", "f.tga")
+    readonly_files = ("g.cur", "h.pnm", "i.pbm", "j.pgm", "k.ppm", "l.psd")
+    for name in (*writable_files, *readonly_files):
+        (src_dir / name).write_bytes(b"stub")
+
+    plan_auto = planner.plan(
+        input_root=src_dir,
+        input_paths=(),
+        output_root=out_dir,
+        output_format="auto",
+    )
+    by_src = {Path(it.src_path).name: it for it in plan_auto.items}
+    assert set(by_src.keys()) == set(writable_files) | set(readonly_files)
+
+    for name in writable_files:
+        assert Path(by_src[name].dst_path).suffix == Path(name).suffix
+    for name in readonly_files:
+        assert Path(name).suffix in READ_ONLY_IMAGE_EXTENSIONS
+        assert Path(by_src[name].dst_path).suffix == ".png"
+
+    for explicit_fmt in ("tiff", "jp2", "j2k", "ico", "tga"):
+        plan_explicit = planner.plan(
+            input_root=src_dir,
+            input_paths=(),
+            output_root=out_dir,
+            output_format=explicit_fmt,
+        )
+        assert all(Path(it.dst_path).suffix == f".{explicit_fmt}" for it in plan_explicit.items)
+
+    file_filter = build_image_file_filter(include_all_files=True)
+    for ext in SUPPORTED_IMAGE_EXTENSIONS:
+        assert f"*{ext}" in file_filter
+    assert "All Files (*.*)" in file_filter
 
 
 def test_image_planner_loose_files_and_conflict_policies(tmp_path: Path) -> None:

@@ -17,7 +17,13 @@ from PySide6.QtCore import (
 )
 
 from sr_gui.core.model_downloader import ModelRemoteSummary
-from sr_gui.domain.jobs import ImageTask, ImageTaskItem, VideoFrameRateStatus, VideoTask
+from sr_gui.domain.jobs import (
+    ImageItemStatus,
+    ImageTask,
+    ImageTaskItem,
+    VideoFrameRateStatus,
+    VideoTask,
+)
 from sr_gui.domain.models import ModelSpec
 from sr_gui.ui.components.model_tags import MODEL_TAGS_ROLE, format_model_tags_compact
 
@@ -89,8 +95,12 @@ class ImageTaskTableModel(_CoalescingTableModel):
     ) -> Any:
         """Return horizontal header labels."""
         if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
-            return self.HEADERS[section]
+            return self.tr(self.HEADERS[section])
         return None
+
+    def refresh_headers(self) -> None:
+        """Notify attached views that translated header labels changed."""
+        self.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, len(self.HEADERS) - 1)
 
     def data(
         self,
@@ -172,8 +182,12 @@ class ImageItemTableModel(_CoalescingTableModel):
     ) -> Any:
         """Return horizontal header labels."""
         if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
-            return self.HEADERS[section]
+            return self.tr(self.HEADERS[section])
         return None
+
+    def refresh_headers(self) -> None:
+        """Notify attached views that translated header labels changed."""
+        self.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, len(self.HEADERS) - 1)
 
     def data(
         self,
@@ -223,6 +237,10 @@ class ImageItemTableModel(_CoalescingTableModel):
         if 0 <= row < len(self._rows):
             return self._rows[row]
         return None
+
+    def processing_count(self) -> int:
+        """Return the number of items currently in ``PROCESSING`` state."""
+        return sum(1 for item in self._rows if item.status == ImageItemStatus.PROCESSING)
 
 
 class VideoTaskTableModel(_CoalescingTableModel):
@@ -284,8 +302,12 @@ class VideoTaskTableModel(_CoalescingTableModel):
     ) -> Any:
         """Return horizontal header labels."""
         if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
-            return self.HEADERS[section]
+            return self.tr(self.HEADERS[section])
         return None
+
+    def refresh_headers(self) -> None:
+        """Notify attached views that translated header labels changed."""
+        self.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, len(self.HEADERS) - 1)
 
     def data(
         self,
@@ -293,10 +315,14 @@ class VideoTaskTableModel(_CoalescingTableModel):
         role: int = Qt.ItemDataRole.DisplayRole,
     ) -> Any:
         """Return display data from the in-memory projection."""
-        if not index.isValid() or role != Qt.ItemDataRole.DisplayRole:
+        if not index.isValid():
             return None
         task = self._rows[index.row()]
         col = index.column()
+        if role == Qt.ItemDataRole.ToolTipRole:
+            return task.error_msg if col == 6 and task.error_msg else None
+        if role != Qt.ItemDataRole.DisplayRole:
+            return None
         if col == 0:
             return task.name
         if col == 1:
@@ -389,8 +415,12 @@ class ModelCatalogTableModel(QAbstractTableModel):
     ) -> Any:
         """Return horizontal header labels."""
         if role == Qt.ItemDataRole.DisplayRole and orientation == Qt.Orientation.Horizontal:
-            return self.HEADERS[section]
+            return self.tr(self.HEADERS[section])
         return None
+
+    def refresh_headers(self) -> None:
+        """Notify attached views that translated header labels changed."""
+        self.headerDataChanged.emit(Qt.Orientation.Horizontal, 0, len(self.HEADERS) - 1)
 
     def data(
         self,

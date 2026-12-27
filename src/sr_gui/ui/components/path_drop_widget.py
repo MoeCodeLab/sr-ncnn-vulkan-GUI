@@ -36,7 +36,9 @@ class PathDropWidget(QFrame):
         super().__init__(parent)
         self._allow_dirs = allow_dirs
         self._file_filter = file_filter
+        self._prompt_text = prompt_text
         self._default_status_text = default_status_text
+        self._has_selection = False
         self._effective_theme = "light"
         self.setObjectName("PathDropZone")
         self.setAcceptDrops(True)
@@ -103,8 +105,19 @@ class PathDropWidget(QFrame):
 
     def set_selected_summary(self, text: str, *, has_selection: bool) -> None:
         """Update the integrated selection summary line and clear button."""
+        self._has_selection = has_selection
         self.selected_label.setText(text)
         self.clear_btn.setVisible(has_selection)
+
+    def retranslate_ui(self) -> None:
+        """Refresh translated labels after a language change."""
+        self.label.setText(self.tr(self._prompt_text))
+        self.clear_btn.setText(self.tr("清除"))
+        self.pick_files_btn.setText(self.tr("选择文件"))
+        if self.pick_dir_btn is not None:
+            self.pick_dir_btn.setText(self.tr("选择目录"))
+        if not self._has_selection:
+            self.selected_label.setText(self.tr(self._default_status_text))
 
     def _on_clear_clicked(self) -> None:
         self.set_selected_summary(self.tr(self._default_status_text), has_selection=False)

@@ -28,7 +28,7 @@ from sr_gui.infra.model_smoke_test import CustomModelSmokeTester
 from sr_gui.infra.paths import AppPaths
 from sr_gui.infra.process_guard import ProcessGuard
 from sr_gui.infra.sr_adapter import SrEngineAdapter
-from sr_gui.version import APP_NAME, ORG_NAME
+from sr_gui.version import APP_DISPLAY_NAME, APP_NAME, ORG_NAME
 
 logger = logging.getLogger("sr_gui.app")
 
@@ -184,15 +184,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     from PySide6.QtWidgets import QApplication
 
     from sr_gui.ui.shell.i18n_manager import I18nManager
+    from sr_gui.ui.shell.icons import build_app_icon
     from sr_gui.ui.shell.main_window import MainWindow
     from sr_gui.ui.shell.qt_event_bridge import QtEventBridge
     from sr_gui.ui.shell.qt_http_transport import QtHttpTransport
-    from sr_gui.ui.shell.theme_manager import ThemeManager
+    from sr_gui.ui.shell.theme_manager import DARK_PALETTE, LIGHT_PALETTE, ThemeManager
+
+    if sys.platform == "win32":
+        try:
+            import ctypes
+
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("MoeCodeLab.SRGUI")
+        except Exception:
+            pass
 
     app_args = [sys.argv[0], *(argv if argv is not None else sys.argv[1:])]
     app = QApplication(app_args)
     app.setOrganizationName(ORG_NAME)
     app.setApplicationName(APP_NAME)
+    app.setApplicationDisplayName(APP_DISPLAY_NAME)
 
     # Pin C LC_NUMERIC once on the main thread before spawning worker threads so
     # libmpv initialization never encounters comma-decimal locales or POSIX setlocale UB.
@@ -227,12 +237,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     ctx.scheduler._on_image_item_updated = bridge.emit_image_item_updated
     ctx.scheduler._on_video_task_updated = bridge.emit_video_task_updated
     ctx.scheduler._on_video_progress = bridge.emit_video_progress_updated
+    ctx.scheduler._on_state_changed = bridge.emit_scheduler_status_changed
 
     theme_manager = ThemeManager(app, paths.theme_template_file)
     i18n_manager = I18nManager(app, paths.i18n_dir)
     settings = ctx.config_store.get_settings()
     theme_manager.apply_theme(settings.theme)
     i18n_manager.apply_language(settings.language)
+
+    palette = DARK_PALETTE if theme_manager.effective_theme == "dark" else LIGHT_PALETTE
+    app.setWindowIcon(build_app_icon(palette["accent"], icon_path=paths.app_icon_file))
 
     transport = QtHttpTransport(ctx.config_store)
     update_checker = UpdateChecker(transport, ctx.config_store)

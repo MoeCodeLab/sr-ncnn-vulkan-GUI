@@ -348,6 +348,18 @@ def get_codec_bpp_factor(
     return encoder_map[quality_preset]
 
 
+def _normalize_optional_quality(value: Any) -> int | None:
+    if value is None:
+        return None
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError):
+        return None
+    if parsed <= 0:
+        return None
+    return max(1, min(100, parsed))
+
+
 @dataclass(frozen=True)
 class ImageTaskParams:
     """Snapshot of per-task image super-resolution parameters."""
@@ -357,9 +369,7 @@ class ImageTaskParams:
     height: int = 0
     output_format: str = "auto"
     tile_size: int = 0
-    webp_quality: int = 90
-    avif_quality: int = 80
-    avif_speed: int = 6
+    quality: int | None = None
     auto_transform: bool = True
     realcugan_syncgap: int = 3
 
@@ -367,9 +377,7 @@ class ImageTaskParams:
         """Return True if any advanced parameter differs from its default."""
         return (
             self.tile_size != 0
-            or self.webp_quality != 90
-            or self.avif_quality != 80
-            or self.avif_speed != 6
+            or self.quality is not None
             or self.auto_transform is not True
             or self.realcugan_syncgap != 3
         )
@@ -382,9 +390,7 @@ class ImageTaskParams:
             height=self.height,
             output_format=self.output_format,
             tile_size=0,
-            webp_quality=90,
-            avif_quality=80,
-            avif_speed=6,
+            quality=None,
             auto_transform=True,
             realcugan_syncgap=3,
         )
@@ -397,9 +403,7 @@ class ImageTaskParams:
             "height": int(self.height),
             "output_format": self.output_format,
             "tile_size": int(self.tile_size),
-            "webp_quality": int(self.webp_quality),
-            "avif_quality": int(self.avif_quality),
-            "avif_speed": int(self.avif_speed),
+            "quality": int(self.quality) if self.quality is not None else None,
             "auto_transform": bool(self.auto_transform),
             "realcugan_syncgap": int(self.realcugan_syncgap),
         }
@@ -413,9 +417,7 @@ class ImageTaskParams:
             height=int(data.get("height", 0)),
             output_format=str(data.get("output_format", "auto")),
             tile_size=int(data.get("tile_size", 0)),
-            webp_quality=int(data.get("webp_quality", 90)),
-            avif_quality=int(data.get("avif_quality", 80)),
-            avif_speed=int(data.get("avif_speed", 6)),
+            quality=_normalize_optional_quality(data.get("quality")),
             auto_transform=bool(data.get("auto_transform", True)),
             realcugan_syncgap=int(data.get("realcugan_syncgap", 3)),
         )

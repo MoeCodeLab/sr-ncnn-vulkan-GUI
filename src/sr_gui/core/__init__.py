@@ -15,10 +15,15 @@ from .config_store import (
 )
 from .health_service import EnvironmentHealthService
 from .image_planner import (
+    READ_ONLY_IMAGE_EXTENSIONS,
+    STATIC_IMAGE_OUTPUT_FORMATS,
     SUPPORTED_IMAGE_EXTENSIONS,
+    SUPPORTED_IMAGE_INPUT_EXTENSIONS,
+    SUPPORTED_IMAGE_OUTPUT_FORMATS,
     ImagePlanner,
     ImagePlanResult,
     PlannedImageItem,
+    build_image_file_filter,
     default_output_root_for_files,
 )
 from .image_runner import OOM_TILE_LADDER, ImageBatchRunner
@@ -37,7 +42,7 @@ from .model_downloader import (
     remote_custom_model_id,
     resolve_safe_model_path,
 )
-from .scheduler import TaskScheduler
+from .scheduler import SchedulerStatus, TaskScheduler
 from .update_checker import (
     ALLOWED_RELEASE_URL_PREFIX,
     UpdateChecker,
@@ -77,13 +82,19 @@ __all__ = [
     "ModelRemoteSummary",
     "OOM_TILE_LADDER",
     "PlannedImageItem",
+    "READ_ONLY_IMAGE_EXTENSIONS",
     "RTL_LOCALES",
+    "STATIC_IMAGE_OUTPUT_FORMATS",
     "SUPPORTED_LOCALES",
     "SUPPORTED_IMAGE_EXTENSIONS",
+    "SUPPORTED_IMAGE_INPUT_EXTENSIONS",
+    "SUPPORTED_IMAGE_OUTPUT_FORMATS",
+    "SchedulerStatus",
     "TaskScheduler",
     "UpdateCheckResult",
     "UpdateChecker",
     "VideoBatchRunner",
+    "build_image_file_filter",
     "default_output_root_for_files",
     "detect_nested_models_dir",
     "estimate_video_disk_requirements",
