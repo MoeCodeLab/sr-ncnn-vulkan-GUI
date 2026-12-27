@@ -175,9 +175,7 @@ class SettingsPage(QWidget):
                 on_changed=self._wrap_saved(self._on_device_setting_changed),
             ).bind_combobox(self.gpu_id_combo)
         )
-        self._gpu_device_label = self._add_aligned_row(
-            dev_form, "GPU 设备", self.gpu_id_combo
-        )
+        self._gpu_device_label = self._add_aligned_row(dev_form, "GPU 设备", self.gpu_id_combo)
 
         self.cpu_num_spin = QSpinBox(self._device_box)
         self.cpu_num_spin.setRange(0, 128)
@@ -266,9 +264,7 @@ class SettingsPage(QWidget):
         )
         self._add_aligned_row(eng_form, "默认 GIF 质量", self.gif_quality_spin)
 
-        self.auto_transform_check = QCheckBox(
-            self.tr("解码时按 EXIF 自动旋转"), self._engine_box
-        )
+        self.auto_transform_check = QCheckBox(self.tr("解码时按 EXIF 自动旋转"), self._engine_box)
         self._bindings.append(
             SettingBinding(
                 config_store, "auto_transform", on_changed=self._wrap_saved(None)
@@ -412,9 +408,7 @@ class SettingsPage(QWidget):
         )
         self._add_aligned_row(net_form, "代理地址", self.proxy_url_edit)
 
-        self.check_update_check = QCheckBox(
-            self.tr("启动时自动检查正式版更新"), self._net_box
-        )
+        self.check_update_check = QCheckBox(self.tr("启动时自动检查正式版更新"), self._net_box)
         self._bindings.append(
             SettingBinding(
                 config_store, "check_update_on_startup", on_changed=self._wrap_saved(None)

@@ -414,9 +414,7 @@ class MainWindow(QMainWindow):
             return None
         if self._tray_icon is not None:
             return self._tray_icon
-        palette = (
-            DARK_PALETTE if self._theme_manager.effective_theme == "dark" else LIGHT_PALETTE
-        )
+        palette = DARK_PALETTE if self._theme_manager.effective_theme == "dark" else LIGHT_PALETTE
         tray = QSystemTrayIcon(
             build_app_icon(palette["accent"], icon_path=self._app_icon_path), self
         )
@@ -500,13 +498,21 @@ class MainWindow(QMainWindow):
         cancel_btn = QPushButton(self.tr("取消"), dlg)
         cancel_btn.clicked.connect(dlg.reject)
 
+        def _choose_exit() -> None:
+            choice[0] = "exit"
+            dlg.accept()
+
+        def _choose_minimize() -> None:
+            choice[0] = "minimize"
+            dlg.accept()
+
         exit_btn = QPushButton(self.tr("退出程序"), dlg)
-        exit_btn.clicked.connect(lambda: (choice.__setitem__(0, "exit"), dlg.accept()))
+        exit_btn.clicked.connect(_choose_exit)
 
         minimize_btn = QPushButton(self.tr("最小化到托盘"), dlg)
         minimize_btn.setProperty("role", "primary")
         minimize_btn.setDefault(True)
-        minimize_btn.clicked.connect(lambda: (choice.__setitem__(0, "minimize"), dlg.accept()))
+        minimize_btn.clicked.connect(_choose_minimize)
 
         btn_row.addWidget(cancel_btn)
         btn_row.addWidget(exit_btn)

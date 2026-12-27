@@ -259,12 +259,8 @@ class AppSettings:
             jpeg_quality=_clamp_int(
                 data.get("jpeg_quality", 85), default=85, minimum=1, maximum=100
             ),
-            jxl_quality=_clamp_int(
-                data.get("jxl_quality", 90), default=90, minimum=1, maximum=100
-            ),
-            gif_quality=_clamp_int(
-                data.get("gif_quality", 90), default=90, minimum=1, maximum=100
-            ),
+            jxl_quality=_clamp_int(data.get("jxl_quality", 90), default=90, minimum=1, maximum=100),
+            gif_quality=_clamp_int(data.get("gif_quality", 90), default=90, minimum=1, maximum=100),
             auto_transform=auto_transform,
             realcugan_syncgap=_clamp_int(
                 data.get("realcugan_syncgap", 3), default=3, minimum=1, maximum=3

@@ -71,6 +71,7 @@ from sr_gui.ui.shell.i18n_manager import I18nManager
 from sr_gui.ui.shell.main_window import (
     PAGE_ABOUT,
     PAGE_COMPARE,
+    PAGE_IMAGE,
     PAGE_MODELS,
     PAGE_SETTINGS,
     PAGE_VIDEO,

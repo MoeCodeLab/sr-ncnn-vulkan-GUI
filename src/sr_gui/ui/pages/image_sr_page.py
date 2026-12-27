@@ -350,9 +350,9 @@ class ImageSrPage(QWidget):
         if status.active_task_id is not None:
             name = status.active_task_name or status.active_task_id
             self.start_btn.setToolTip(
-                self.tr("当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始").format(
-                    name
-                )
+                self.tr(
+                    "当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始"
+                ).format(name)
             )
         else:
             self.start_btn.setToolTip(

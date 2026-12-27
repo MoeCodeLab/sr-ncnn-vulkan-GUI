@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import importlib.util
 import shutil
 import subprocess
 import threading
@@ -14,7 +15,6 @@ import pytest
 from PySide6.QtCore import QEvent, QMimeData, QPointF, Qt, QUrl
 from PySide6.QtGui import QDesktopServices, QDropEvent, QKeyEvent
 from PySide6.QtWidgets import QApplication, QMessageBox
-from scripts import build_package
 
 from sr_gui.core.compare_service import CompareService
 from sr_gui.core.config_store import AppSettings, ConfigStore
@@ -797,7 +797,17 @@ def test_qt_audio_sink_graceful_import_failure(monkeypatch: pytest.MonkeyPatch) 
     assert sink.media_played_seconds() == 0.0
 
 
+def _load_build_package_module() -> Any:
+    script_path = Path(__file__).resolve().parents[1] / "scripts" / "build_package.py"
+    spec = importlib.util.spec_from_file_location("build_package", script_path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def test_build_package_strips_and_rejects_qt_ffmpeg_multimedia_binaries(tmp_path: Path) -> None:
+    build_package = _load_build_package_module()
     dist_dir = tmp_path / "dist"
     bundle = dist_dir / build_package.APP_BUNDLE_NAME
     (bundle / "PySide6" / "plugins" / "multimedia").mkdir(parents=True)

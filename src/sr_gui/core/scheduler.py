@@ -109,6 +109,18 @@ class TaskScheduler:
 
     def status_snapshot(self) -> SchedulerStatus:
         """Return a thread-safe snapshot of current execution and queue counts."""
+        if self._stop_event.is_set():
+            return SchedulerStatus(
+                running=False,
+                busy=False,
+                active_kind=None,
+                active_task_id=None,
+                active_task_name="",
+                queued_image_count=0,
+                queued_video_count=0,
+                paused_image_count=0,
+                paused_video_count=0,
+            )
         with self._lock:
             running = self._worker is not None and self._worker.is_alive()
             active_kind = self._active_kind
@@ -397,9 +409,7 @@ class TaskScheduler:
         with self._lock:
             if self._worker is None or not self._worker.is_alive():
                 self._stop_event.clear()
-                self._worker = threading.Thread(
-                    target=self._loop, name="sr-scheduler", daemon=True
-                )
+                self._worker = threading.Thread(target=self._loop, name="sr-scheduler", daemon=True)
                 self._worker.start()
                 started = True
         self._wakeup.set()

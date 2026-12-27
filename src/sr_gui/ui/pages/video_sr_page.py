@@ -400,9 +400,9 @@ class VideoSrPage(QWidget):
         if status.active_task_id is not None:
             name = status.active_task_name or status.active_task_id
             self.start_btn.setToolTip(
-                self.tr("当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始").format(
-                    name
-                )
+                self.tr(
+                    "当前正在执行「{0}」（每次仅执行 1 个任务），新任务将在完成后自动开始"
+                ).format(name)
             )
         else:
             self.start_btn.setToolTip(
@@ -423,9 +423,7 @@ class VideoSrPage(QWidget):
             self.error_detail_card.setVisible(False)
             return
         is_failed = task.status == VideoTaskStatus.FAILED
-        self.error_detail_title.setText(
-            self.tr("报错信息") if is_failed else self.tr("任务说明")
-        )
+        self.error_detail_title.setText(self.tr("报错信息") if is_failed else self.tr("任务说明"))
         status_prop = "error" if is_failed else "warn"
         if self.error_detail_title.property("status") != status_prop:
             self.error_detail_title.setProperty("status", status_prop)
@@ -791,7 +789,7 @@ class VideoSrPage(QWidget):
         if task.status in (
             VideoTaskStatus.PROBING,
             VideoTaskStatus.RUNNING,
-            VideoTaskStatus.MUXING,
+            VideoTaskStatus.CONCATENATING,
         ):
             self.queue_banner.show_feedback(
                 "info", self.tr("执行中"), self.tr("任务「{0}」正在执行中").format(task.name)

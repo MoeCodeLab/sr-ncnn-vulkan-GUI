@@ -765,9 +765,7 @@ class VideoPlayerPage(QWidget):
         self.frame_label.setText(f"{index + 1 if total else 0}/{total}")
 
     def _on_open_single_video_dialog(self) -> None:
-        path, _ = QFileDialog.getOpenFileName(
-            self, self.tr("选择视频文件"), "", _VIDEO_FILE_FILTER
-        )
+        path, _ = QFileDialog.getOpenFileName(self, self.tr("选择视频文件"), "", _VIDEO_FILE_FILTER)
         if path:
             self.open_single_video(path)
 
