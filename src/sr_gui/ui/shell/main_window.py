@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QEvent
-from PySide6.QtGui import QResizeEvent
+from PySide6.QtGui import QCloseEvent, QResizeEvent
 from PySide6.QtWidgets import (
     QFrame,
     QHBoxLayout,
@@ -24,7 +24,7 @@ from sr_gui.core.model_downloader import ModelDownloadService
 from sr_gui.core.scheduler import TaskScheduler
 from sr_gui.core.update_checker import UpdateChecker
 from sr_gui.core.video_runner import VideoBatchRunner
-from sr_gui.domain.jobs import ImageTaskItem
+from sr_gui.domain.jobs import ImageTaskItem, VideoTask
 from sr_gui.domain.models import EnvironmentHealthReport
 from sr_gui.infra.job_repository import JobRepository
 from sr_gui.infra.paths import AppPaths
@@ -182,6 +182,8 @@ class MainWindow(QMainWindow):
         self.image_page.open_models_requested.connect(lambda: self.switch_page(PAGE_MODELS))
         self.video_page.open_settings_requested.connect(lambda: self.switch_page(PAGE_SETTINGS))
         self.video_page.open_models_requested.connect(lambda: self.switch_page(PAGE_MODELS))
+        self.video_page.preview_video_requested.connect(self._on_video_preview_requested)
+        self.video_page.compare_video_task_requested.connect(self._on_video_compare_requested)
         self.compare_page.open_models_requested.connect(lambda: self.switch_page(PAGE_MODELS))
         self.models_page.catalog_changed.connect(self._on_catalog_changed)
         self.models_page.open_settings_requested.connect(lambda: self.switch_page(PAGE_SETTINGS))
@@ -208,6 +210,8 @@ class MainWindow(QMainWindow):
     def switch_page(self, index: int) -> None:
         """Switch the active stacked page directly by index."""
         if 0 <= index < self.stack.count():
+            if self.stack.currentIndex() == PAGE_COMPARE and index != PAGE_COMPARE:
+                self.compare_page.pause_playback()
             self.stack.setCurrentIndex(index)
             self.nav_rail.set_current_index(index)
             self.health_banner.set_active_page(index)
@@ -226,6 +230,7 @@ class MainWindow(QMainWindow):
         self.health_banner.apply_report(report)
         self.image_page.apply_health_report(report)
         self.video_page.apply_health_report(report)
+        self.settings_page.apply_health_report(report)
         self.settings_page.refresh_gpu_devices(self._health_service.available_gpus, probed=True)
         device_text = format_dependency_summary(report.device)
         self.backend_status_label.setText(f"{self.tr('后端')}: {device_text}")
@@ -242,6 +247,18 @@ class MainWindow(QMainWindow):
     def _on_compare_requested(self, item: ImageTaskItem, model_name: str) -> None:
         self.compare_page.open_batch_item(item, model_name=model_name)
         self.switch_page(PAGE_COMPARE)
+
+    def _on_video_preview_requested(self, path: str, title: str) -> None:
+        self.compare_page.open_single_video(path, title=title)
+        self.switch_page(PAGE_COMPARE)
+
+    def _on_video_compare_requested(self, task: VideoTask, model_name: str) -> None:
+        self.compare_page.open_video_task(task, model_name=model_name)
+        self.switch_page(PAGE_COMPARE)
+
+    def shutdown_media(self) -> None:
+        """Idempotently stop and destroy active video playback/libmpv resources."""
+        self.compare_page.shutdown()
 
     def _on_theme_requested(self, mode: str) -> None:
         self._theme_manager.apply_theme(mode)  # type: ignore[arg-type]
@@ -283,7 +300,14 @@ class MainWindow(QMainWindow):
         self.nav_rail.set_collapsed(event.size().width() < 1060)
 
     def changeEvent(self, event: QEvent) -> None:  # noqa: N802
-        """Respond to Qt ``LanguageChange`` events."""
+        """Respond to Qt ``LanguageChange`` and window minimize events."""
         if event.type() == QEvent.Type.LanguageChange:
             self.retranslate_ui()
+        elif event.type() == QEvent.Type.WindowStateChange and self.isMinimized():
+            self.compare_page.pause_playback()
         super().changeEvent(event)
+
+    def closeEvent(self, event: QCloseEvent) -> None:  # noqa: N802
+        """Tear down embedded libmpv/audio handles while native window handles remain valid."""
+        self.shutdown_media()
+        super().closeEvent(event)

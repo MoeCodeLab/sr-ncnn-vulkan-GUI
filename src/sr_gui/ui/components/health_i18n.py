@@ -20,6 +20,9 @@ _SUMMARY_TEMPLATES: dict[str, str] = {
     "device_llvmpipe": "软件 Vulkan ({0})",
     "device_cpu": "CPU 模式 ({0} 线程)",
     "device_gpu": "{0}",
+    "libmpv_ready": "libmpv 就绪（单视频 4K120 硬件直出）",
+    "libmpv_invalid": "libmpv 加载失败",
+    "libmpv_optional": "未检测到 libmpv（单视频将使用 FFmpeg 预览）",
 }
 
 _HINT_TEMPLATES: dict[str, str] = {
@@ -30,6 +33,8 @@ _HINT_TEMPLATES: dict[str, str] = {
     "device_failed": "请重启应用或在设置中切换为 CPU 模式",
     "device_llvmpipe": "GPU 加速不可用，已回退至 llvmpipe 软件渲染",
     "device_cpu": "当前使用 CPU 后端进行推理",
+    "libmpv_invalid": "请检查设置中的 libmpv 库路径，或留空以自动探测（{0}）",
+    "libmpv_optional": "可选：配置 libmpv 后可开启单视频 4K@120fps 硬件播放",
 }
 
 

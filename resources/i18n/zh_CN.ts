@@ -71,12 +71,28 @@
     <context>
         <name>ComparePage</name>
         <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 硬件直出 (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>FFmpeg 预览模式</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>libmpv 回退至 FFmpeg 预览...</translation>
+        </message>
+        <message>
             <source>上一帧</source>
             <translation>上一帧</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>下一帧</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>不支持混合对比</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -95,6 +111,22 @@
             <translation>双侧帧数不等，已钳制到较短序列</translation>
         </message>
         <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>双侧帧率不等，已按统一帧率对齐</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>双侧时长不等，已按较短视频截齐</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>双视频对比</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>取消静音</translation>
+        </message>
+        <message>
             <source>另存为</source>
             <translation>另存为</translation>
         </message>
@@ -111,8 +143,16 @@
             <translation>手动对图</translation>
         </message>
         <message>
-            <source>拖拽图片或选择对图进行对比</source>
-            <translation>拖拽图片或选择对图进行对比</translation>
+            <source>打开视频</source>
+            <translation>打开视频</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>打开视频失败</translation>
+        </message>
+        <message>
+            <source>拖拽图片或视频进行对比与播放</source>
+            <translation>拖拽图片或视频进行对比与播放</translation>
         </message>
         <message>
             <source>提示</source>
@@ -123,16 +163,32 @@
             <translation>播放</translation>
         </message>
         <message>
-            <source>支持快速试跑样图，或手动打开原图与结果图</source>
-            <translation>支持快速试跑样图，或手动打开原图与结果图</translation>
+            <source>播放中断</source>
+            <translation>播放中断</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>播放单视频</translation>
+        </message>
+        <message>
+            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
+            <translation>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>暂停</translation>
         </message>
         <message>
+            <source>未知错误</source>
+            <translation>未知错误</translation>
+        </message>
+        <message>
             <source>模型</source>
             <translation>模型</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>正在加载视频...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -151,12 +207,32 @@
             <translation>请先选择模型</translation>
         </message>
         <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>请勿同时拖入图片和视频文件</translation>
+        </message>
+        <message>
+            <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
+            <translation>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</translation>
+        </message>
+        <message>
             <source>选择原图</source>
             <translation>选择原图</translation>
         </message>
         <message>
+            <source>选择原视频</source>
+            <translation>选择原视频</translation>
+        </message>
+        <message>
             <source>选择对比图</source>
             <translation>选择对比图</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>选择对比视频</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>选择视频文件</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -165,6 +241,10 @@
         <message>
             <source>重置缩放</source>
             <translation>重置缩放</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>静音</translation>
         </message>
     </context>
     <context>
@@ -268,8 +348,20 @@
             <translation>GPU 加速不可用，已回退至 llvmpipe 软件渲染</translation>
         </message>
         <message>
+            <source>libmpv 加载失败</source>
+            <translation>libmpv 加载失败</translation>
+        </message>
+        <message>
+            <source>libmpv 就绪（单视频 4K120 硬件直出）</source>
+            <translation>libmpv 就绪（单视频 4K120 硬件直出）</translation>
+        </message>
+        <message>
             <source>内置 {0}/{1} · 自定义 {2} 就绪</source>
             <translation>内置 {0}/{1} · 自定义 {2} 就绪</translation>
+        </message>
+        <message>
+            <source>可选：配置 libmpv 后可开启单视频 4K@120fps 硬件播放</source>
+            <translation>可选：配置 libmpv 后可开启单视频 4K@120fps 硬件播放</translation>
         </message>
         <message>
             <source>引擎初始化中</source>
@@ -286,6 +378,10 @@
         <message>
             <source>未检测到 FFmpeg</source>
             <translation>未检测到 FFmpeg</translation>
+        </message>
+        <message>
+            <source>未检测到 libmpv（单视频将使用 FFmpeg 预览）</source>
+            <translation>未检测到 libmpv（单视频将使用 FFmpeg 预览）</translation>
         </message>
         <message>
             <source>检测到嵌套模型目录</source>
@@ -314,6 +410,10 @@
         <message>
             <source>请将模型目录指向 {0}</source>
             <translation>请将模型目录指向 {0}</translation>
+        </message>
+        <message>
+            <source>请检查设置中的 libmpv 库路径，或留空以自动探测（{0}）</source>
+            <translation>请检查设置中的 libmpv 库路径，或留空以自动探测（{0}）</translation>
         </message>
         <message>
             <source>请重启应用或在设置中切换为 CPU 模式</source>
@@ -915,6 +1015,10 @@
             <translation>GPU 设备</translation>
         </message>
         <message>
+            <source>libmpv 库路径（可选）</source>
+            <translation>libmpv 库路径（可选）</translation>
+        </message>
+        <message>
             <source>主题</source>
             <translation>主题</translation>
         </message>
@@ -929,6 +1033,10 @@
         <message>
             <source>单任务图片并发</source>
             <translation>单任务图片并发</translation>
+        </message>
+        <message>
+            <source>可选：留空自动探测，配置后开启单视频 4K120 硬件播放</source>
+            <translation>可选：留空自动探测，配置后开启单视频 4K120 硬件播放</translation>
         </message>
         <message>
             <source>启动时自动检查正式版更新</source>
@@ -1025,6 +1133,10 @@
         <message>
             <source>跟随系统</source>
             <translation>跟随系统</translation>
+        </message>
+        <message>
+            <source>选择库文件</source>
+            <translation>选择库文件</translation>
         </message>
         <message>
             <source>选择目录</source>
@@ -1361,6 +1473,10 @@
             <translation>在左侧拖入视频文件后加入队列</translation>
         </message>
         <message>
+            <source>对比原/结果视频</source>
+            <translation>对比原/结果视频</translation>
+        </message>
+        <message>
             <source>已选择 {0} 个视频</source>
             <translation>已选择 {0} 个视频</translation>
         </message>
@@ -1383,6 +1499,10 @@
         <message>
             <source>提示</source>
             <translation>提示</translation>
+        </message>
+        <message>
+            <source>播放结果视频</source>
+            <translation>播放结果视频</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1459,6 +1579,10 @@
         <message>
             <source>需要配置 FFmpeg</source>
             <translation>需要配置 FFmpeg</translation>
+        </message>
+        <message>
+            <source>预览原视频</source>
+            <translation>预览原视频</translation>
         </message>
     </context>
     <context>

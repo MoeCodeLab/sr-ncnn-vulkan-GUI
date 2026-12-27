@@ -36,6 +36,7 @@ from sr_gui.domain.jobs import (
     SUPPORTED_VIDEO_INPUT_EXTENSIONS,
     VideoProgressReport,
     VideoTask,
+    VideoTaskStatus,
 )
 from sr_gui.domain.models import EnvironmentHealthReport, HealthStatus
 from sr_gui.infra.job_repository import JobRepository
@@ -129,6 +130,8 @@ class VideoSrPage(QWidget):
 
     open_settings_requested = Signal()
     open_models_requested = Signal()
+    preview_video_requested = Signal(str, str)
+    compare_video_task_requested = Signal(object, str)
 
     def __init__(
         self,
@@ -284,6 +287,7 @@ class VideoSrPage(QWidget):
         self.task_table.setMinimumHeight(180)
         self.task_table.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.task_table.customContextMenuRequested.connect(self._on_task_context_menu)
+        self.task_table.doubleClicked.connect(self._on_task_double_clicked)
         style_table_view(self.task_table)
 
         self.tasks_empty = EmptyStateWidget(
@@ -404,10 +408,27 @@ class VideoSrPage(QWidget):
             return None
         return self.task_model.task_at(indexes[0].row())
 
+    def _task_model_display_name(self, task: VideoTask) -> str:
+        spec = self._model_catalog.get_model(task.model_key)
+        name = spec.display_name if spec is not None else task.model_key
+        return f"{name} (TTA)" if task.tta else name
+
     def _on_task_context_menu(self, pos: QPoint) -> None:
-        if self._selected_task() is None:
+        task = self._selected_task()
+        if task is None:
             return
+        src_exists = Path(task.src_path).is_file()
+        dst_exists = task.status == VideoTaskStatus.COMPLETED and Path(task.dst_path).is_file()
+        can_compare = src_exists and dst_exists
+
         menu = QMenu(self.task_table)
+        preview_src_act = menu.addAction(self.tr("预览原视频"), self._on_preview_src_selected)
+        preview_src_act.setEnabled(src_exists)
+        play_dst_act = menu.addAction(self.tr("播放结果视频"), self._on_play_dst_selected)
+        play_dst_act.setEnabled(dst_exists)
+        compare_act = menu.addAction(self.tr("对比原/结果视频"), self._on_compare_selected)
+        compare_act.setEnabled(can_compare)
+        menu.addSeparator()
         menu.addAction(self.tr("打开输出目录"), self._on_open_output_dir)
         menu.addSeparator()
         menu.addAction(self.tr("继续"), self._on_resume_selected)
@@ -417,6 +438,41 @@ class VideoSrPage(QWidget):
         menu.addAction(self.tr("清理临时分段"), self._on_cleanup_selected)
         menu.addAction(self.tr("删除任务"), self._on_delete_selected)
         menu.exec(self.task_table.viewport().mapToGlobal(pos))
+
+    def _on_task_double_clicked(self) -> None:
+        task = self._selected_task()
+        if task is None:
+            return
+        if (
+            task.status == VideoTaskStatus.COMPLETED
+            and Path(task.src_path).is_file()
+            and Path(task.dst_path).is_file()
+        ):
+            self.compare_video_task_requested.emit(task, self._task_model_display_name(task))
+
+    def _on_preview_src_selected(self) -> None:
+        task = self._selected_task()
+        if task is not None and Path(task.src_path).is_file():
+            self.preview_video_requested.emit(task.src_path, Path(task.src_path).name)
+
+    def _on_play_dst_selected(self) -> None:
+        task = self._selected_task()
+        if (
+            task is not None
+            and task.status == VideoTaskStatus.COMPLETED
+            and Path(task.dst_path).is_file()
+        ):
+            self.preview_video_requested.emit(task.dst_path, Path(task.dst_path).name)
+
+    def _on_compare_selected(self) -> None:
+        task = self._selected_task()
+        if (
+            task is not None
+            and task.status == VideoTaskStatus.COMPLETED
+            and Path(task.src_path).is_file()
+            and Path(task.dst_path).is_file()
+        ):
+            self.compare_video_task_requested.emit(task, self._task_model_display_name(task))
 
     def _on_add_tasks(self) -> None:
         if not self._pending_paths:

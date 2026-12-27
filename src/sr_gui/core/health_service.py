@@ -15,12 +15,13 @@ from sr_gui.domain.models import (
     HealthStatus,
 )
 from sr_gui.infra.media_gateway import MediaCodecGateway
+from sr_gui.infra.mpv_loader import MpvLibraryInfo, probe_libmpv
 from sr_gui.infra.sr_adapter import EngineState, SrEngineAdapter
 from sr_gui.version import MODELS_REPO_URL
 
 
 class EnvironmentHealthService:
-    """Asynchronous diagnostics aggregating Models, FFmpeg, and Device health."""
+    """Asynchronous diagnostics aggregating Models, FFmpeg, Device, and optional libmpv health."""
 
     def __init__(
         self,
@@ -28,14 +29,18 @@ class EnvironmentHealthService:
         model_catalog: ModelCatalogService,
         media_gateway: MediaCodecGateway,
         engine_adapter: SrEngineAdapter,
+        *,
+        mpv_locator: Callable[[str], MpvLibraryInfo] = probe_libmpv,
     ) -> None:
         self._config_store = config_store
         self._model_catalog = model_catalog
         self._media_gateway = media_gateway
         self._engine_adapter = engine_adapter
+        self._mpv_locator = mpv_locator
         self._lock = threading.Lock()
         self._last_report: EnvironmentHealthReport | None = None
         self._last_ffmpeg_caps: FfmpegCapabilities | None = None
+        self._last_mpv_info: MpvLibraryInfo | None = None
         self._executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="sr-health")
 
     @property
@@ -49,6 +54,12 @@ class EnvironmentHealthService:
         """Return the cached ``FfmpegCapabilities`` from the latest check."""
         with self._lock:
             return self._last_ffmpeg_caps
+
+    @property
+    def last_libmpv_info(self) -> MpvLibraryInfo | None:
+        """Return the cached ``MpvLibraryInfo`` from the latest check."""
+        with self._lock:
+            return self._last_mpv_info
 
     @property
     def available_gpus(self) -> tuple[str, ...]:
@@ -179,11 +190,51 @@ class EnvironmentHealthService:
             params=(backend.device_name,),
         )
 
+    def _check_libmpv(self) -> tuple[DependencyCheckResult, MpvLibraryInfo]:
+        settings = self._config_store.get_settings()
+        configured = settings.libmpv_path.strip()
+        info = self._mpv_locator(configured)
+        if info.available:
+            return (
+                DependencyCheckResult(
+                    name="libmpv",
+                    status=HealthStatus.OK,
+                    summary="libmpv ready (4K120 hardware playback)",
+                    details=info.library_path,
+                    code="libmpv_ready",
+                ),
+                info,
+            )
+        if configured:
+            return (
+                DependencyCheckResult(
+                    name="libmpv",
+                    status=HealthStatus.WARN,
+                    summary="Configured libmpv could not be loaded",
+                    details=info.error or configured,
+                    hint="Verify the libmpv library path in Settings or leave blank to auto-detect",
+                    code="libmpv_invalid",
+                    params=(info.error or configured,),
+                ),
+                info,
+            )
+        return (
+            DependencyCheckResult(
+                name="libmpv",
+                status=HealthStatus.MISSING,
+                summary="libmpv not detected (FFmpeg preview fallback active)",
+                hint="Optional: configure libmpv in Settings for 4K120 single-video playback.",
+                code="libmpv_optional",
+            ),
+            info,
+        )
+
     def check(self) -> EnvironmentHealthReport:
         """Synchronously evaluate all dependencies and cache the result."""
         models = self._check_models()
         ffmpeg, caps = self._check_ffmpeg()
         device = self._check_device()
+        libmpv, mpv_info = self._check_libmpv()
 
         engine_active = self._engine_adapter.state in (EngineState.READY, EngineState.BUSY)
         image_ready = (
@@ -199,10 +250,12 @@ class EnvironmentHealthService:
             device=device,
             image_sr_ready=image_ready,
             video_sr_ready=video_ready,
+            libmpv=libmpv,
         )
         with self._lock:
             self._last_report = report
             self._last_ffmpeg_caps = caps
+            self._last_mpv_info = mpv_info
         return report
 
     def check_async(

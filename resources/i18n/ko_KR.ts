@@ -71,12 +71,28 @@
     <context>
         <name>ComparePage</name>
         <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 하드웨어 직출력 (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>FFmpeg 미리보기 모드</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>libmpv에서 FFmpeg 미리보기로 전환 중...</translation>
+        </message>
+        <message>
             <source>上一帧</source>
             <translation>이전 프레임</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>다음 프레임</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>혼합 비교는 지원되지 않습니다</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -95,6 +111,22 @@
             <translation>프레임 수가 달라 짧은 쪽에 맞췄습니다</translation>
         </message>
         <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>프레임률이 달라 공통 FPS로 정렬했습니다</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>길이가 달라 짧은 비디오에 맞췄습니다</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>두 비디오 비교</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>음소거 해제</translation>
+        </message>
+        <message>
             <source>另存为</source>
             <translation>다른 이름으로 저장</translation>
         </message>
@@ -111,8 +143,16 @@
             <translation>수동 비교</translation>
         </message>
         <message>
-            <source>拖拽图片或选择对图进行对比</source>
-            <translation>이미지를 놓거나 비교할 쌍을 선택하세요</translation>
+            <source>打开视频</source>
+            <translation>비디오 열기</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>비디오 열기 실패</translation>
+        </message>
+        <message>
+            <source>拖拽图片或视频进行对比与播放</source>
+            <translation>이미지 또는 비디오를 드래그하여 비교 및 재생</translation>
         </message>
         <message>
             <source>提示</source>
@@ -123,16 +163,32 @@
             <translation>재생</translation>
         </message>
         <message>
-            <source>支持快速试跑样图，或手动打开原图与结果图</source>
-            <translation>빠른 미리보기 또는 원본/결과를 직접 여세요</translation>
+            <source>播放中断</source>
+            <translation>재생이 중단되었습니다</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>단일 비디오 재생</translation>
+        </message>
+        <message>
+            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
+            <translation>단일 이미지 빠른 미리보기, 이미지/비디오 동기 분할 비교, 단일 비디오 재생 지원</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>일시정지</translation>
         </message>
         <message>
+            <source>未知错误</source>
+            <translation>알 수 없는 오류</translation>
+        </message>
+        <message>
             <source>模型</source>
             <translation>모델</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>비디오 불러오는 중...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -151,12 +207,32 @@
             <translation>먼저 모델을 선택하세요</translation>
         </message>
         <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>이미지와 비디오 파일을 함께 드래그하지 마세요</translation>
+        </message>
+        <message>
+            <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
+            <translation>비교하려면 이미지 2장을 드래그하거나 '빠른 미리보기'를 사용하세요</translation>
+        </message>
+        <message>
             <source>选择原图</source>
             <translation>원본 이미지 선택</translation>
         </message>
         <message>
+            <source>选择原视频</source>
+            <translation>원본 비디오 선택</translation>
+        </message>
+        <message>
             <source>选择对比图</source>
             <translation>결과 이미지 선택</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>비교 비디오 선택</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>비디오 파일 선택</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -165,6 +241,10 @@
         <message>
             <source>重置缩放</source>
             <translation>배율 초기화</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>음소거</translation>
         </message>
     </context>
     <context>
@@ -268,8 +348,20 @@
             <translation>GPU를 사용할 수 없어 llvmpipe로 폴백됨</translation>
         </message>
         <message>
+            <source>libmpv 加载失败</source>
+            <translation>libmpv 로드 실패</translation>
+        </message>
+        <message>
+            <source>libmpv 就绪（单视频 4K120 硬件直出）</source>
+            <translation>libmpv 준비됨 (단일 비디오 4K120 하드웨어 재생)</translation>
+        </message>
+        <message>
             <source>内置 {0}/{1} · 自定义 {2} 就绪</source>
             <translation>내장 {0}/{1} · 사용자 {2} 준비됨</translation>
+        </message>
+        <message>
+            <source>可选：配置 libmpv 后可开启单视频 4K@120fps 硬件播放</source>
+            <translation>선택 사항: libmpv를 설정하면 단일 비디오 4K@120fps 하드웨어 재생을 사용할 수 있습니다</translation>
         </message>
         <message>
             <source>引擎初始化中</source>
@@ -286,6 +378,10 @@
         <message>
             <source>未检测到 FFmpeg</source>
             <translation>FFmpeg를 찾을 수 없음</translation>
+        </message>
+        <message>
+            <source>未检测到 libmpv（单视频将使用 FFmpeg 预览）</source>
+            <translation>libmpv 미감지 (단일 비디오는 FFmpeg 미리보기 사용)</translation>
         </message>
         <message>
             <source>检测到嵌套模型目录</source>
@@ -314,6 +410,10 @@
         <message>
             <source>请将模型目录指向 {0}</source>
             <translation>모델 폴더를 {0}(으)로 지정하세요</translation>
+        </message>
+        <message>
+            <source>请检查设置中的 libmpv 库路径，或留空以自动探测（{0}）</source>
+            <translation>설정에서 libmpv 경로를 확인하거나 비워 두어 자동 감지하세요 ({0})</translation>
         </message>
         <message>
             <source>请重启应用或在设置中切换为 CPU 模式</source>
@@ -915,6 +1015,10 @@
             <translation>GPU 장치</translation>
         </message>
         <message>
+            <source>libmpv 库路径（可选）</source>
+            <translation>libmpv 라이브러리 경로 (선택)</translation>
+        </message>
+        <message>
             <source>主题</source>
             <translation>테마</translation>
         </message>
@@ -929,6 +1033,10 @@
         <message>
             <source>单任务图片并发</source>
             <translation>작업당 이미지 동시 처리</translation>
+        </message>
+        <message>
+            <source>可选：留空自动探测，配置后开启单视频 4K120 硬件播放</source>
+            <translation>선택 사항: 비워 두면 자동 감지하여 단일 비디오 4K120 하드웨어 재생 활성화</translation>
         </message>
         <message>
             <source>启动时自动检查正式版更新</source>
@@ -1025,6 +1133,10 @@
         <message>
             <source>跟随系统</source>
             <translation>시스템 설정 따름</translation>
+        </message>
+        <message>
+            <source>选择库文件</source>
+            <translation>라이브러리 파일 선택</translation>
         </message>
         <message>
             <source>选择目录</source>
@@ -1361,6 +1473,10 @@
             <translation>왼쪽에 동영상을 놓아 대기열에 추가하세요</translation>
         </message>
         <message>
+            <source>对比原/结果视频</source>
+            <translation>원본/결과 비디오 비교</translation>
+        </message>
+        <message>
             <source>已选择 {0} 个视频</source>
             <translation>{0}개 동영상 선택됨</translation>
         </message>
@@ -1383,6 +1499,10 @@
         <message>
             <source>提示</source>
             <translation>알림</translation>
+        </message>
+        <message>
+            <source>播放结果视频</source>
+            <translation>결과 비디오 재생</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1459,6 +1579,10 @@
         <message>
             <source>需要配置 FFmpeg</source>
             <translation>FFmpeg 설정 필요</translation>
+        </message>
+        <message>
+            <source>预览原视频</source>
+            <translation>원본 비디오 미리보기</translation>
         </message>
     </context>
     <context>

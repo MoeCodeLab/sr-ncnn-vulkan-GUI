@@ -53,10 +53,50 @@ EXCLUDED_QT_MODULES: tuple[str, ...] = (
     "PySide6.QtWebEngineWidgets",
     "PySide6.QtPdf",
     "PySide6.QtPdfWidgets",
+    "PySide6.QtMultimediaWidgets",
+    "PySide6.QtQuick",
+    "PySide6.QtQml",
 )
 FORBIDDEN_SUFFIXES: frozenset[str] = frozenset({".param", ".bin"})
 FORBIDDEN_FILENAMES: frozenset[str] = frozenset({"ffmpeg", "ffmpeg.exe", "ffprobe", "ffprobe.exe"})
+FORBIDDEN_QT_FFMPEG_PREFIXES: tuple[str, ...] = (
+    "avcodec",
+    "libavcodec",
+    "avformat",
+    "libavformat",
+    "avutil",
+    "libavutil",
+    "swresample",
+    "libswresample",
+    "swscale",
+    "libswscale",
+)
 _CREATE_NO_WINDOW = 0x08000000
+
+
+def _is_forbidden_qt_ffmpeg_binary(path: Path) -> bool:
+    name_lower = path.name.lower()
+    if "ffmpegmediaplugin" in name_lower:
+        return True
+    if any(name_lower.startswith(prefix) for prefix in FORBIDDEN_QT_FFMPEG_PREFIXES):
+        if any(ext in name_lower for ext in (".dll", ".so", ".dylib")):
+            return True
+    return False
+
+
+def strip_redundant_multimedia_binaries(dist_dir: Path) -> list[Path]:
+    """Remove Qt's bundled FFmpeg multimedia plugin and av* libs (keep native QAudioSink)."""
+    bundle_dir = dist_dir / APP_BUNDLE_NAME
+    if sys.platform == "darwin" and (dist_dir / f"{APP_BUNDLE_NAME}.app").is_dir():
+        bundle_dir = dist_dir / f"{APP_BUNDLE_NAME}.app"
+    if not bundle_dir.is_dir():
+        return []
+    removed: list[Path] = []
+    for path in list(bundle_dir.rglob("*")):
+        if path.is_file() and _is_forbidden_qt_ffmpeg_binary(path):
+            path.unlink()
+            removed.append(path)
+    return removed
 
 
 def find_lrelease() -> Path:
@@ -230,6 +270,8 @@ def verify_bundle(dist_dir: Path) -> Path:
             violations.append(str(path.relative_to(bundle_dir)))
         elif any(pkg in path.as_posix().lower() for pkg in EXCLUDED_MODEL_PACKAGES):
             violations.append(str(path.relative_to(bundle_dir)))
+        elif _is_forbidden_qt_ffmpeg_binary(path):
+            violations.append(str(path.relative_to(bundle_dir)))
 
     if violations:
         sample = "\n  - ".join(violations[:15])
@@ -359,6 +401,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if proc.returncode != 0:
         print(f"PyInstaller failed with exit code {proc.returncode}", file=sys.stderr)
         return proc.returncode
+
+    stripped = strip_redundant_multimedia_binaries(dist_dir)
+    if stripped:
+        print(f"      Stripped {len(stripped)} redundant Qt FFmpeg multimedia binaries.")
 
     print("[3/4] Verifying bundle contents (NG2 & resources)...")
     exe_path = verify_bundle(dist_dir)

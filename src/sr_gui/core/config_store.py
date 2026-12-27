@@ -166,6 +166,7 @@ class AppSettings:
     realcugan_syncgap: int = 3
     models_dir: str = ""
     ffmpeg_dir: str = ""
+    libmpv_path: str = ""
     video_work_dir: str = ""
     proxy_mode: ProxyMode = "system"
     proxy_url: str = ""
@@ -188,6 +189,7 @@ class AppSettings:
             "realcugan_syncgap": int(self.realcugan_syncgap),
             "models_dir": str(self.models_dir),
             "ffmpeg_dir": str(self.ffmpeg_dir),
+            "libmpv_path": str(self.libmpv_path),
             "video_work_dir": str(self.video_work_dir),
             "proxy_mode": self.proxy_mode,
             "proxy_url": str(self.proxy_url),
@@ -245,6 +247,7 @@ class AppSettings:
             ),
             models_dir=str(data.get("models_dir", "") or ""),
             ffmpeg_dir=str(data.get("ffmpeg_dir", "") or ""),
+            libmpv_path=str(data.get("libmpv_path", "") or ""),
             video_work_dir=str(data.get("video_work_dir", "") or ""),
             proxy_mode=proxy_mode,
             proxy_url=str(data.get("proxy_url", "") or ""),

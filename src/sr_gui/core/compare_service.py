@@ -3,21 +3,28 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
 from sr_gui.core.config_store import ConfigStore
 from sr_gui.core.model_catalog import ModelCatalogService
+from sr_gui.core.video_playback_controller import VideoPlaybackController
 from sr_gui.domain.compare import (
     AnimationTimeline,
+    AudioSinkProtocol,
+    AudioStreamFormat,
     CompareEntryKind,
     CompareMetrics,
     CompareSession,
     CompareSource,
     DecodedFrame,
+    SingleVideoEngineKind,
+    VideoPlaybackSpec,
+    VideoTimeline,
 )
-from sr_gui.domain.errors import DomainError
-from sr_gui.domain.jobs import ImageTaskItem
+from sr_gui.domain.errors import DomainError, FfprobeMissingError
+from sr_gui.domain.jobs import ImageTaskItem, VideoProbeInfo, VideoTask
 from sr_gui.domain.models import LogicalModelKey
 from sr_gui.infra.image_decode_proxy import (
     ANIMATION_MAX_EDGE,
@@ -25,7 +32,17 @@ from sr_gui.infra.image_decode_proxy import (
     AnimatedFrameSequence,
     ImageDecodeProxy,
 )
+from sr_gui.infra.media_gateway import MediaCodecGateway
+from sr_gui.infra.mpv_loader import MpvLibraryInfo, probe_libmpv
 from sr_gui.infra.sr_adapter import SrEngineAdapter
+from sr_gui.infra.video_player_stream import (
+    VIDEO_PREVIEW_MAX_EDGE,
+    FfmpegAudioStream,
+    FfmpegVideoStream,
+    clamp_compare_sync_fps,
+    compute_display_dimensions,
+    compute_even_target_size,
+)
 
 
 def _file_size(path: str | Path) -> int:
@@ -44,7 +61,7 @@ def _atomic_write_bytes(dst_path: Path, data: bytes) -> None:
 
 @dataclass
 class CompareLoadedPair:
-    """Active in-memory decoded comparison pair and optional quick-run bytes."""
+    """Active in-memory decoded comparison pair, quick-run bytes, or video playback session."""
 
     session: CompareSession
     before_frame: DecodedFrame
@@ -53,9 +70,14 @@ class CompareLoadedPair:
     after_sequence: AnimatedFrameSequence | None = None
     after_bytes: bytes | None = None
     after_format: str = ""
+    video_controller: VideoPlaybackController | None = None
+    libmpv_library_path: str = ""
 
     def close(self) -> None:
-        """Release any open animated frame sequences and cached ring buffers."""
+        """Release any open video controllers, frame sequences, and cached ring buffers."""
+        if self.video_controller is not None:
+            self.video_controller.close()
+            self.video_controller = None
         if self.before_sequence is not None:
             self.before_sequence.close()
             self.before_sequence = None
@@ -64,8 +86,52 @@ class CompareLoadedPair:
             self.after_sequence = None
 
 
+def _empty_frame() -> DecodedFrame:
+    return DecodedFrame(data=b"", width=0, height=0, channels=3, orig_width=0, orig_height=0)
+
+
+def _spec_from_probe(path: Path, probe: VideoProbeInfo) -> VideoPlaybackSpec:
+    display_w, display_h = compute_display_dimensions(
+        probe.width or 2,
+        probe.height or 2,
+        rotation=probe.rotation,
+        sar_str=probe.sar_str,
+    )
+    prev_w, prev_h, downsampled = compute_even_target_size(
+        display_w,
+        display_h,
+        max_edge=VIDEO_PREVIEW_MAX_EDGE,
+    )
+    return VideoPlaybackSpec(
+        path=str(path),
+        orig_width=display_w,
+        orig_height=display_h,
+        preview_width=prev_w,
+        preview_height=prev_h,
+        fps=probe.fps if probe.fps > 0 else 24.0,
+        fps_str=probe.fps_str or "24/1",
+        start_time_str=probe.start_time_str or "0/1",
+        format_start_time_str=probe.format_start_time_str or "0/1",
+        sar_str=probe.sar_str or "1:1",
+        rotation=probe.rotation,
+        duration_s=max(0.0, float(probe.duration)),
+        total_frames=max(0, int(probe.total_frames)),
+        video_stream_index=max(0, int(probe.video_stream_index)),
+        pix_fmt=probe.pix_fmt,
+        bit_depth=probe.bit_depth or 8,
+        color_space=probe.color_space,
+        color_primaries=probe.color_primaries,
+        color_trc=probe.color_trc,
+        color_range=probe.color_range,
+        has_audio=probe.has_audio,
+        is_hdr=probe.is_hdr,
+        is_vfr=probe.is_vfr,
+        downsampled=downsampled,
+    )
+
+
 class CompareService:
-    """Coordinates off-thread decoding, comparison sessions, and quick-run previews."""
+    """Coordinates off-thread decoding, comparison sessions, video playback, and quick runs."""
 
     def __init__(
         self,
@@ -73,11 +139,16 @@ class CompareService:
         engine_adapter: SrEngineAdapter,
         model_catalog: ModelCatalogService,
         config_store: ConfigStore,
+        *,
+        media_gateway: MediaCodecGateway | None = None,
+        mpv_locator: Callable[[str], MpvLibraryInfo] = probe_libmpv,
     ) -> None:
         self._decode_proxy = decode_proxy
         self._engine_adapter = engine_adapter
         self._model_catalog = model_catalog
         self._config_store = config_store
+        self._media_gateway = media_gateway
+        self._mpv_locator = mpv_locator
         self._active: CompareLoadedPair | None = None
 
     @property
@@ -317,3 +388,338 @@ class CompareService:
         target = Path(dst_path)
         _atomic_write_bytes(target, self._active.after_bytes)
         return target
+
+    def _require_ffmpeg_caps(self) -> tuple[str, str, bool]:
+        if self._media_gateway is None:
+            raise DomainError(
+                "Media gateway is not configured for video playback", code="no_gateway"
+            )
+        settings = self._config_store.get_settings()
+        target = settings.ffmpeg_dir.strip() or None
+        caps = self._media_gateway.probe_ffmpeg_capabilities(target)
+        if not caps.available or not caps.ffmpeg_path:
+            raise DomainError(
+                caps.error or "FFmpeg not found; configure ffmpeg_dir in Settings",
+                code="ffmpeg_missing",
+            )
+        if not caps.ffprobe_path:
+            raise FfprobeMissingError("ffprobe not found alongside ffmpeg")
+        return caps.ffmpeg_path, caps.ffprobe_path, bool(caps.has_zscale)
+
+    def _build_video_pair_session(
+        self,
+        *,
+        entry_kind: CompareEntryKind,
+        before_path: Path,
+        after_path: Path,
+        metrics: CompareMetrics | None,
+        audio_sink: AudioSinkProtocol | None,
+    ) -> CompareLoadedPair:
+        if not before_path.is_file():
+            raise DomainError(f"Source video does not exist: {before_path}", code="file_not_found")
+        if not after_path.is_file():
+            raise DomainError(f"Target video does not exist: {after_path}", code="file_not_found")
+        ffmpeg_path, ffprobe_path, has_zscale = self._require_ffmpeg_caps()
+        assert self._media_gateway is not None
+
+        b_probe = self._media_gateway.probe_video_fast(
+            ffmpeg_path, before_path, ffprobe_path=ffprobe_path
+        )
+        a_probe = self._media_gateway.probe_video_fast(
+            ffmpeg_path, after_path, ffprobe_path=ffprobe_path
+        )
+        b_spec = _spec_from_probe(before_path, b_probe)
+        a_spec = _spec_from_probe(after_path, a_probe)
+
+        sync_fps_str, sync_fps = clamp_compare_sync_fps(
+            a_spec.fps_str or b_spec.fps_str, a_spec.fps
+        )
+        durations = [d for d in (b_spec.duration_s, a_spec.duration_s) if d > 0.0]
+        duration_s = min(durations) if durations else 0.0
+        duration_mismatch = (
+            b_spec.duration_s > 0.0
+            and a_spec.duration_s > 0.0
+            and abs(b_spec.duration_s - a_spec.duration_s) > 0.5
+        )
+        fps_mismatch = abs(b_spec.fps - a_spec.fps) > 0.25
+        total_frames = (
+            int(round(duration_s * sync_fps))
+            if duration_s > 0.0
+            else min(b_spec.total_frames, a_spec.total_frames)
+        )
+        audio_side = "after" if a_spec.has_audio else ("before" if b_spec.has_audio else "none")
+        timeline = VideoTimeline(
+            before=b_spec,
+            after=a_spec,
+            sync_fps_str=sync_fps_str,
+            sync_fps=sync_fps,
+            duration_s=duration_s,
+            total_frames=max(1, total_frames),
+            duration_mismatch=duration_mismatch,
+            fps_mismatch=fps_mismatch,
+            audio_side=audio_side,  # type: ignore[arg-type]
+        )
+
+        before_stream = FfmpegVideoStream(
+            ffmpeg_path, b_spec, sync_fps_str=sync_fps_str, has_zscale=has_zscale
+        )
+        after_stream = FfmpegVideoStream(
+            ffmpeg_path, a_spec, sync_fps_str=sync_fps_str, has_zscale=has_zscale
+        )
+        audio_fmt = AudioStreamFormat()
+        audio_stream: FfmpegAudioStream | None = None
+        if audio_side == "after":
+            audio_stream = FfmpegAudioStream(ffmpeg_path, after_path, fmt=audio_fmt)
+        elif audio_side == "before":
+            audio_stream = FfmpegAudioStream(ffmpeg_path, before_path, fmt=audio_fmt)
+
+        try:
+            init_b = before_stream.start_at_frame(0)
+            init_a = after_stream.start_at_frame(0)
+            if init_b is None or init_a is None:
+                err = (
+                    before_stream.last_error()
+                    or after_stream.last_error()
+                    or "Failed to decode initial video frames"
+                )
+                raise DomainError(err, code="video_decode_error")
+            if audio_stream is not None:
+                audio_stream.start_at_time(0.0)
+        except Exception:
+            before_stream.close()
+            after_stream.close()
+            if audio_stream is not None:
+                audio_stream.close()
+            raise
+
+        controller = VideoPlaybackController(
+            timeline,
+            before_stream,
+            after_stream=after_stream,
+            audio_stream=audio_stream,
+            audio_sink=audio_sink,
+            audio_format=audio_fmt,
+            initial_before=init_b,
+            initial_after=init_a,
+        )
+        session = CompareSession(
+            entry_kind=entry_kind,
+            before=CompareSource(
+                label=before_path.name,
+                path=str(before_path),
+                file_size_bytes=_file_size(before_path),
+                width=b_spec.orig_width,
+                height=b_spec.orig_height,
+                format_name="video",
+                bit_depth=b_spec.bit_depth,
+                is_animated=True,
+            ),
+            after=CompareSource(
+                label=after_path.name,
+                path=str(after_path),
+                file_size_bytes=_file_size(after_path),
+                width=a_spec.orig_width,
+                height=a_spec.orig_height,
+                format_name="video",
+                bit_depth=a_spec.bit_depth,
+                is_animated=True,
+            ),
+            metrics=metrics,
+            before_downsampled=b_spec.downsampled,
+            after_downsampled=a_spec.downsampled,
+            video_timeline=timeline,
+            is_single_view=False,
+            hdr_tonemap_missing=bool((b_spec.is_hdr or a_spec.is_hdr) and not has_zscale),
+        )
+        pair = CompareLoadedPair(
+            session=session,
+            before_frame=init_b.frame,
+            after_frame=init_a.frame,
+            video_controller=controller,
+        )
+        return self._replace_active(pair)
+
+    def open_video_task(
+        self,
+        task: VideoTask,
+        *,
+        model_name: str = "",
+        audio_sink: AudioSinkProtocol | None = None,
+    ) -> CompareLoadedPair:
+        """Open a completed ``VideoTask`` in dual-video synchronized compare mode."""
+        metrics = CompareMetrics(model_name=model_name) if model_name else None
+        return self._build_video_pair_session(
+            entry_kind=CompareEntryKind.VIDEO_TASK,
+            before_path=Path(task.src_path),
+            after_path=Path(task.dst_path),
+            metrics=metrics,
+            audio_sink=audio_sink,
+        )
+
+    def open_video_pair(
+        self,
+        before_path: str | Path,
+        after_path: str | Path,
+        *,
+        audio_sink: AudioSinkProtocol | None = None,
+    ) -> CompareLoadedPair:
+        """Open two arbitrary local videos for synchronized split-screen comparison."""
+        return self._build_video_pair_session(
+            entry_kind=CompareEntryKind.VIDEO_MANUAL_PAIR,
+            before_path=Path(before_path),
+            after_path=Path(after_path),
+            metrics=None,
+            audio_sink=audio_sink,
+        )
+
+    def open_single_video(
+        self,
+        video_path: str | Path,
+        *,
+        title: str = "",
+        audio_sink: AudioSinkProtocol | None = None,
+        prefer_libmpv: bool = True,
+    ) -> CompareLoadedPair:
+        """Open a single video using ``libmpv`` (4K120) if available, else FFmpeg pipe."""
+        path = Path(video_path)
+        if not path.is_file():
+            raise DomainError(f"Video file does not exist: {path}", code="file_not_found")
+        label = title.strip() or path.name
+        settings = self._config_store.get_settings()
+
+        if prefer_libmpv:
+            mpv_info = self._mpv_locator(settings.libmpv_path.strip())
+            if mpv_info.available and mpv_info.library_path:
+                spec: VideoPlaybackSpec | None = None
+                if self._media_gateway is not None:
+                    try:
+                        ffmpeg_path, ffprobe_path, _ = self._require_ffmpeg_caps()
+                        probe = self._media_gateway.probe_video_fast(
+                            ffmpeg_path, path, ffprobe_path=ffprobe_path
+                        )
+                        spec = _spec_from_probe(path, probe)
+                    except Exception:
+                        spec = None
+                if spec is None:
+                    spec = VideoPlaybackSpec(
+                        path=str(path),
+                        orig_width=0,
+                        orig_height=0,
+                        preview_width=0,
+                        preview_height=0,
+                        fps=0.0,
+                        fps_str="0/1",
+                        duration_s=0.0,
+                        total_frames=0,
+                    )
+                timeline = VideoTimeline(
+                    before=spec,
+                    after=None,
+                    sync_fps_str=spec.fps_str or "24/1",
+                    sync_fps=spec.fps,
+                    duration_s=spec.duration_s,
+                    total_frames=spec.total_frames,
+                    audio_side="before" if spec.has_audio else "none",
+                )
+                session = CompareSession(
+                    entry_kind=CompareEntryKind.VIDEO_SINGLE,
+                    before=CompareSource(
+                        label=label,
+                        path=str(path),
+                        file_size_bytes=_file_size(path),
+                        width=spec.orig_width,
+                        height=spec.orig_height,
+                        format_name="video",
+                        bit_depth=spec.bit_depth,
+                        is_animated=True,
+                    ),
+                    after=CompareSource.empty(),
+                    video_timeline=timeline,
+                    is_single_view=True,
+                    single_engine=SingleVideoEngineKind.LIBMPV,
+                )
+                pair = CompareLoadedPair(
+                    session=session,
+                    before_frame=_empty_frame(),
+                    after_frame=_empty_frame(),
+                    libmpv_library_path=mpv_info.library_path,
+                )
+                return self._replace_active(pair)
+
+        # Fallback: single-video playback via external FFmpeg pipe + CompareCanvas.
+        ffmpeg_path, ffprobe_path, has_zscale = self._require_ffmpeg_caps()
+        assert self._media_gateway is not None
+        probe = self._media_gateway.probe_video_fast(ffmpeg_path, path, ffprobe_path=ffprobe_path)
+        spec = _spec_from_probe(path, probe)
+        sync_fps_str, sync_fps = clamp_compare_sync_fps(spec.fps_str, spec.fps)
+        total_frames = (
+            int(round(spec.duration_s * sync_fps)) if spec.duration_s > 0.0 else spec.total_frames
+        )
+        audio_side = "before" if spec.has_audio else "none"
+        timeline = VideoTimeline(
+            before=spec,
+            after=None,
+            sync_fps_str=sync_fps_str,
+            sync_fps=sync_fps,
+            duration_s=spec.duration_s,
+            total_frames=max(1, total_frames),
+            audio_side=audio_side,  # type: ignore[arg-type]
+        )
+        before_stream = FfmpegVideoStream(
+            ffmpeg_path, spec, sync_fps_str=sync_fps_str, has_zscale=has_zscale
+        )
+        audio_fmt = AudioStreamFormat()
+        audio_stream = (
+            FfmpegAudioStream(ffmpeg_path, path, fmt=audio_fmt) if spec.has_audio else None
+        )
+        try:
+            init_b = before_stream.start_at_frame(0)
+            if init_b is None:
+                raise DomainError(
+                    before_stream.last_error() or "Failed to decode initial video frame",
+                    code="video_decode_error",
+                )
+            if audio_stream is not None:
+                audio_stream.start_at_time(0.0)
+        except Exception:
+            before_stream.close()
+            if audio_stream is not None:
+                audio_stream.close()
+            raise
+
+        controller = VideoPlaybackController(
+            timeline,
+            before_stream,
+            after_stream=None,
+            audio_stream=audio_stream,
+            audio_sink=audio_sink,
+            audio_format=audio_fmt,
+            initial_before=init_b,
+            initial_after=None,
+        )
+        session = CompareSession(
+            entry_kind=CompareEntryKind.VIDEO_SINGLE,
+            before=CompareSource(
+                label=label,
+                path=str(path),
+                file_size_bytes=_file_size(path),
+                width=spec.orig_width,
+                height=spec.orig_height,
+                format_name="video",
+                bit_depth=spec.bit_depth,
+                is_animated=True,
+            ),
+            after=CompareSource.empty(),
+            before_downsampled=spec.downsampled,
+            video_timeline=timeline,
+            is_single_view=True,
+            single_engine=SingleVideoEngineKind.FFMPEG_PIPE,
+            hdr_tonemap_missing=bool(spec.is_hdr and not has_zscale),
+        )
+        pair = CompareLoadedPair(
+            session=session,
+            before_frame=init_b.frame,
+            after_frame=_empty_frame(),
+            video_controller=controller,
+        )
+        return self._replace_active(pair)

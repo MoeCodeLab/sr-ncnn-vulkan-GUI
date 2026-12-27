@@ -71,12 +71,28 @@
     <context>
         <name>ComparePage</name>
         <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 Hardware-Direktausgabe (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>FFmpeg-Vorschaumodus</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>Fallback von libmpv auf FFmpeg-Vorschau...</translation>
+        </message>
+        <message>
             <source>上一帧</source>
             <translation>Vorh. Bild</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>Nächstes Bild</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>Gemischter Vergleich nicht unterstützt</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -95,6 +111,22 @@
             <translation>Unterschiedliche Frame-Anzahl</translation>
         </message>
         <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>Bildraten unterschiedlich; auf gemeinsame FPS ausgerichtet</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>Dauer unterschiedlich; auf kürzeres Video begrenzt</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>Zwei Videos vergleichen</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>Ton an</translation>
+        </message>
+        <message>
             <source>另存为</source>
             <translation>Speichern unter</translation>
         </message>
@@ -111,8 +143,16 @@
             <translation>Manuelles Paar</translation>
         </message>
         <message>
-            <source>拖拽图片或选择对图进行对比</source>
-            <translation>Bilder ablegen oder Paar zum Vergleich wählen</translation>
+            <source>打开视频</source>
+            <translation>Video öffnen</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>Video konnte nicht geöffnet werden</translation>
+        </message>
+        <message>
+            <source>拖拽图片或视频进行对比与播放</source>
+            <translation>Bilder oder Videos zum Vergleichen und Abspielen ablegen</translation>
         </message>
         <message>
             <source>提示</source>
@@ -123,16 +163,32 @@
             <translation>Wiedergabe</translation>
         </message>
         <message>
-            <source>支持快速试跑样图，或手动打开原图与结果图</source>
-            <translation>Schnellvorschau oder Bilder manuell öffnen</translation>
+            <source>播放中断</source>
+            <translation>Wiedergabe unterbrochen</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>Einzelnes Video abspielen</translation>
+        </message>
+        <message>
+            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
+            <translation>Unterstützt Bild-Schnelltest, synchronen Bild-/Videovergleich und Einzelvideo-Wiedergabe</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>Pause</translation>
         </message>
         <message>
+            <source>未知错误</source>
+            <translation>Unbekannter Fehler</translation>
+        </message>
+        <message>
             <source>模型</source>
             <translation>Modelle</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>Video wird geladen...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -151,12 +207,32 @@
             <translation>Bitte erst Modell wählen</translation>
         </message>
         <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>Bitte keine Bilder und Videos gleichzeitig ablegen</translation>
+        </message>
+        <message>
+            <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
+            <translation>Ziehen Sie 2 Bilder zum Vergleichen hinein oder klicken Sie auf Schnelltest</translation>
+        </message>
+        <message>
             <source>选择原图</source>
             <translation>Originalbild wählen</translation>
         </message>
         <message>
+            <source>选择原视频</source>
+            <translation>Quellvideo auswählen</translation>
+        </message>
+        <message>
             <source>选择对比图</source>
             <translation>Ergebnisbild wählen</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>Vergleichsvideo auswählen</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>Videodatei auswählen</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -165,6 +241,10 @@
         <message>
             <source>重置缩放</source>
             <translation>Zoom zurücksetzen</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>Stumm</translation>
         </message>
     </context>
     <context>
@@ -268,8 +348,20 @@
             <translation>GPU nicht verfügbar; Fallback auf llvmpipe</translation>
         </message>
         <message>
+            <source>libmpv 加载失败</source>
+            <translation>libmpv konnte nicht geladen werden</translation>
+        </message>
+        <message>
+            <source>libmpv 就绪（单视频 4K120 硬件直出）</source>
+            <translation>libmpv bereit (4K120 Hardware-Wiedergabe)</translation>
+        </message>
+        <message>
             <source>内置 {0}/{1} · 自定义 {2} 就绪</source>
             <translation>{0}/{1} integriert · {2} eigene bereit</translation>
+        </message>
+        <message>
+            <source>可选：配置 libmpv 后可开启单视频 4K@120fps 硬件播放</source>
+            <translation>Optional: libmpv konfigurieren für 4K@120fps Hardware-Wiedergabe</translation>
         </message>
         <message>
             <source>引擎初始化中</source>
@@ -286,6 +378,10 @@
         <message>
             <source>未检测到 FFmpeg</source>
             <translation>FFmpeg nicht gefunden</translation>
+        </message>
+        <message>
+            <source>未检测到 libmpv（单视频将使用 FFmpeg 预览）</source>
+            <translation>libmpv nicht erkannt (Einzelvideo nutzt FFmpeg-Vorschau)</translation>
         </message>
         <message>
             <source>检测到嵌套模型目录</source>
@@ -314,6 +410,10 @@
         <message>
             <source>请将模型目录指向 {0}</source>
             <translation>Modellordner auf {0} setzen</translation>
+        </message>
+        <message>
+            <source>请检查设置中的 libmpv 库路径，或留空以自动探测（{0}）</source>
+            <translation>Prüfen Sie den libmpv-Pfad in den Einstellungen oder lassen Sie ihn leer ({0})</translation>
         </message>
         <message>
             <source>请重启应用或在设置中切换为 CPU 模式</source>
@@ -915,6 +1015,10 @@
             <translation>GPU-Gerät</translation>
         </message>
         <message>
+            <source>libmpv 库路径（可选）</source>
+            <translation>libmpv-Bibliothekspfad (optional)</translation>
+        </message>
+        <message>
             <source>主题</source>
             <translation>Design</translation>
         </message>
@@ -929,6 +1033,10 @@
         <message>
             <source>单任务图片并发</source>
             <translation>Bild-Parallelität pro Aufgabe</translation>
+        </message>
+        <message>
+            <source>可选：留空自动探测，配置后开启单视频 4K120 硬件播放</source>
+            <translation>Optional: leer lassen für Auto-Erkennung (4K120 Hardware-Wiedergabe)</translation>
         </message>
         <message>
             <source>启动时自动检查正式版更新</source>
@@ -1025,6 +1133,10 @@
         <message>
             <source>跟随系统</source>
             <translation>Systemstandard</translation>
+        </message>
+        <message>
+            <source>选择库文件</source>
+            <translation>Bibliotheksdatei auswählen</translation>
         </message>
         <message>
             <source>选择目录</source>
@@ -1361,6 +1473,10 @@
             <translation>Videos links ablegen und zur Warteschlange hinzufügen</translation>
         </message>
         <message>
+            <source>对比原/结果视频</source>
+            <translation>Quell- und Ausgabevideo vergleichen</translation>
+        </message>
+        <message>
             <source>已选择 {0} 个视频</source>
             <translation>{0} Videos gewählt</translation>
         </message>
@@ -1383,6 +1499,10 @@
         <message>
             <source>提示</source>
             <translation>Hinweis</translation>
+        </message>
+        <message>
+            <source>播放结果视频</source>
+            <translation>Ausgabevideo abspielen</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1459,6 +1579,10 @@
         <message>
             <source>需要配置 FFmpeg</source>
             <translation>FFmpeg erforderlich</translation>
+        </message>
+        <message>
+            <source>预览原视频</source>
+            <translation>Quellvideo anzeigen</translation>
         </message>
     </context>
     <context>

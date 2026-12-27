@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable, Sequence
 from typing import Any
 
@@ -30,6 +31,8 @@ from sr_gui.core.health_service import EnvironmentHealthService
 from sr_gui.core.scheduler import TaskScheduler
 from sr_gui.core.video_runner import VideoBatchRunner
 from sr_gui.domain.errors import EngineBusyError
+from sr_gui.domain.models import EnvironmentHealthReport, HealthStatus
+from sr_gui.ui.components.health_i18n import format_dependency_summary
 from sr_gui.ui.components.setting_binding import SettingBinding
 
 _LABEL_COL_WIDTH = 168
@@ -275,6 +278,32 @@ class SettingsPage(QWidget):
             ),
         )
 
+        self.libmpv_path_edit = QLineEdit(paths_box)
+        self.libmpv_path_edit.setPlaceholderText(
+            self.tr("可选：留空自动探测，配置后开启单视频 4K120 硬件播放")
+        )
+        self._bindings.append(
+            SettingBinding(
+                config_store,
+                "libmpv_path",
+                on_changed=self._wrap_saved(lambda _v: self.health_refresh_requested.emit()),
+            ).bind_line_edit(self.libmpv_path_edit)
+        )
+        self._libmpv_label = self._add_aligned_row(
+            paths_form,
+            self.tr("libmpv 库路径（可选）"),
+            self._with_file_browse(
+                self.libmpv_path_edit,
+                self._libmpv_file_filter(),
+                lambda _p: self.health_refresh_requested.emit(),
+            ),
+        )
+        self.libmpv_status_label = QLabel("", paths_box)
+        self.libmpv_status_label.setProperty("role", "secondary")
+        self.libmpv_status_label.setWordWrap(True)
+        self.libmpv_status_label.setVisible(False)
+        paths_form.addRow("", self.libmpv_status_label)
+
         self.video_work_dir_edit = QLineEdit(paths_box)
         self._bindings.append(
             SettingBinding(
@@ -423,11 +452,63 @@ class SettingsPage(QWidget):
         row.addWidget(btn)
         return row
 
+    @staticmethod
+    def _libmpv_file_filter() -> str:
+        if sys.platform == "win32":
+            return "libmpv (*.dll);;All Files (*.*)"
+        if sys.platform == "darwin":
+            return "libmpv (*.dylib);;All Files (*)"
+        return "libmpv (libmpv*.so*);;All Files (*)"
+
+    def _with_file_browse(
+        self,
+        edit: QLineEdit,
+        file_filter: str,
+        after_pick: object,
+    ) -> QHBoxLayout:
+        row = QHBoxLayout()
+        row.setSpacing(8)
+        btn = QPushButton(self.tr("浏览..."), self)
+
+        def _browse() -> None:
+            selected, _ = QFileDialog.getOpenFileName(self, self.tr("选择库文件"), "", file_filter)
+            if selected:
+                edit.setText(selected)
+                edit.editingFinished.emit()
+                if callable(after_pick):
+                    after_pick(selected)
+
+        btn.clicked.connect(_browse)
+        row.addWidget(edit, 1)
+        row.addWidget(btn)
+        return row
+
+    def apply_health_report(self, report: EnvironmentHealthReport) -> None:
+        """Update inline optional ``libmpv`` diagnostic status in Settings."""
+        dep = report.libmpv
+        if dep is None:
+            self.libmpv_status_label.setVisible(False)
+            return
+        self.libmpv_status_label.setText(format_dependency_summary(dep))
+        status_prop = (
+            "ok"
+            if dep.status == HealthStatus.OK
+            else ("warn" if dep.status == HealthStatus.WARN else "")
+        )
+        self.libmpv_status_label.setProperty("status", status_prop)
+        self.libmpv_status_label.style().unpolish(self.libmpv_status_label)
+        self.libmpv_status_label.style().polish(self.libmpv_status_label)
+        self.libmpv_status_label.setVisible(True)
+
     def retranslate_ui(self) -> None:
         """Refresh translated labels after a language change event."""
         self._appearance_box.setTitle(self.tr("外观与语言"))
         self._device_box.setTitle(self.tr("计算设备（修改后重启生效）"))
         self._gpu_device_label.setText(self.tr("GPU 设备"))
+        self._libmpv_label.setText(self.tr("libmpv 库路径（可选）"))
+        self.libmpv_path_edit.setPlaceholderText(
+            self.tr("可选：留空自动探测，配置后开启单视频 4K120 硬件播放")
+        )
         self.saved_badge.setText(self.tr("已保存"))
         auto_idx = self.language_combo.findData("auto")
         if auto_idx >= 0:

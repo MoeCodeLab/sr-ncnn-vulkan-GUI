@@ -321,6 +321,7 @@ class EnvironmentHealthReport:
     device: DependencyCheckResult
     image_sr_ready: bool
     video_sr_ready: bool
+    libmpv: DependencyCheckResult | None = None
 
 
 @dataclass(frozen=True)

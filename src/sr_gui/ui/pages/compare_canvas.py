@@ -148,6 +148,7 @@ class CompareCanvas(QWidget):
         self._before_img = QImage()
         self._after_img = QImage()
         self._session: CompareSession | None = None
+        self._is_full_res_frame = False
         self._split_ratio = 0.5
         self._zoom = 1.0
         self._pan = QPointF(0.0, 0.0)
@@ -184,8 +185,15 @@ class CompareCanvas(QWidget):
             self.split_changed.emit(clamped)
             self.update()
 
+    @property
+    def is_single_view(self) -> bool:
+        """Return True when the active session displays a single media source."""
+        return bool(self._session is not None and self._session.is_single_view)
+
     def toggle_before_after(self) -> float:
         """Flip split divider between ``0.0`` (all after) and ``1.0`` (all before)."""
+        if self.is_single_view:
+            return self._split_ratio
         target = 0.0 if self._split_ratio >= 0.5 else 1.0
         self.set_split_ratio(target)
         return target
@@ -219,24 +227,53 @@ class CompareCanvas(QWidget):
         self._after_img = (
             decoded_frame_to_qimage(after_frame) if after_frame is not None else QImage()
         )
+        self._is_full_res_frame = bool(
+            before_frame is not None
+            and not before_frame.downsampled
+            and (after_frame is None or not after_frame.downsampled)
+        )
         self.update()
 
-    def update_frames(self, before_frame: DecodedFrame, after_frame: DecodedFrame) -> None:
-        """Atomically swap both animation frames on the canvas."""
+    def update_frames(
+        self,
+        before_frame: DecodedFrame,
+        after_frame: DecodedFrame | None = None,
+        *,
+        is_full_res: bool | None = None,
+    ) -> None:
+        """Atomically swap animation or video frames on the canvas."""
         self._before_img = decoded_frame_to_qimage(before_frame)
-        self._after_img = decoded_frame_to_qimage(after_frame)
+        if after_frame is not None:
+            self._after_img = decoded_frame_to_qimage(after_frame)
+        elif self.is_single_view:
+            self._after_img = QImage()
+        if is_full_res is not None:
+            self._is_full_res_frame = bool(is_full_res)
         self.update()
 
     def normalized_image_rect(self) -> QRectF:
-        """Compute the shared widget rect where both 1x and 4x images align."""
-        ref = self._after_img if not self._after_img.isNull() else self._before_img
-        if ref.isNull() or ref.width() <= 0 or ref.height() <= 0:
+        """Compute the shared widget rect where both 1x and 4x media align."""
+        ref_w = 0.0
+        ref_h = 0.0
+        if self._session is not None and self._session.video_timeline is not None:
+            vt = self._session.video_timeline
+            ref_spec = vt.after if vt.after is not None else vt.before
+            if ref_spec.orig_width > 0 and ref_spec.orig_height > 0:
+                ref_w = float(ref_spec.orig_width)
+                ref_h = float(ref_spec.orig_height)
+        if ref_w <= 0.0 or ref_h <= 0.0:
+            ref = self._after_img if not self._after_img.isNull() else self._before_img
+            if ref.isNull() or ref.width() <= 0 or ref.height() <= 0:
+                return QRectF()
+            ref_w = float(ref.width())
+            ref_h = float(ref.height())
+        if self._before_img.isNull() and self._after_img.isNull():
             return QRectF()
         w = max(1.0, float(self.width()))
         h = max(1.0, float(self.height()))
-        fit_scale = min(w / float(ref.width()), h / float(ref.height()))
-        draw_w = float(ref.width()) * fit_scale * self._zoom
-        draw_h = float(ref.height()) * fit_scale * self._zoom
+        fit_scale = min(w / ref_w, h / ref_h)
+        draw_w = ref_w * fit_scale * self._zoom
+        draw_h = ref_h * fit_scale * self._zoom
         x = (w - draw_w) * 0.5 + self._pan.x()
         y = (h - draw_h) * 0.5 + self._pan.y()
         return QRectF(x, y, draw_w, draw_h)
@@ -249,10 +286,33 @@ class CompareCanvas(QWidget):
         return rect.left() + rect.width() * self._split_ratio
 
     def hud_lines(self) -> list[str]:
-        """Build the textual HUD overlay lines respecting Entry C redaction rules."""
+        """Build the textual HUD overlay lines respecting single-view and redaction rules."""
         if self._session is None:
             return []
         s = self._session
+        if s.video_timeline is not None:
+            vt = s.video_timeline
+            if s.is_single_view:
+                fps_txt = f" · {vt.before.fps:.2f} fps" if vt.before.fps > 0 else ""
+                hdr_txt = " · HDR" if vt.before.is_hdr else ""
+                lines = [f"Video: {s.before.width}x{s.before.height}{fps_txt}{hdr_txt}"]
+            else:
+                lines = [
+                    f"Before: {s.before.width}x{s.before.height} ({vt.before.fps:.2f} fps)",
+                    f"After:  {s.after.width}x{s.after.height} ({vt.after.fps:.2f} fps)"
+                    if vt.after is not None
+                    else f"After:  {s.after.width}x{s.after.height}",
+                ]
+            if self._is_full_res_frame:
+                lines.append("原分辨率静帧预览")
+            elif s.before_downsampled or s.after_downsampled:
+                lines.append("预览降采样 (<=1080p@60)")
+            if s.hdr_tonemap_missing:
+                lines.append("缺少 zscale，HDR 未做色调映射")
+            if s.show_model_and_timings and s.metrics is not None and s.metrics.model_name:
+                lines.append(f"Model: {s.metrics.model_name}")
+            return lines
+
         lines = [
             f"Before: {s.before.width}x{s.before.height} ({s.before.file_size_bytes} B)",
             f"After:  {s.after.width}x{s.after.height} ({s.after.file_size_bytes} B)",
@@ -306,51 +366,66 @@ class CompareCanvas(QWidget):
             return
 
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, False)
-        split_x = self.split_pixel_x()
-        if not self._after_img.isNull():
-            painter.save()
-            painter.setClipRect(
-                QRectF(split_x, 0.0, float(self.width()) - split_x, float(self.height()))
-            )
-            painter.drawImage(target_rect, self._after_img)
-            painter.restore()
+        if self.is_single_view:
+            if not self._before_img.isNull():
+                painter.drawImage(target_rect, self._before_img)
+        else:
+            split_x = self.split_pixel_x()
+            if not self._after_img.isNull():
+                painter.save()
+                painter.setClipRect(
+                    QRectF(split_x, 0.0, float(self.width()) - split_x, float(self.height()))
+                )
+                painter.drawImage(target_rect, self._after_img)
+                painter.restore()
 
-        if not self._before_img.isNull():
-            painter.save()
-            painter.setClipRect(QRectF(0.0, 0.0, split_x, float(self.height())))
-            painter.drawImage(target_rect, self._before_img)
-            painter.restore()
+            if not self._before_img.isNull():
+                painter.save()
+                painter.setClipRect(QRectF(0.0, 0.0, split_x, float(self.height())))
+                painter.drawImage(target_rect, self._before_img)
+                painter.restore()
+
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
+            # Split divider shadow + hairline + centered grab handle (30px diameter)
+            painter.setPen(QPen(QColor(0, 0, 0, 110), 4.0))
+            painter.drawLine(
+                QPointF(split_x, target_rect.top()), QPointF(split_x, target_rect.bottom())
+            )
+            painter.setPen(QPen(QColor("#FFFFFF"), 2.0))
+            painter.drawLine(
+                QPointF(split_x, target_rect.top()), QPointF(split_x, target_rect.bottom())
+            )
+            handle_cy = max(
+                target_rect.top() + 20.0,
+                min(target_rect.bottom() - 20.0, target_rect.center().y()),
+            )
+            handle_r = 15.0
+            painter.setBrush(QColor(24, 26, 31, 218))
+            painter.setPen(QPen(accent_color if self._dragging_split else QColor("#FFFFFF"), 1.6))
+            painter.drawEllipse(QPointF(split_x, handle_cy), handle_r, handle_r)
+            painter.setPen(
+                QPen(
+                    QColor("#FFFFFF"),
+                    1.6,
+                    Qt.PenStyle.SolidLine,
+                    Qt.PenCapStyle.RoundCap,
+                    Qt.PenJoinStyle.RoundJoin,
+                )
+            )
+            painter.drawLine(
+                QPointF(split_x - 3.5, handle_cy - 4.0), QPointF(split_x - 7.5, handle_cy)
+            )
+            painter.drawLine(
+                QPointF(split_x - 7.5, handle_cy), QPointF(split_x - 3.5, handle_cy + 4.0)
+            )
+            painter.drawLine(
+                QPointF(split_x + 3.5, handle_cy - 4.0), QPointF(split_x + 7.5, handle_cy)
+            )
+            painter.drawLine(
+                QPointF(split_x + 7.5, handle_cy), QPointF(split_x + 3.5, handle_cy + 4.0)
+            )
 
         painter.setRenderHint(QPainter.RenderHint.Antialiasing, True)
-        # Split divider shadow + hairline + centered grab handle (30px diameter)
-        painter.setPen(QPen(QColor(0, 0, 0, 110), 4.0))
-        painter.drawLine(
-            QPointF(split_x, target_rect.top()), QPointF(split_x, target_rect.bottom())
-        )
-        painter.setPen(QPen(QColor("#FFFFFF"), 2.0))
-        painter.drawLine(
-            QPointF(split_x, target_rect.top()), QPointF(split_x, target_rect.bottom())
-        )
-        handle_cy = max(
-            target_rect.top() + 20.0, min(target_rect.bottom() - 20.0, target_rect.center().y())
-        )
-        handle_r = 15.0
-        painter.setBrush(QColor(24, 26, 31, 218))
-        painter.setPen(QPen(accent_color if self._dragging_split else QColor("#FFFFFF"), 1.6))
-        painter.drawEllipse(QPointF(split_x, handle_cy), handle_r, handle_r)
-        painter.setPen(
-            QPen(
-                QColor("#FFFFFF"),
-                1.6,
-                Qt.PenStyle.SolidLine,
-                Qt.PenCapStyle.RoundCap,
-                Qt.PenJoinStyle.RoundJoin,
-            )
-        )
-        painter.drawLine(QPointF(split_x - 3.5, handle_cy - 4.0), QPointF(split_x - 7.5, handle_cy))
-        painter.drawLine(QPointF(split_x - 7.5, handle_cy), QPointF(split_x - 3.5, handle_cy + 4.0))
-        painter.drawLine(QPointF(split_x + 3.5, handle_cy - 4.0), QPointF(split_x + 7.5, handle_cy))
-        painter.drawLine(QPointF(split_x + 7.5, handle_cy), QPointF(split_x + 3.5, handle_cy + 4.0))
 
         lines = self.hud_lines()
         if lines:
@@ -374,7 +449,8 @@ class CompareCanvas(QWidget):
         """Handle ``T`` (before/after flip) and ``Space`` (play/pause) shortcuts."""
         key = event.key()
         if key == Qt.Key.Key_T:
-            self.toggle_before_after()
+            if not self.is_single_view:
+                self.toggle_before_after()
             event.accept()
             return
         if key == Qt.Key.Key_Space:
@@ -397,7 +473,7 @@ class CompareCanvas(QWidget):
         pos = event.position()
         self._last_pos = pos
         if event.button() == Qt.MouseButton.LeftButton:
-            if abs(pos.x() - self.split_pixel_x()) <= 10.0:
+            if not self.is_single_view and abs(pos.x() - self.split_pixel_x()) <= 10.0:
                 self._dragging_split = True
             else:
                 self._dragging_pan = True

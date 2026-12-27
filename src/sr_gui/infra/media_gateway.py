@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
+import json
+import subprocess
 from collections.abc import Callable
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
-from sr_gui.domain.compare import DecodedFrame
-from sr_gui.domain.errors import FfprobeMissingError, TaskAbortedError
+from sr_gui.domain.compare import DecodedFrame, parse_rational_str
+from sr_gui.domain.errors import DomainError, FfprobeMissingError, TaskAbortedError
 from sr_gui.domain.jobs import FfmpegCapabilities, ProcessImageResult, VideoProbeInfo
+from sr_gui.infra.subprocess_utils import subprocess_kwargs
 
 
 def _load_default_modules() -> tuple[Any, Any]:
@@ -216,4 +220,174 @@ class MediaCodecGateway:
             video_stream_count=int(raw.get("videoStreamCount", 1) or 1),
             stream_nb_frames=int(raw.get("streamNbFrames", 0) or 0),
             stream_duration=float(raw.get("streamDuration", 0.0) or 0.0),
+        )
+
+    def probe_video_fast(
+        self,
+        ffmpeg_path: str | Path,
+        input_path: str | Path,
+        *,
+        ffprobe_path: str | Path | None = None,
+        timeout_s: float = 5.0,
+    ) -> VideoProbeInfo:
+        """Fast single-process ``ffprobe`` metadata query for interactive video playback.
+
+        Unlike ``probe_video()``, skips multi-process VFR packet scanning and
+        frame-level start decoding so opening a video pair stays well under 100 ms.
+        """
+        resolved_ffprobe = str(ffprobe_path or "").strip()
+        if not resolved_ffprobe:
+            caps = self.probe_ffmpeg_capabilities(ffmpeg_path)
+            resolved_ffprobe = caps.ffprobe_path
+        if not resolved_ffprobe:
+            raise FfprobeMissingError("ffprobe is required to inspect video streams")
+
+        cmd = [
+            resolved_ffprobe,
+            "-v",
+            "error",
+            "-print_format",
+            "json",
+            "-show_streams",
+            "-show_format",
+            str(input_path),
+        ]
+        try:
+            proc = subprocess.run(
+                cmd,
+                stdin=subprocess.DEVNULL,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout_s,
+                check=False,
+                **subprocess_kwargs(cancellable=True),
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise DomainError(f"ffprobe timed out on {input_path}", code="ffprobe_timeout") from exc
+        except OSError as exc:
+            raise FfprobeMissingError(f"Failed to execute ffprobe: {exc}") from exc
+
+        if proc.returncode != 0:
+            err = (proc.stderr or proc.stdout or "").strip()
+            raise DomainError(err or f"ffprobe failed (rc={proc.returncode})", code="ffprobe_error")
+
+        try:
+            payload = json.loads(proc.stdout or "{}")
+        except json.JSONDecodeError as exc:
+            raise DomainError(f"Invalid ffprobe JSON output: {exc}", code="ffprobe_error") from exc
+
+        streams = payload.get("streams") or []
+        fmt_info = payload.get("format") or {}
+
+        video_streams = [
+            s
+            for s in streams
+            if isinstance(s, dict)
+            and s.get("codec_type") == "video"
+            and not int((s.get("disposition") or {}).get("attached_pic", 0) or 0)
+        ]
+        if not video_streams:
+            raise DomainError(f"No video stream found in {input_path}", code="no_video_stream")
+
+        primary = next(
+            (s for s in video_streams if int((s.get("disposition") or {}).get("default", 0) or 0)),
+            video_streams[0],
+        )
+        audio_streams = [
+            s for s in streams if isinstance(s, dict) and s.get("codec_type") == "audio"
+        ]
+
+        width = int(primary.get("width", 0) or 0)
+        height = int(primary.get("height", 0) or 0)
+        avg_fps_raw = str(primary.get("avg_frame_rate") or "0/1")
+        r_fps_raw = str(primary.get("r_frame_rate") or "0/1")
+        avg_frac = parse_rational_str(avg_fps_raw, Fraction(0, 1))
+        r_frac = parse_rational_str(r_fps_raw, Fraction(0, 1))
+        fps_frac = avg_frac if avg_frac > 0 else (r_frac if r_frac > 0 else Fraction(24, 1))
+        fps_str = f"{fps_frac.numerator}/{fps_frac.denominator}"
+        fps_val = float(fps_frac)
+
+        def _parse_float(val: Any) -> float:
+            try:
+                out = float(val)
+                return out if out > 0.0 else 0.0
+            except (TypeError, ValueError):
+                return 0.0
+
+        stream_dur = _parse_float(primary.get("duration"))
+        fmt_dur = _parse_float(fmt_info.get("duration"))
+        duration = stream_dur or fmt_dur
+
+        try:
+            nb_frames = int(primary.get("nb_frames") or 0)
+        except (TypeError, ValueError):
+            nb_frames = 0
+        total_frames = (
+            nb_frames
+            if nb_frames > 0
+            else (int(round(duration * fps_val)) if duration > 0.0 and fps_val > 0.0 else 0)
+        )
+
+        start_time_raw = str(primary.get("start_time") or fmt_info.get("start_time") or "0")
+        fmt_start_raw = str(fmt_info.get("start_time") or start_time_raw or "0")
+        start_frac = parse_rational_str(start_time_raw, Fraction(0, 1))
+        fmt_start_frac = parse_rational_str(fmt_start_raw, Fraction(0, 1))
+
+        rotation = 0
+        tags = primary.get("tags") or {}
+        if isinstance(tags, dict) and "rotate" in tags:
+            try:
+                rotation = int(float(tags["rotate"])) % 360
+            except (TypeError, ValueError):
+                rotation = 0
+        for sd in primary.get("side_data_list") or ():
+            if isinstance(sd, dict) and "rotation" in sd:
+                try:
+                    rotation = int(round(float(sd["rotation"]))) % 360
+                    break
+                except (TypeError, ValueError):
+                    pass
+
+        pix_fmt = str(primary.get("pix_fmt") or "")
+        bit_depth = (
+            10
+            if any(tok in pix_fmt for tok in ("10le", "10be", "p010"))
+            else (12 if any(tok in pix_fmt for tok in ("12le", "12be")) else 8)
+        )
+        color_trc = str(primary.get("color_transfer") or "").strip().lower()
+        color_primaries = str(primary.get("color_primaries") or "").strip().lower()
+        color_space = str(primary.get("color_space") or "").strip().lower()
+        color_range = str(primary.get("color_range") or "").strip().lower()
+        is_hdr = color_trc in {"smpte2084", "arib-std-b67"}
+
+        return VideoProbeInfo(
+            width=width,
+            height=height,
+            fps=fps_val,
+            fps_str=fps_str,
+            r_fps_str=f"{r_frac.numerator}/{r_frac.denominator}" if r_frac > 0 else fps_str,
+            start_time_str=f"{start_frac.numerator}/{start_frac.denominator}",
+            format_start_time_str=f"{fmt_start_frac.numerator}/{fmt_start_frac.denominator}",
+            sar_str=str(primary.get("sample_aspect_ratio") or "1:1"),
+            total_frames=total_frames,
+            duration=duration,
+            pix_fmt=pix_fmt,
+            bit_depth=bit_depth,
+            color_primaries=color_primaries,
+            color_trc=color_trc,
+            color_space=color_space,
+            color_range=color_range,
+            is_hdr=is_hdr,
+            is_vfr=(avg_frac > 0 and r_frac > 0 and abs(float(avg_frac) - float(r_frac)) > 0.5),
+            has_audio=bool(audio_streams),
+            audio_codecs=tuple(str(s.get("codec_name") or "") for s in audio_streams),
+            audio_channels=tuple(int(s.get("channels") or 0) for s in audio_streams),
+            rotation=rotation,
+            used_ffprobe=True,
+            video_stream_index=int(primary.get("index", 0) or 0),
+            video_stream_count=len(video_streams),
+            stream_nb_frames=nb_frames,
+            stream_duration=stream_dur,
         )

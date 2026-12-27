@@ -71,12 +71,28 @@
     <context>
         <name>ComparePage</name>
         <message>
+            <source>4K120 硬件直出 (libmpv)</source>
+            <translation>4K120 Аппаратный вывод (libmpv)</translation>
+        </message>
+        <message>
+            <source>FFmpeg 预览模式</source>
+            <translation>Режим предпросмотра FFmpeg</translation>
+        </message>
+        <message>
+            <source>libmpv 回退至 FFmpeg 预览...</source>
+            <translation>Переход с libmpv на предпросмотр FFmpeg...</translation>
+        </message>
+        <message>
             <source>上一帧</source>
             <translation>Пред. кадр</translation>
         </message>
         <message>
             <source>下一帧</source>
             <translation>След. кадр</translation>
+        </message>
+        <message>
+            <source>不支持混合对比</source>
+            <translation>Смешанное сравнение не поддерживается</translation>
         </message>
         <message>
             <source>保存失败</source>
@@ -95,6 +111,22 @@
             <translation>Разное число кадров; ограничено меньшим</translation>
         </message>
         <message>
+            <source>双侧帧率不等，已按统一帧率对齐</source>
+            <translation>Частота кадров различается; выровнено по общему FPS</translation>
+        </message>
+        <message>
+            <source>双侧时长不等，已按较短视频截齐</source>
+            <translation>Длительность различается; ограничено коротким видео</translation>
+        </message>
+        <message>
+            <source>双视频对比</source>
+            <translation>Сравнить два видео</translation>
+        </message>
+        <message>
+            <source>取消静音</source>
+            <translation>Вкл. звук</translation>
+        </message>
+        <message>
             <source>另存为</source>
             <translation>Сохранить как</translation>
         </message>
@@ -111,8 +143,16 @@
             <translation>Своя пара</translation>
         </message>
         <message>
-            <source>拖拽图片或选择对图进行对比</source>
-            <translation>Перетащите изображения или выберите пару</translation>
+            <source>打开视频</source>
+            <translation>Открыть видео</translation>
+        </message>
+        <message>
+            <source>打开视频失败</source>
+            <translation>Не удалось открыть видео</translation>
+        </message>
+        <message>
+            <source>拖拽图片或视频进行对比与播放</source>
+            <translation>Перетащите изображения или видео для сравнения и воспроизведения</translation>
         </message>
         <message>
             <source>提示</source>
@@ -123,16 +163,32 @@
             <translation>Воспр.</translation>
         </message>
         <message>
-            <source>支持快速试跑样图，或手动打开原图与结果图</source>
-            <translation>Быстрый просмотр или ручной выбор пары</translation>
+            <source>播放中断</source>
+            <translation>Воспроизведение прервано</translation>
+        </message>
+        <message>
+            <source>播放单视频</source>
+            <translation>Воспроизвести видео</translation>
+        </message>
+        <message>
+            <source>支持单图快速试跑、双图/双视频同步分屏对比与单视频播放</source>
+            <translation>Поддерживает быстрый тест фото, синхронное сравнение фото/видео и воспроизведение видео</translation>
         </message>
         <message>
             <source>暂停</source>
             <translation>Пауза</translation>
         </message>
         <message>
+            <source>未知错误</source>
+            <translation>Неизвестная ошибка</translation>
+        </message>
+        <message>
             <source>模型</source>
             <translation>Модели</translation>
+        </message>
+        <message>
+            <source>正在加载视频...</source>
+            <translation>Загрузка видео...</translation>
         </message>
         <message>
             <source>解码失败</source>
@@ -151,12 +207,32 @@
             <translation>Сначала выберите модель</translation>
         </message>
         <message>
+            <source>请勿同时拖入图片和视频文件</source>
+            <translation>Не перетаскивайте изображения и видео одновременно</translation>
+        </message>
+        <message>
+            <source>请拖入 2 张图片进行对比，或点击“快速试跑”测试单图</source>
+            <translation>Перетащите 2 изображения для сравнения или нажмите «Быстрый тест»</translation>
+        </message>
+        <message>
             <source>选择原图</source>
             <translation>Выбрать исходное</translation>
         </message>
         <message>
+            <source>选择原视频</source>
+            <translation>Выберите исходное видео</translation>
+        </message>
+        <message>
             <source>选择对比图</source>
             <translation>Выбрать результат</translation>
+        </message>
+        <message>
+            <source>选择对比视频</source>
+            <translation>Выберите видео для сравнения</translation>
+        </message>
+        <message>
+            <source>选择视频文件</source>
+            <translation>Выберите видеофайл</translation>
         </message>
         <message>
             <source>选择试跑样图</source>
@@ -165,6 +241,10 @@
         <message>
             <source>重置缩放</source>
             <translation>Сбросить масштаб</translation>
+        </message>
+        <message>
+            <source>静音</source>
+            <translation>Без звука</translation>
         </message>
     </context>
     <context>
@@ -268,8 +348,20 @@
             <translation>GPU недоступен; используется llvmpipe</translation>
         </message>
         <message>
+            <source>libmpv 加载失败</source>
+            <translation>Не удалось загрузить libmpv</translation>
+        </message>
+        <message>
+            <source>libmpv 就绪（单视频 4K120 硬件直出）</source>
+            <translation>libmpv готов (аппаратный вывод 4K120)</translation>
+        </message>
+        <message>
             <source>内置 {0}/{1} · 自定义 {2} 就绪</source>
             <translation>Встроенных {0}/{1} · своих {2} готово</translation>
+        </message>
+        <message>
+            <source>可选：配置 libmpv 后可开启单视频 4K@120fps 硬件播放</source>
+            <translation>Необязательно: укажите libmpv для аппаратного воспроизведения 4K@120fps</translation>
         </message>
         <message>
             <source>引擎初始化中</source>
@@ -286,6 +378,10 @@
         <message>
             <source>未检测到 FFmpeg</source>
             <translation>FFmpeg не найден</translation>
+        </message>
+        <message>
+            <source>未检测到 libmpv（单视频将使用 FFmpeg 预览）</source>
+            <translation>libmpv не найден (будет использован предпросмотр FFmpeg)</translation>
         </message>
         <message>
             <source>检测到嵌套模型目录</source>
@@ -314,6 +410,10 @@
         <message>
             <source>请将模型目录指向 {0}</source>
             <translation>Укажите папку моделей: {0}</translation>
+        </message>
+        <message>
+            <source>请检查设置中的 libmpv 库路径，或留空以自动探测（{0}）</source>
+            <translation>Проверьте путь к libmpv в настройках или оставьте пустым ({0})</translation>
         </message>
         <message>
             <source>请重启应用或在设置中切换为 CPU 模式</source>
@@ -915,6 +1015,10 @@
             <translation>Устройство GPU</translation>
         </message>
         <message>
+            <source>libmpv 库路径（可选）</source>
+            <translation>Путь к библиотеке libmpv (необяз.)</translation>
+        </message>
+        <message>
             <source>主题</source>
             <translation>Тема</translation>
         </message>
@@ -929,6 +1033,10 @@
         <message>
             <source>单任务图片并发</source>
             <translation>Потоков на задачу фото</translation>
+        </message>
+        <message>
+            <source>可选：留空自动探测，配置后开启单视频 4K120 硬件播放</source>
+            <translation>Необязательно: оставьте пустым для автопоиска (4K120 аппаратный вывод)</translation>
         </message>
         <message>
             <source>启动时自动检查正式版更新</source>
@@ -1025,6 +1133,10 @@
         <message>
             <source>跟随系统</source>
             <translation>Как в системе</translation>
+        </message>
+        <message>
+            <source>选择库文件</source>
+            <translation>Выберите файл библиотеки</translation>
         </message>
         <message>
             <source>选择目录</source>
@@ -1361,6 +1473,10 @@
             <translation>Перетащите видео слева и добавьте в очередь</translation>
         </message>
         <message>
+            <source>对比原/结果视频</source>
+            <translation>Сравнить исходное и итоговое видео</translation>
+        </message>
+        <message>
             <source>已选择 {0} 个视频</source>
             <translation>Выбрано видео: {0}</translation>
         </message>
@@ -1383,6 +1499,10 @@
         <message>
             <source>提示</source>
             <translation>Информация</translation>
+        </message>
+        <message>
+            <source>播放结果视频</source>
+            <translation>Воспроизвести результат</translation>
         </message>
         <message>
             <source>无法继续任务</source>
@@ -1459,6 +1579,10 @@
         <message>
             <source>需要配置 FFmpeg</source>
             <translation>Требуется FFmpeg</translation>
+        </message>
+        <message>
+            <source>预览原视频</source>
+            <translation>Предпросмотр исходного видео</translation>
         </message>
     </context>
     <context>

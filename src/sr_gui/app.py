@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import locale
 import logging
 import sys
 import threading
@@ -154,6 +155,7 @@ def create_app_context(paths: AppPaths | None = None) -> AppContext:
         engine_adapter=engine_adapter,
         model_catalog=model_catalog,
         config_store=config_store,
+        media_gateway=media_gateway,
     )
 
     return AppContext(
@@ -191,6 +193,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     app = QApplication(app_args)
     app.setOrganizationName(ORG_NAME)
     app.setApplicationName(APP_NAME)
+
+    # Pin C LC_NUMERIC once on the main thread before spawning worker threads so
+    # libmpv initialization never encounters comma-decimal locales or POSIX setlocale UB.
+    try:
+        locale.setlocale(locale.LC_NUMERIC, "C")
+    except locale.Error:
+        pass
 
     # Disable Qt's default allocation cap before any image plugin is invoked.
     QImageReader.setAllocationLimit(0)
@@ -254,6 +263,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         theme_manager=theme_manager,
         i18n_manager=i18n_manager,
     )
+    app.aboutToQuit.connect(window.shutdown_media)
     app.aboutToQuit.connect(ctx.shutdown)
     window.show()
 
@@ -284,5 +294,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         return int(app.exec())
     finally:
+        window.shutdown_media()
         ctx.shutdown()
         lock.unlock()
